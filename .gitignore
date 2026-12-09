@@ -1,0 +1,27 @@
+# Next.js
+/.next/
+/out/
+/build
+
+# Dependencies
+/node_modules
+
+# Env
+.env
+.env*.local
+
+# Debug
+npm-debug.log*
+.DS_Store
+next-env.d.ts
+
+components
+interactions
+motion-design
+page-blueprints
+reports
+screenshots
+visual-design
+sitemap.md
+selected-pages.md
+links.txt
