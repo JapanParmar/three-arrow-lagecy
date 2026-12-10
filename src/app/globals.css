@@ -1,175 +1,284 @@
 @import "tailwindcss";
+@source "../app";
+@source "../components";
+@source "../data";
 
 :root {
-  /* Three Arrow Legacy Brand Palette */
-  --tal-navy: #0B1F3A;
-  --tal-navy-deep: #071528;
-  --tal-navy-soft: #132C4E;
-  --tal-blue: #174EA6;
-  --tal-blue-hover: #123F87;
-  --tal-gold: #C9A34A;
-  --tal-gold-light: #DFC070;
-  --tal-gold-soft: #FBF7EC;
-  --tal-white: #FFFFFF;
-  --tal-bg-light: #F5F7FA;
-  --tal-text: #252B36;
-  --tal-text-dim: #525B6C;
-  --tal-text-faint: #7A8496;
-  --tal-line: #D6DCE5;
-  --tal-line-dark: #213757;
+  /* Craft Docs — Digital Scrapbook Collage Palette */
+  --color-canvas: #fff3e7;
+  --color-ink: #030302;
+  --color-white: #ffffff;
+  --color-linen: #f7f7f7;
+  --color-cloud: #efefef;
+  --color-ash: #e1e1e1;
+  --color-stone: #bebbba;
+  --color-graphite: #41413f;
+  --color-mint: #9bd8a9;
+  --color-marigold: #fde99b;
+  --color-periwinkle: #b8caf5;
+  --color-sky: #9ed4ef;
+  --gradient-sky: linear-gradient(in oklab, rgb(158, 212, 239) 0px, rgb(209, 238, 249) 100%);
+  --color-papaya: #ff4500;
+  --color-azure: #0087ff;
 
-  /* Blueprint Layout & Motion Tokens */
-  --header-height: 67px;
-  --announcement-height: 36px;
-  --side-rail: 24px;
-  --content-max: 1920px;
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --duration-micro: 150ms;
-  --duration-fast: 200ms;
-  --duration-standard: 300ms;
-  --duration-slow: 500ms;
+  /* Typography — Font Families */
+  --font-untitledseriffont: "UntitledSerifFont", var(--font-lora), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-untitledsansfont: "UntitledSansFont", var(--font-figtree), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography — Scale */
+  --text-caption: 12px;
+  --leading-caption: 1.5;
+  --tracking-caption: 0.12px;
+  --text-body-sm: 14px;
+  --leading-body-sm: 1.5;
+  --tracking-body-sm: 0.14px;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --tracking-body: -0.24px;
+  --text-subheading: 24px;
+  --leading-subheading: 1.4;
+  --tracking-subheading: -0.72px;
+  --text-heading-sm: 36px;
+  --leading-heading-sm: 1.2;
+  --tracking-heading-sm: -0.72px;
+  --text-heading: 46px;
+  --leading-heading: 1.1;
+  --tracking-heading: -1.38px;
+  --text-heading-lg: 56px;
+  --leading-heading-lg: 1.05;
+  --tracking-heading-lg: -2.24px;
+  --text-display: 66px;
+  --leading-display: 1.1;
+  --tracking-display: -2.64px;
+
+  /* Typography — Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --spacing-unit: 4px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-60: 60px;
+  --spacing-80: 80px;
+  --spacing-120: 120px;
+  --spacing-180: 180px;
+  --spacing-188: 188px;
+
+  /* Layout */
+  --page-max-width: 1280px;
+  --card-padding: 24px;
+
+  /* Border Radius */
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-3xl-2: 32px;
+  --radius-pills: 9999px;
+  --radius-inputs: 14px;
+  --radius-buttons: 14px;
+
+  /* Shadows */
+  --shadow-xl: rgba(0, 0, 0, 0.01) 0px 50px 40px 0px, rgba(0, 0, 0, 0.02) 0px 50px 40px 0px, rgba(0, 0, 0, 0.05) 0px 20px 40px 0px, rgba(0, 0, 0, 0.08) 0px 3px 10px 0px;
+  --shadow-sm: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px;
+  --shadow-md: rgba(0, 0, 0, 0.1) 0px 12px 12px 2px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+  --shadow-md-2: rgba(0, 0, 0, 0.08) 0px 4px 16px 0px;
+  --shadow-subtle: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px;
+  --shadow-md-3: rgba(0, 0, 0, 0.1) 0px 4px 12px 0px;
+
+  /* Motion */
+  --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme {
+  --color-canvas: #fff3e7;
+  --color-ink: #030302;
+  --color-white: #ffffff;
+  --color-linen: #f7f7f7;
+  --color-cloud: #efefef;
+  --color-ash: #e1e1e1;
+  --color-stone: #bebbba;
+  --color-graphite: #41413f;
+  --color-mint: #9bd8a9;
+  --color-marigold: #fde99b;
+  --color-periwinkle: #b8caf5;
+  --color-sky: #9ed4ef;
+  --color-papaya: #ff4500;
+  --color-azure: #0087ff;
+  --font-untitledseriffont: "UntitledSerifFont", var(--font-lora), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-untitledsansfont: "UntitledSansFont", var(--font-figtree), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: var(--tal-text);
-    background-color: var(--tal-white);
-    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    font-family: var(--font-untitledsansfont);
+    font-feature-settings: "liga" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     margin: 0;
-    background-color: var(--tal-white);
-    color: var(--tal-text);
-    font-size: 16px;
-    line-height: 24px;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-untitledsansfont);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-body);
+    font-feature-settings: "liga" 1;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    color: var(--tal-navy);
-    letter-spacing: -0.025em;
+  h1, h2 {
+    font-family: var(--font-untitledseriffont);
+    font-weight: 400;
+    color: var(--color-ink);
+    font-feature-settings: "liga" 1;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--font-untitledsansfont);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--tal-blue);
+    outline: 2px solid var(--color-azure);
     outline-offset: 2px;
   }
 }
 
-.font-mono-label {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
-  line-height: 16.9px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* Editorial Serif Utility Classes */
+.font-serif-display {
+  font-family: var(--font-untitledseriffont);
+  font-weight: 400;
+  font-feature-settings: "liga" 1;
 }
 
-.font-mono-micro {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  line-height: 14px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+.craft-display {
+  font-family: var(--font-untitledseriffont);
+  font-weight: 400;
+  font-size: clamp(40px, 5.4vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
 }
 
-/* Blueprint 1920px content shell with 24px minimum rails */
-.tal-shell {
+.craft-heading-lg {
+  font-family: var(--font-untitledseriffont);
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.craft-heading {
+  font-family: var(--font-untitledseriffont);
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.craft-heading-sm {
+  font-family: var(--font-untitledseriffont);
+  font-weight: 400;
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.craft-subheading {
+  font-family: var(--font-untitledsansfont);
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.craft-caption {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.12px;
+}
+
+/* Page Max-Width Shell (1280px) */
+.craft-shell {
   width: 100%;
-  max-width: var(--content-max);
+  max-width: var(--page-max-width);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 @media (min-width: 768px) {
-  .tal-shell {
-    padding-left: var(--side-rail);
-    padding-right: var(--side-rail);
+  .craft-shell {
+    padding-left: 32px;
+    padding-right: 32px;
   }
 }
 
-/* Monochrome & Navy-tinted dot grid textures inspired by reference blueprint */
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(11, 31, 58, 0.14) 1px, transparent 1px);
-  background-size: 14px 14px;
-}
-
-.bg-dot-grid-dense {
-  background-image: radial-gradient(rgba(11, 31, 58, 0.18) 1px, transparent 1px);
-  background-size: 8px 8px;
-}
-
-.bg-dot-grid-dark {
-  background-image: radial-gradient(rgba(201, 163, 74, 0.22) 1px, transparent 1px);
-  background-size: 14px 14px;
-}
-
-.bg-hairline-grid {
+/* Tactile Scrapbook Paper & Collage Textures */
+.bg-craft-hero {
+  background-color: #9ed4ef;
   background-image:
-    linear-gradient(to right, rgba(214, 220, 229, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(214, 220, 229, 0.45) 1px, transparent 1px);
-  background-size: 72px 72px;
+    radial-gradient(rgba(3, 3, 2, 0.055) 1px, transparent 1px),
+    var(--gradient-sky);
+  background-size: 20px 20px, 100% 100%;
 }
 
-/* Blueprint transition classes */
-.tal-transition-micro {
-  transition-property: color, background-color, border-color, box-shadow, opacity;
-  transition-duration: var(--duration-micro);
-  transition-timing-function: var(--ease-standard);
+.bg-paper-dots {
+  background-image: radial-gradient(rgba(65, 65, 63, 0.13) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
-.tal-transition-fast {
-  transition-property: color, background-color, border-color, box-shadow, opacity;
-  transition-duration: var(--duration-fast);
-  transition-timing-function: var(--ease-standard);
+.bg-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(225, 225, 225, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(225, 225, 225, 0.45) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Reference large CTA corner-pixel accent on hover */
-.tal-cta-corner {
-  position: relative;
+/* Elevated Floating Surfaces */
+.craft-card {
+  background-color: var(--color-white);
+  border-radius: 20px;
+  border: 1px solid rgba(225, 225, 225, 0.85);
+  box-shadow: var(--shadow-xl);
 }
 
-.tal-cta-corner::before,
-.tal-cta-corner::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  opacity: 0;
-  pointer-events: none;
-  background-image: radial-gradient(currentColor 1.25px, transparent 1.25px);
-  background-size: 4px 4px;
-  transition: opacity var(--duration-micro) var(--ease-standard);
+.craft-card-soft {
+  background-color: var(--color-white);
+  border-radius: 16px;
+  border: 1px solid var(--color-ash);
+  box-shadow: var(--shadow-md-2);
 }
 
-.tal-cta-corner::before {
-  top: 4px;
-  left: 4px;
+.craft-transition {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-craft);
 }
 
-.tal-cta-corner::after {
-  bottom: 4px;
-  right: 4px;
-}
-
-.tal-cta-corner:hover::before,
-.tal-cta-corner:hover::after {
-  opacity: 0.65;
-}
-
-/* Scroll reveal animation */
+/* Scroll Reveal */
 .tal-reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px);
   transition:
-    opacity 450ms var(--ease-out),
-    transform 450ms var(--ease-out);
+    opacity 500ms var(--ease-craft),
+    transform 500ms var(--ease-craft);
 }
 
 .tal-reveal.is-visible {
@@ -177,8 +286,8 @@
   transform: translateY(0);
 }
 
-/* Marquee strip */
-@keyframes tal-marquee {
+/* Gentle Scrapbook Ticker Marquee */
+@keyframes craft-marquee {
   0% {
     transform: translateX(0%);
   }
@@ -187,13 +296,13 @@
   }
 }
 
-.tal-marquee-track {
+.craft-marquee-track {
   display: flex;
   width: max-content;
-  animation: tal-marquee 38s linear infinite;
+  animation: craft-marquee 42s linear infinite;
 }
 
-.tal-marquee-track:hover {
+.craft-marquee-track:hover {
   animation-play-state: paused;
 }
 
@@ -208,7 +317,7 @@
     transition: none;
   }
 
-  .tal-marquee-track {
+  .craft-marquee-track {
     animation: none;
   }
 

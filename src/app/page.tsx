@@ -1,14 +1,19 @@
 import {
   ArrowRight,
+  Briefcase,
   Building,
   Compass,
   Landmark,
+  PieChart,
+  Rocket,
   ShieldCheck,
+  TrendingUp,
   Users,
 } from "lucide-react";
 import Link from "next/link";
 import { DematActionButton } from "@/components/DematActionButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { HeroPhoneCallback } from "@/components/HeroPhoneCallback";
 import {
   FeaturedSolutionsTabs,
   IpoSpotlight,
@@ -16,6 +21,11 @@ import {
 } from "@/components/HomeInteractive";
 import { MarketTicker } from "@/components/MarketTicker";
 import { Reveal } from "@/components/Reveal";
+import {
+  CollageSwatch,
+  PaperTape,
+  TornPaperEdge,
+} from "@/components/ScrapbookElements";
 import { siteConfig } from "@/config/siteConfig";
 import { faqs } from "@/data/faqs";
 
@@ -23,462 +33,614 @@ export default function HomePage() {
   const homeFaqs = faqs.slice(0, 5);
 
   return (
-    <div className="bg-white">
-      {/* 1. HERO BANNER (Reference 888px editorial hero proportion) */}
-      <section className="relative border-b border-[#D6DCE5] bg-hairline-grid">
-        <div className="tal-shell py-14 md:py-24">
-          <div className="max-w-5xl mx-auto text-center">
-            {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 border border-[#D6DCE5] bg-white px-4 py-1.5">
-              <span className="w-2 h-2 bg-[#C9A34A]" aria-hidden="true" />
-              <span className="font-mono-micro text-[#0B1F3A]">
-                {siteConfig.brand.name} • {siteConfig.brand.partnerAssociation}
-              </span>
+    <div className="bg-[#fff3e7]">
+      {/* 1. FULL-BLEED SKY HERO WITH SCRAPBOOK COLLAGE */}
+        <section className="relative bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+          <div className="craft-shell pb-16 md:pb-24">
+            <div className="max-w-4xl mx-auto text-center">
+              {/* Soft Paper Badge */}
+              <div className="inline-flex items-center gap-2.5 rounded-full bg-[#ffffff]/85 backdrop-blur-xs border border-[#e1e1e1] px-4 py-1.5 shadow-[var(--shadow-subtle)]">
+                <span className="w-2 h-2 rounded-full bg-[#ff4500]" aria-hidden="true" />
+                <span className="text-xs sm:text-[13px] font-medium text-[#030302]">
+                  {siteConfig.brand.name} • {siteConfig.brand.partnerAssociation}
+                </span>
+              </div>
+
+              {/* Required Hero Headline in UntitledSerifFont (Lora) */}
+              <h1 className="mt-7 craft-display text-[#030302]">
+                {siteConfig.brand.heroHeadline}
+              </h1>
+
+              {/* Required Supporting Text */}
+              <p className="mt-6 max-w-2xl mx-auto text-[17px] sm:text-[19px] leading-relaxed text-[#41413f]">
+                {siteConfig.brand.heroSupportingText}
+              </p>
+
+              {/* Primary Pill + Ghost Rounded Button */}
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+                <DematActionButton
+                  label="Open Demat Account"
+                  variant="pill"
+                  className="px-8 py-4 text-base"
+                />
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#ffffff]/75 backdrop-blur-xs px-8 py-4 text-base font-medium text-[#030302] hover:bg-[#ffffff] hover:shadow-[var(--shadow-md)] craft-transition"
+                >
+                  <span>Talk to an Advisor</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+
+              {/* Quick Phone Callback Bar */}
+              <HeroPhoneCallback />
+
+              {/* Utility Notes */}
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <span className="rounded-full bg-[#fde99b] px-4 py-1.5 text-xs font-semibold text-[#030302] shadow-[var(--shadow-subtle)]">
+                  {siteConfig.brand.tagline}
+                </span>
+                <Link
+                  href="/ipo-centre"
+                  className="rounded-full bg-[#ffffff]/80 border border-[#e1e1e1] px-4 py-1.5 text-xs font-semibold text-[#0087ff] hover:bg-[#ffffff] craft-transition"
+                >
+                  Explore IPO Centre →
+                </Link>
+              </div>
             </div>
 
-            {/* Required Hero Headline */}
-            <h1 className="mt-7 text-[42px] sm:text-[56px] lg:text-[74px] leading-[1.04] font-semibold tracking-[-0.03em] text-[#0B1F3A]">
-              {siteConfig.brand.heroHeadline}
-            </h1>
-
-            {/* Required Supporting Text */}
-            <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg leading-7 text-[#525B6C]">
-              {siteConfig.brand.heroSupportingText}
-            </p>
-
-            {/* Centered 840px Dual CTA Row (Reference 72px tall CTA proportion) */}
-            <div className="mt-9 max-w-[840px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <DematActionButton
-                label="Open Demat Account"
-                variant="gold"
-                className="min-h-[68px] text-base font-semibold"
+            {/* Floating Scrapbook Journal Collage Card */}
+            <div className="mt-14 md:mt-16 relative max-w-5xl mx-auto">
+              <CollageSwatch
+                color="mint"
+                className="hidden md:block absolute -top-5 -left-6 w-52 h-36 -rotate-3 opacity-85"
               />
-              <Link
-                href="/contact"
-                className="tal-cta-corner inline-flex items-center justify-center gap-2 min-h-[68px] px-6 py-4 text-base font-semibold bg-[#0B1F3A] text-white border border-[#0B1F3A] hover:bg-[#174EA6] hover:border-[#174EA6] tal-transition-micro"
-              >
-                <span>Talk to an Advisor</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
+              <CollageSwatch
+                color="marigold"
+                className="hidden md:block absolute -bottom-5 -right-6 w-60 h-36 rotate-2 opacity-90"
+              />
 
-            {/* Mono utility strip */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <span className="border border-[#D6DCE5] bg-white px-4 py-2 font-mono-micro text-[#252B36]">
-                {siteConfig.brand.tagline}
-              </span>
-              <Link
-                href="/ipo-centre"
-                className="border border-[#D6DCE5] bg-white px-4 py-2 font-mono-micro text-[#174EA6] hover:border-[#0B1F3A] tal-transition-micro"
-              >
-                EXPLORE IPO CENTRE →
-              </Link>
+              <div className="relative rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] shadow-[var(--shadow-xl)] overflow-hidden">
+                <div className="flex items-center justify-between px-6 py-3.5 border-b border-[#efefef] bg-[#f7f7f7]/80">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#ff4500]/75" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#fde99b]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#9bd8a9]" />
+                    <span className="ml-2 text-xs font-medium text-[#41413f]">
+                      Three Arrow Legacy — Wealth Notebook
+                    </span>
+                  </div>
+                  <span className="hidden sm:inline-block rounded-full bg-[#b8caf5]/55 px-3 py-0.5 text-[11px] font-semibold text-[#030302]">
+                    Franchise Practice Overview
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#efefef]">
+                  {[
+                    {
+                      badge: "01 / Primary Identity",
+                      tint: "bg-[#9bd8a9]/45",
+                      title: "Dedicated Three Arrow Legacy Desk",
+                      copy: "Personalised relationship servicing, goal alignment, and structured portfolio reviews.",
+                    },
+                    {
+                      badge: "02 / Franchise Platform",
+                      tint: "bg-[#fde99b]/65",
+                      title: "Backed by Nuvama Wealth Association",
+                      copy: "Regulated broking, depository custody, and multi-asset execution infrastructure.",
+                    },
+                    {
+                      badge: "03 / Clear Governance",
+                      tint: "bg-[#b8caf5]/55",
+                      title: "Verified Facts & Clear Disclosures",
+                      copy: "Transparent fee schedules, strict SEBI compliance alignment, and documented investor rights.",
+                    },
+                  ].map((item) => (
+                    <div key={item.badge} className="p-6 md:p-7">
+                      <span
+                        className={`inline-block rounded-full ${item.tint} px-3 py-1 text-[11px] font-semibold text-[#030302]`}
+                      >
+                        {item.badge}
+                      </span>
+                      <h2 className="mt-4 font-sans text-[19px] font-bold tracking-[-0.02em] text-[#030302]">
+                        {item.title}
+                      </h2>
+                      <p className="mt-2 text-sm leading-6 text-[#41413f]">{item.copy}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* 3 Editorial Pillar Strip (Reference customer-proof row proportion) */}
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 border border-[#D6DCE5] bg-white divide-y md:divide-y-0 md:divide-x divide-[#D6DCE5]">
-            {[
-              {
-                label: "01 / PRIMARY IDENTITY",
-                title: "Dedicated Three Arrow Legacy Desk",
-                copy: "Personalised relationship servicing, goal alignment, and structured portfolio reviews.",
-              },
-              {
-                label: "02 / FRANCHISE INFRASTRUCTURE",
-                title: "Backed by Nuvama Wealth Association",
-                copy: "Regulated broking, depository custody, and multi-asset execution infrastructure.",
-              },
-              {
-                label: "03 / TRANSPARENT GOVERNANCE",
-                title: "Verified Facts & Clear Disclosures",
-                copy: "No hidden markups, strict SEBI compliance alignment, and documented investor rights.",
-              },
-            ].map((item) => (
-              <div key={item.label} className="p-6">
-                <span className="font-mono-micro text-[#174EA6]">{item.label}</span>
-                <h2 className="mt-2 text-lg font-semibold text-[#0B1F3A]">{item.title}</h2>
-                <p className="mt-1.5 text-sm leading-6 text-[#525B6C]">{item.copy}</p>
+          {/* Organic Torn Paper Edge into Canvas (#fff3e7) */}
+          < TornPaperEdge fill="#fff3e7" />
+        </section>
+
+        {/* 2. GENTLE CAPABILITIES MARQUEE */}
+        <div className="py-5 border-b border-[#e1e1e1]/70 bg-[#fff3e7] overflow-hidden">
+          <div className="craft-marquee-track items-center gap-8">
+            {[...Array(2)].map((_, idx) => (
+              <div key={idx} className="flex items-center gap-8 shrink-0 pr-8">
+                {[
+                  "Building Wealth. Creating Legacies.",
+                  "Equity & Stock Trading",
+                  "Mutual Funds & SIPs",
+                  "IPO Centre",
+                  "PMS & Alternative Investments",
+                  "Fixed Income & Corporate Bonds",
+                  "Nuvama Wealth – Franchise Partner",
+                ].map((phrase, pIdx) => (
+                  <span
+                    key={phrase}
+                    className="text-base md:text-lg font-medium tracking-tight text-[#41413f] flex items-center gap-6 whitespace-nowrap"
+                  >
+                    <span>{phrase}</span>
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full ${pIdx % 3 === 0
+                        ? "bg-[#9bd8a9]"
+                        : pIdx % 3 === 1
+                          ? "bg-[#fde99b]"
+                          : "bg-[#b8caf5]"
+                        }`}
+                      aria-hidden="true"
+                    />
+                  </span>
+                ))}
               </div>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* 2. BRAND MARQUEE BAND (Reference Section 2 breathing marquee) */}
-      <div className="border-b border-[#D6DCE5] bg-white py-5 overflow-hidden">
-        <div className="tal-marquee-track items-center gap-10">
-          {[...Array(2)].map((_, idx) => (
-            <div key={idx} className="flex items-center gap-10 shrink-0 pr-10">
-              {[
-                "BUILDING WEALTH. CREATING LEGACIES.",
-                "EQUITY & STOCK TRADING",
-                "MUTUAL FUNDS & SIPS",
-                "IPO CENTRE",
-                "PMS & ALTERNATIVE INVESTMENTS",
-                "FIXED INCOME & CORPORATE BONDS",
-                "NUVAMA WEALTH – FRANCHISE PARTNER",
-              ].map((phrase) => (
-                <span
-                  key={phrase}
-                  className="text-xl md:text-2xl font-semibold tracking-tight text-[#0B1F3A]/85 flex items-center gap-6 whitespace-nowrap"
-                >
-                  <span>{phrase}</span>
-                  <span className="text-[#C9A34A]" aria-hidden="true">
-                    ✦
-                  </span>
+        {/* 3. LIVE MARKET OVERVIEW */}
+        <section className="py-16 md:py-24">
+          <MarketTicker />
+        </section>
+
+        {/* 4. CRAFT IS FOR YOUR THINGS — 5-COLUMN FEATURE STRIP + 3 COLLAGE PILLARS */}
+        <section className="py-16 md:py-24">
+          <div className="craft-shell">
+            <Reveal>
+              <div className="max-w-3xl mx-auto text-center">
+                <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                  About Three Arrow Legacy
                 </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 3. LIVE MARKET OVERVIEW (Sensex & Nifty 50) */}
-      <MarketTicker />
-
-      {/* 4. MAIN BRAND INTRODUCTION & THREE JUMP CARDS (Reference Section 3) */}
-      <section className="py-16 md:py-20 border-b border-[#D6DCE5]">
-        <div className="tal-shell">
-          <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
-              <div className="lg:col-span-7">
-                <span className="font-mono-micro text-[#174EA6]">ABOUT THREE ARROW LEGACY</span>
-                <h2 className="mt-2 text-3xl md:text-5xl font-semibold text-[#0B1F3A] leading-[1.08]">
+                <h2 className="mt-4 craft-heading text-[#030302]">
                   Personalised wealth discipline, built for generational continuity.
                 </h2>
-              </div>
-              <div className="lg:col-span-5">
-                <p className="text-base leading-7 text-[#525B6C]">
+                <p className="mt-5 text-[17px] leading-relaxed text-[#41413f]">
                   As an independent franchise partner associated with Nuvama Wealth, Three Arrow
                   Legacy bridges institutional-grade capital market access with patient,
                   human-centred financial planning.
                 </p>
                 <Link
                   href="/about"
-                  className="mt-3 inline-flex items-center gap-1.5 font-mono-micro text-[#0B1F3A] hover:text-[#174EA6]"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0087ff] hover:underline underline-offset-4"
                 >
-                  READ OUR STORY →
+                  Read our story →
                 </Link>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              {
-                tag: "PILLAR 01",
-                title: "Capital Markets & Trading",
-                description:
-                  "Direct NSE & BSE equity execution, Demat custody, derivatives hedging, and primary IPO access.",
-                href: "/services/equity-stock-trading",
-                cta: "Explore Markets",
-              },
-              {
-                tag: "PILLAR 02",
-                title: "Managed Portfolios & SIPs",
-                description:
-                  "Goal-based Mutual Funds, disciplined SIPs, and high-conviction Portfolio Management Services (PMS).",
-                href: "/services/mutual-funds-sips",
-                cta: "Explore Managed Wealth",
-              },
-              {
-                tag: "PILLAR 03",
-                title: "Fixed Income & Planning",
-                description:
-                  "Government & corporate bonds, corporate FDs, AIFs, Pre-IPO access, and holistic financial planning.",
-                href: "/services/wealth-management",
-                cta: "Explore Planning",
-              },
-            ].map((card, i) => (
-              <Reveal key={card.tag} delayMs={i * 75}>
-                <Link
-                  href={card.href}
-                  className="group flex flex-col justify-between h-full border border-[#D6DCE5] bg-white hover:border-[#0B1F3A] tal-transition-micro"
-                >
-                  <div className="h-28 bg-[#F5F7FA] bg-dot-grid border-b border-[#D6DCE5] p-6 flex items-start justify-between">
-                    <span className="font-mono-micro text-[#174EA6] bg-white border border-[#D6DCE5] px-2.5 py-1">
-                      {card.tag}
+            {/* 5-Column Clean Icon & Label Grid */}
+            <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              {[
+                { icon: TrendingUp, label: "Equities", href: "/services/equity-stock-trading", bg: "bg-[#9bd8a9]/40" },
+                { icon: PieChart, label: "Mutual Funds", href: "/services/mutual-funds-sips", bg: "bg-[#fde99b]/60" },
+                { icon: Rocket, label: "IPO Centre", href: "/ipo-centre", bg: "bg-[#b8caf5]/50" },
+                { icon: Landmark, label: "Bonds & FDs", href: "/services/fixed-income-bonds", bg: "bg-[#9ed4ef]/45" },
+                { icon: Briefcase, label: "PMS & Wealth", href: "/services/wealth-management", bg: "bg-[#9bd8a9]/40" },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="group rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-5 flex flex-col items-center text-center shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] hover:-translate-y-0.5 craft-transition"
+                  >
+                    <div
+                      className={`w-12 h-12 rounded-[14px] ${item.bg} flex items-center justify-center text-[#030302]`}
+                    >
+                      <Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
+                    </div>
+                    <span className="mt-3 text-[16px] font-medium text-[#030302] group-hover:text-[#0087ff] craft-transition">
+                      {item.label}
                     </span>
-                    <ArrowRight className="w-4 h-4 text-[#0B1F3A] group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-semibold text-[#0B1F3A]">{card.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[#525B6C]">{card.description}</p>
-                    <span className="mt-4 inline-block font-mono-micro text-[#174EA6]">
-                      {card.cta} →
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. FINANCIAL SERVICES OVERVIEW (12 Authorised Services Explorer) */}
-      <section className="py-16 md:py-20 bg-[#F5F7FA] border-b border-[#D6DCE5]">
-        <div className="tal-shell">
-          <Reveal>
-            <div className="max-w-3xl mb-10">
-              <span className="font-mono-micro text-[#174EA6]">FINANCIAL SERVICES OVERVIEW</span>
-              <h2 className="mt-2 text-3xl md:text-5xl font-semibold text-[#0B1F3A]">
-                Every core wealth capability under one trusted roof.
-              </h2>
-            </div>
-          </Reveal>
-          <ServicesExplorerStage />
-        </div>
-      </section>
-
-      {/* 6. FEATURED INVESTMENT SOLUTIONS (Interactive Tabbed Showcase) */}
-      <section className="py-16 md:py-20 border-b border-[#D6DCE5]">
-        <div className="tal-shell">
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div>
-                <span className="font-mono-micro text-[#174EA6]">FEATURED INVESTMENT SOLUTIONS</span>
-                <h2 className="mt-2 text-3xl md:text-5xl font-semibold text-[#0B1F3A]">
-                  Tailored strategies across market cycles.
-                </h2>
-              </div>
-              <Link
-                href="/pricing"
-                className="font-mono-micro text-[#0B1F3A] hover:text-[#174EA6] shrink-0"
-              >
-                VIEW PRICING &amp; BROKERAGE →
-              </Link>
-            </div>
-          </Reveal>
-          <FeaturedSolutionsTabs />
-        </div>
-      </section>
-
-      {/* 7. IPO SPOTLIGHT */}
-      <section className="py-16 md:py-20 bg-[#F5F7FA] border-b border-[#D6DCE5]">
-        <div className="tal-shell">
-          <IpoSpotlight />
-        </div>
-      </section>
-
-      {/* 8. WHY CHOOSE THREE ARROW LEGACY? */}
-      <section className="py-16 md:py-20 border-b border-[#D6DCE5]">
-        <div className="tal-shell">
-          <Reveal>
-            <div className="max-w-3xl mb-10">
-              <span className="font-mono-micro text-[#174EA6]">
-                WHY CHOOSE THREE ARROW LEGACY?
-              </span>
-              <h2 className="mt-2 text-3xl md:text-5xl font-semibold text-[#0B1F3A]">
-                Built on clarity, discipline, and enduring accountability.
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#D6DCE5] divide-y md:divide-y-0 md:divide-x divide-[#D6DCE5]">
-            {[
-              {
-                icon: Compass,
-                title: "Goal-First Advisory",
-                desc: "Every recommendation starts with your horizon, liquidity needs, and risk comfort—never product quotas.",
-              },
-              {
-                icon: Landmark,
-                title: "Institutional Platform",
-                desc: "Seamless access to Nuvama Wealth's research, depository custody, and multi-asset execution rails.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "Compliance & Transparency",
-                desc: "Clear disclosure of product risks, fee schedules, and direct regulated settlement channels.",
-              },
-              {
-                icon: Users,
-                title: "Dedicated Servicing",
-                desc: "Real human support for KYC updates, corporate actions, SIP modifications, and quarterly reviews.",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="p-7 bg-white">
-                  <div className="w-10 h-10 border border-[#D6DCE5] bg-[#F5F7FA] flex items-center justify-center text-[#0B1F3A]">
-                    <Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold text-[#0B1F3A]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#525B6C]">{item.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. OUR ASSOCIATION WITH NUVAMA WEALTH (Dark #0B1F3A contrast band) */}
-      <section className="bg-[#0B1F3A] text-white py-16 md:py-20 border-b border-[#213757] bg-dot-grid-dark">
-        <div className="tal-shell">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7">
-              <span className="font-mono-micro text-[#C9A34A]">
-                STRATEGIC FRANCHISE ASSOCIATION
-              </span>
-              <h2 className="mt-2 text-3xl md:text-5xl font-semibold text-white leading-[1.1]">
-                Our Association with Nuvama Wealth
-              </h2>
-              <p className="mt-5 text-base leading-7 text-white/80 max-w-2xl">
-                Three Arrow Legacy operates as an associated franchise partner of Nuvama Wealth.
-                This structure gives our clients the best of two worlds: Nuvama Wealth&apos;s
-                established broking, Demat, and investment product infrastructure paired with Three
-                Arrow Legacy&apos;s boutique, relationship-driven local advisory.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 bg-[#C9A34A] text-[#0B1F3A] px-5 py-3 text-sm font-semibold hover:bg-white tal-transition-micro"
-                >
-                  <span>Understand Our Partnership</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/regulatory"
-                  className="inline-flex items-center gap-2 border border-white/30 text-white px-5 py-3 text-sm font-medium hover:border-[#C9A34A] hover:text-[#C9A34A] tal-transition-micro"
-                >
-                  <span>Regulatory Disclosures</span>
-                </Link>
-              </div>
+                  </Link>
+                );
+              })}
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-1 gap-3">
+            {/* 3 Collage Jump Cards */}
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7">
               {[
                 {
-                  role: "THREE ARROW LEGACY (PRIMARY BRAND)",
-                  text: "Client relationship ownership, financial goal discovery, local KYC assistance, and ongoing portfolio reviews.",
+                  tag: "Pillar 01",
+                  swatch: "mint" as const,
+                  tape: "marigold" as const,
+                  title: "Capital Markets & Trading",
+                  description:
+                    "Direct NSE & BSE equity execution, Demat custody, derivatives hedging, and primary IPO access.",
+                  href: "/services/equity-stock-trading",
+                  cta: "Explore Markets",
                 },
                 {
-                  role: "NUVAMA WEALTH (FRANCHISE PARTNER PLATFORM)",
-                  text: "Principal trading & depository infrastructure, clearing & settlement, research reports, and multi-asset execution.",
+                  tag: "Pillar 02",
+                  swatch: "marigold" as const,
+                  tape: "mint" as const,
+                  title: "Managed Portfolios & SIPs",
+                  description:
+                    "Goal-based Mutual Funds, disciplined SIPs, and high-conviction Portfolio Management Services (PMS).",
+                  href: "/services/mutual-funds-sips",
+                  cta: "Explore Managed Wealth",
                 },
                 {
-                  role: "CLEAR BOUNDARY",
-                  text: "Three Arrow Legacy is an independent franchise partner website and not the official corporate website of Nuvama Wealth.",
+                  tag: "Pillar 03",
+                  swatch: "periwinkle" as const,
+                  tape: "periwinkle" as const,
+                  title: "Fixed Income & Planning",
+                  description:
+                    "Government & corporate bonds, corporate FDs, AIFs, Pre-IPO access, and holistic financial planning.",
+                  href: "/services/wealth-management",
+                  cta: "Explore Planning",
                 },
-              ].map((block) => (
-                <div
-                  key={block.role}
-                  className="border border-[#213757] bg-[#071528] p-5 flex items-start gap-3"
+              ].map((card, i) => (
+                <Reveal key={card.tag} delayMs={i * 75}>
+                  <div className="relative h-full pt-3">
+                    <CollageSwatch
+                      color={card.swatch}
+                      className="absolute inset-x-3 top-5 bottom-0 -rotate-1 opacity-75"
+                    />
+                    <Link
+                      href={card.href}
+                      className="group relative flex flex-col justify-between h-full rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-xl)] hover:-translate-y-1 craft-transition"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-xs font-semibold text-[#030302]">
+                            {card.tag}
+                          </span>
+                          <PaperTape color={card.tape} className="-rotate-3" />
+                        </div>
+                        <h3 className="mt-5 text-[21px] font-bold text-[#030302]">{card.title}</h3>
+                        <p className="mt-2.5 text-[15px] leading-relaxed text-[#41413f]">
+                          {card.description}
+                        </p>
+                      </div>
+                      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0087ff] group-hover:underline underline-offset-4">
+                        <span>{card.cta}</span>
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </Link>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. FINANCIAL SERVICES OVERVIEW (12 Authorised Services Explorer) */}
+        <section className="py-16 md:py-24">
+          <div className="craft-shell">
+            <Reveal>
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                  Financial Services Overview
+                </span>
+                <h2 className="mt-3 craft-heading text-[#030302]">
+                  Every core wealth capability under one trusted roof.
+                </h2>
+              </div>
+            </Reveal>
+            <ServicesExplorerStage />
+          </div>
+        </section>
+
+        {/* 6. FEATURED INVESTMENT SOLUTIONS */}
+        <section className="py-16 md:py-24">
+          <div className="craft-shell">
+            <Reveal>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                  <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                    Featured Investment Solutions
+                  </span>
+                  <h2 className="mt-3 craft-heading text-[#030302]">
+                    Tailored strategies across market cycles.
+                  </h2>
+                </div>
+                <Link
+                  href="/pricing"
+                  className="text-sm font-semibold text-[#0087ff] hover:underline underline-offset-4 shrink-0"
                 >
-                  <Building className="w-4 h-4 text-[#C9A34A] shrink-0 mt-1" aria-hidden="true" />
+                  View Pricing &amp; Brokerage →
+                </Link>
+              </div>
+            </Reveal>
+            <FeaturedSolutionsTabs />
+          </div>
+        </section>
+
+        {/* 7. IPO SPOTLIGHT */}
+        <section className="py-16 md:py-24">
+          <div className="craft-shell">
+            <IpoSpotlight />
+          </div>
+        </section>
+
+        {/* 8. WHY CHOOSE THREE ARROW LEGACY + EDITORIAL QUOTE */}
+        <section className="py-16 md:py-24">
+          <div className="craft-shell">
+            <Reveal>
+              <div className="max-w-3xl mx-auto text-center mb-12">
+                <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                  Why Three Arrow Legacy
+                </span>
+                <h2 className="mt-3 craft-heading text-[#030302]">
+                  Built on clarity, discipline, and enduring accountability.
+                </h2>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                {
+                  icon: Compass,
+                  bg: "bg-[#9bd8a9]/45",
+                  title: "Goal-First Advisory",
+                  desc: "Every recommendation starts with your horizon, liquidity needs, and risk comfort—never product quotas.",
+                },
+                {
+                  icon: Landmark,
+                  bg: "bg-[#fde99b]/65",
+                  title: "Institutional Platform",
+                  desc: "Seamless access to Nuvama Wealth's research, depository custody, and multi-asset execution rails.",
+                },
+                {
+                  icon: ShieldCheck,
+                  bg: "bg-[#b8caf5]/55",
+                  title: "Compliance & Transparency",
+                  desc: "Clear disclosure of product risks, fee schedules, and direct regulated settlement channels.",
+                },
+                {
+                  icon: Users,
+                  bg: "bg-[#9ed4ef]/55",
+                  title: "Dedicated Servicing",
+                  desc: "Real human support for KYC updates, corporate actions, SIP modifications, and quarterly reviews.",
+                },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-md-2)]"
+                  >
+                    <div
+                      className={`w-11 h-11 rounded-[14px] ${item.bg} flex items-center justify-center text-[#030302]`}
+                    >
+                      <Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                    </div>
+                    <h3 className="mt-5 text-lg font-bold text-[#030302]">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[#41413f]">{item.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Literary Serif Editorial Statement (Craft Testimonial Quote style) */}
+            <div className="mt-14 max-w-4xl mx-auto rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-12 shadow-[var(--shadow-xl)] text-center relative">
+              <PaperTape color="marigold" className="mb-4" />
+              <blockquote className="font-serif-display italic text-[24px] sm:text-[30px] leading-[1.35] tracking-[-0.02em] text-[#030302]">
+                &ldquo;{siteConfig.brand.heroSupportingText}&rdquo;
+              </blockquote>
+              <div className="mt-6 inline-flex items-center gap-3">
+                <span className="w-8 h-8 rounded-full bg-[#030302] text-[#fde99b] text-xs font-bold flex items-center justify-center">
+                  TAL
+                </span>
+                <span className="text-sm font-medium text-[#41413f]">
+                  {siteConfig.brand.name} • {siteConfig.brand.partnerAssociation}
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 9. OUR ASSOCIATION WITH NUVAMA WEALTH */}
+        <section className="py-16 md:py-24">
+          <div className="craft-shell">
+            <div className="relative rounded-[24px] bg-[#030302] text-[#ffffff] p-8 md:p-12 shadow-[var(--shadow-xl)] overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                <div className="lg:col-span-7">
+                  <span className="inline-block rounded-full bg-[#9bd8a9]/20 border border-[#9bd8a9]/40 px-3.5 py-1 text-xs font-semibold text-[#9bd8a9]">
+                    Strategic Franchise Association
+                  </span>
+                  <h2 className="mt-4 craft-heading text-[#ffffff]">
+                    Our Association with Nuvama Wealth
+                  </h2>
+                  <p className="mt-5 text-[16px] leading-relaxed text-[#bebbba] max-w-2xl">
+                    Three Arrow Legacy operates as an associated franchise partner of Nuvama Wealth.
+                    This structure gives our clients the best of two worlds: Nuvama Wealth&apos;s
+                    established broking, Demat, and investment product infrastructure paired with Three
+                    Arrow Legacy&apos;s boutique, relationship-driven local advisory.
+                  </p>
+                  <div className="mt-8 flex flex-wrap gap-3.5">
+                    <Link
+                      href="/about"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#fde99b] text-[#030302] px-6 py-3.5 text-sm font-semibold hover:bg-[#9bd8a9] craft-transition"
+                    >
+                      <span>Understand Our Partnership</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href="/regulatory"
+                      className="inline-flex items-center gap-2 rounded-[14px] border border-[#ffffff]/25 text-[#ffffff] px-6 py-3.5 text-sm font-medium hover:bg-[#ffffff]/10 craft-transition"
+                    >
+                      <span>Regulatory Disclosures</span>
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 grid grid-cols-1 gap-3.5">
+                  {[
+                    {
+                      role: "Three Arrow Legacy (Primary Brand)",
+                      badgeColor: "text-[#fde99b]",
+                      text: "Client relationship ownership, financial goal discovery, local KYC assistance, and ongoing portfolio reviews.",
+                    },
+                    {
+                      role: "Nuvama Wealth (Franchise Partner Platform)",
+                      badgeColor: "text-[#9bd8a9]",
+                      text: "Principal trading & depository infrastructure, clearing & settlement, research reports, and multi-asset execution.",
+                    },
+                    {
+                      role: "Clear Boundary",
+                      badgeColor: "text-[#b8caf5]",
+                      text: "Three Arrow Legacy is an independent franchise partner website and not the official corporate website of Nuvama Wealth.",
+                    },
+                  ].map((block) => (
+                    <div
+                      key={block.role}
+                      className="rounded-[16px] border border-[#ffffff]/15 bg-[#41413f]/25 p-5 flex items-start gap-3.5"
+                    >
+                      <Building
+                        className={`w-4 h-4 ${block.badgeColor} shrink-0 mt-1`}
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className={`text-xs font-semibold uppercase tracking-wide ${block.badgeColor}`}>
+                          {block.role}
+                        </p>
+                        <p className="mt-1.5 text-sm leading-6 text-[#ffffff]/85">{block.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 10. HOW IT WORKS */}
+        <section className="py-16 md:py-24">
+          <div className="craft-shell">
+            <Reveal>
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                  How It Works
+                </span>
+                <h2 className="mt-3 craft-heading text-[#030302]">
+                  Four deliberate steps from discovery to compounding.
+                </h2>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                {
+                  step: "Step 01",
+                  tint: "bg-[#9bd8a9]/45",
+                  title: "Discovery Consultation",
+                  desc: "Share your financial goals, liquidity timelines, and existing holdings with a Three Arrow Legacy advisor.",
+                },
+                {
+                  step: "Step 02",
+                  tint: "bg-[#fde99b]/65",
+                  title: "Seamless KYC & Account Setup",
+                  desc: "Complete guided 2-in-1 Demat & Trading onboarding via official Nuvama Wealth franchise KYC workflows.",
+                },
+                {
+                  step: "Step 03",
+                  tint: "bg-[#b8caf5]/55",
+                  title: "Structured Allocation",
+                  desc: "Deploy capital thoughtfully across equities, SIPs, IPOs, fixed income, or HNI mandates aligned to your plan.",
+                },
+                {
+                  step: "Step 04",
+                  tint: "bg-[#9ed4ef]/55",
+                  title: "Ongoing Review & Rebalancing",
+                  desc: "Track performance with consolidated reporting and disciplined quarterly portfolio recalibration.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)] flex flex-col justify-between"
+                >
                   <div>
-                    <p className="font-mono-micro text-[#C9A34A]">{block.role}</p>
-                    <p className="mt-1.5 text-sm leading-6 text-white/80">{block.text}</p>
+                    <span
+                      className={`rounded-full ${item.tint} px-3 py-1 text-xs font-semibold text-[#030302] inline-block`}
+                    >
+                      {item.step}
+                    </span>
+                    <h3 className="mt-4 text-lg font-bold text-[#030302]">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[#41413f]">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 10. HOW IT WORKS */}
-      <section className="py-16 md:py-20 border-b border-[#D6DCE5]">
-        <div className="tal-shell">
-          <Reveal>
-            <div className="max-w-3xl mb-10">
-              <span className="font-mono-micro text-[#174EA6]">HOW IT WORKS</span>
-              <h2 className="mt-2 text-3xl md:text-5xl font-semibold text-[#0B1F3A]">
-                Four deliberate steps from discovery to compounding.
-              </h2>
+        {/* 11. FAQS */}
+        <section className="py-16 md:py-24">
+          <div className="craft-shell">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-4">
+                <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                  Frequently Asked Questions
+                </span>
+                <h2 className="mt-3 craft-heading-sm text-[#030302]">
+                  Clear answers before you invest.
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#41413f]">
+                  Have questions on Demat onboarding, brokerage clarity, IPOs, or regulatory safety?
+                </p>
+                <Link
+                  href="/faqs"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#e1e1e1] bg-[#ffffff] px-5 py-2.5 text-sm font-medium text-[#030302] shadow-[var(--shadow-sm)] hover:bg-[#efefef] craft-transition"
+                >
+                  View All FAQs →
+                </Link>
+              </div>
+              <div className="lg:col-span-8 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)]">
+                <FaqAccordion items={homeFaqs} defaultOpenFirst />
+              </div>
             </div>
-          </Reveal>
+          </div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                step: "STEP 01",
-                title: "Discovery Consultation",
-                desc: "Share your financial goals, liquidity timelines, and existing holdings with a Three Arrow Legacy advisor.",
-              },
-              {
-                step: "STEP 02",
-                title: "Seamless KYC & Account Setup",
-                desc: "Complete guided 2-in-1 Demat & Trading onboarding via official Nuvama Wealth franchise KYC workflows.",
-              },
-              {
-                step: "STEP 03",
-                title: "Structured Allocation",
-                desc: "Deploy capital thoughtfully across equities, SIPs, IPOs, fixed income, or HNI mandates aligned to your plan.",
-              },
-              {
-                step: "STEP 04",
-                title: "Ongoing Review & Rebalancing",
-                desc: "Track performance with consolidated reporting and disciplined quarterly portfolio recalibration.",
-              },
-            ].map((item) => (
-              <div
-                key={item.step}
-                className="border border-[#D6DCE5] bg-white p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="font-mono-micro text-[#174EA6] border border-[#D6DCE5] bg-[#F5F7FA] px-2.5 py-1 inline-block">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-4 text-xl font-semibold text-[#0B1F3A]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#525B6C]">{item.desc}</p>
+        {/* 12. FINAL CTA COLLAGE BAND */}
+        <section className="py-12 md:py-20">
+          <div className="craft-shell">
+            <div className="relative max-w-5xl mx-auto">
+              <CollageSwatch
+                color="mint"
+                className="hidden sm:block absolute -inset-3 rotate-1 opacity-75"
+              />
+              <div className="relative rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-14 text-center shadow-[var(--shadow-xl)]">
+                <span className="inline-block rounded-full bg-[#fde99b] px-4 py-1 text-xs font-semibold text-[#030302]">
+                  {siteConfig.brand.tagline}
+                </span>
+                <h2 className="mt-4 craft-heading-lg text-[#030302]">
+                  Ready to build a disciplined long-term portfolio?
+                </h2>
+                <p className="mt-5 text-[17px] text-[#41413f] max-w-2xl mx-auto leading-relaxed">
+                  Open your Demat &amp; Trading account through our Nuvama Wealth franchise
+                  onboarding or speak directly with a Three Arrow Legacy advisor.
+                </p>
+                <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+                  <DematActionButton label="Open Demat Account" variant="pill" />
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#f7f7f7] px-7 py-3.5 text-[15px] font-medium text-[#030302] hover:bg-[#efefef] hover:shadow-[var(--shadow-sm)] craft-transition"
+                  >
+                    <span>Talk to an Advisor</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 11. FAQS */}
-      <section className="py-16 md:py-20 bg-[#F5F7FA] border-b border-[#D6DCE5]">
-        <div className="tal-shell">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <span className="font-mono-micro text-[#174EA6]">FREQUENTLY ASKED QUESTIONS</span>
-              <h2 className="mt-2 text-3xl md:text-4xl font-semibold text-[#0B1F3A]">
-                Clear answers before you invest.
-              </h2>
-              <p className="mt-3 text-sm leading-6 text-[#525B6C]">
-                Have questions on Demat onboarding, brokerage clarity, IPOs, or regulatory safety?
-              </p>
-              <Link
-                href="/faqs"
-                className="mt-5 inline-flex items-center gap-2 border border-[#0B1F3A] bg-white px-4 py-2.5 font-mono-micro text-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white tal-transition-micro"
-              >
-                View All FAQs →
-              </Link>
-            </div>
-            <div className="lg:col-span-8 bg-white border border-[#D6DCE5] p-6 md:p-8">
-              <FaqAccordion items={homeFaqs} defaultOpenFirst />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 12. FINAL CTA BAND */}
-      <section className="bg-[#0B1F3A] text-white py-16 md:py-20">
-        <div className="tal-shell text-center max-w-4xl mx-auto">
-          <span className="font-mono-micro text-[#C9A34A]">{siteConfig.brand.tagline}</span>
-          <h2 className="mt-3 text-3xl md:text-5xl font-semibold text-white">
-            Ready to build a disciplined long-term portfolio?
-          </h2>
-          <p className="mt-4 text-base text-white/80 max-w-2xl mx-auto leading-7">
-            Open your Demat &amp; Trading account through our Nuvama Wealth franchise onboarding or
-            speak directly with a Three Arrow Legacy advisor.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-            <DematActionButton label="Open Demat Account" variant="gold" />
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 border border-white px-6 py-4 text-[15px] font-medium text-white hover:bg-white hover:text-[#0B1F3A] tal-transition-micro"
-            >
-              <span>Talk to an Advisor</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
     </div>
   );
 }

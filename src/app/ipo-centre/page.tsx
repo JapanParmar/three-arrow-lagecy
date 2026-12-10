@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { IpoRecord, IpoStatus } from "@/app/api/ipo/route";
 import { DematActionButton } from "@/components/DematActionButton";
+import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { siteConfig } from "@/config/siteConfig";
 
 interface IpoApiResponse {
@@ -55,39 +56,41 @@ export default function IpoCentrePage() {
   );
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#fff3e7]">
       {/* Header */}
-      <section className="border-b border-[#D6DCE5] bg-[#F5F7FA] py-14 md:py-20 bg-hairline-grid">
-        <div className="tal-shell">
+      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <div className="craft-shell pb-14 md:pb-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <span className="font-mono-micro text-[#174EA6]">PRIMARY CAPITAL MARKETS HUB</span>
-              <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#0B1F3A]">
-                IPO Centre
-              </h1>
-              <p className="mt-4 text-lg leading-7 text-[#525B6C]">
+              <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                Primary Capital Markets Hub
+              </span>
+              <h1 className="mt-4 craft-heading-lg text-[#030302]">IPO Centre</h1>
+              <p className="mt-4 text-[18px] leading-relaxed text-[#41413f]">
                 Track Open, Upcoming, and Recently Closed Mainboard &amp; SME public issues, inspect
                 issue parameters, and submit UPI/ASBA applications through your Three Arrow Legacy
                 Demat account.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <DematActionButton label="Open Demat for IPOs" variant="gold" />
+              <DematActionButton label="Open Demat for IPOs" variant="pill" />
               <button
                 type="button"
                 onClick={fetchIpos}
                 disabled={loading}
-                className="inline-flex items-center gap-2 border border-[#0B1F3A] bg-white px-5 py-4 font-mono-micro text-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white tal-transition-micro cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#ffffff] px-5 py-3.5 text-sm font-medium text-[#030302] hover:bg-[#efefef] hover:shadow-[var(--shadow-sm)] craft-transition cursor-pointer"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+                <RefreshCw
+                  className={`w-4 h-4 text-[#0087ff] ${loading ? "animate-spin" : ""}`}
+                />
                 <span>Refresh Issues</span>
               </button>
             </div>
           </div>
 
           {/* Tabs + Search */}
-          <div className="mt-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-[#D6DCE5] bg-white p-2">
-            <div className="flex flex-wrap gap-1" role="tablist" aria-label="IPO Status Tabs">
+          <div className="mt-10 flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-2.5 shadow-[var(--shadow-md)]">
+            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="IPO Status Tabs">
               {tabs.map((tab) => {
                 const isSelected = activeTab === tab.id;
                 const count = (data?.ipos || []).filter((i) => i.status === tab.id).length;
@@ -98,10 +101,10 @@ export default function IpoCentrePage() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-4 py-2.5 font-mono-micro tal-transition-micro cursor-pointer ${
+                    className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium craft-transition cursor-pointer ${
                       isSelected
-                        ? "bg-[#0B1F3A] text-white"
-                        : "text-[#525B6C] hover:bg-[#F5F7FA] hover:text-[#0B1F3A]"
+                        ? "bg-[#030302] text-[#ffffff]"
+                        : "text-[#41413f] hover:bg-[#efefef] hover:text-[#030302]"
                     }`}
                   >
                     {tab.label} ({count})
@@ -112,7 +115,7 @@ export default function IpoCentrePage() {
 
             <div className="relative md:w-72">
               <Search
-                className="w-4 h-4 text-[#525B6C] absolute left-3 top-1/2 -translate-y-1/2"
+                className="w-4 h-4 text-[#41413f] absolute left-3.5 top-1/2 -translate-y-1/2"
                 aria-hidden="true"
               />
               <input
@@ -121,20 +124,24 @@ export default function IpoCentrePage() {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter by company name..."
                 aria-label="Filter IPOs by company name"
-                className="w-full h-10 pl-9 pr-3 border border-[#D6DCE5] text-sm text-[#0B1F3A] focus:border-[#174EA6] focus:outline-none"
+                className="w-full h-10 pl-10 pr-3.5 rounded-[14px] border border-[#e1e1e1] bg-[#f7f7f7] text-sm text-[#030302] focus:bg-[#ffffff] focus:border-[#030302] focus:outline-none"
               />
             </div>
           </div>
         </div>
+        <TornPaperEdge fill="#fff3e7" />
       </section>
 
       {/* IPO Grid / Honest Feed Status */}
-      <section className="py-16 border-b border-[#D6DCE5]">
-        <div className="tal-shell">
+      <section className="py-16 md:py-24">
+        <div className="craft-shell">
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="border border-[#D6DCE5] p-6 animate-pulse h-64 bg-[#F5F7FA]" />
+                <div
+                  key={n}
+                  className="rounded-[24px] border border-[#e1e1e1] p-6 animate-pulse h-64 bg-[#ffffff]"
+                />
               ))}
             </div>
           ) : data?.configured && filtered.length > 0 ? (
@@ -142,19 +149,21 @@ export default function IpoCentrePage() {
               {filtered.map((ipo) => (
                 <article
                   key={ipo.id}
-                  className="border border-[#D6DCE5] bg-white p-6 flex flex-col justify-between hover:border-[#0B1F3A] tal-transition-micro"
+                  className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 flex flex-col justify-between shadow-[var(--shadow-xl)] hover:-translate-y-0.5 craft-transition"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E7ECF2]">
-                      <span className="font-mono-micro text-[#174EA6]">
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#efefef]">
+                      <span className="text-xs font-semibold text-[#41413f]">
                         {ipo.category} • {ipo.exchange}
                       </span>
-                      <span className="border border-[#0B1F3A] px-2 py-0.5 font-mono-micro text-[#0B1F3A]">
+                      <span className="rounded-full bg-[#9bd8a9]/45 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-[#030302]">
                         {ipo.status}
                       </span>
                     </div>
 
-                    <h2 className="mt-4 text-xl font-semibold text-[#0B1F3A]">{ipo.companyName}</h2>
+                    <h2 className="mt-4 font-sans text-xl font-bold text-[#030302]">
+                      {ipo.companyName}
+                    </h2>
 
                     <dl className="mt-4 space-y-2.5 text-sm">
                       {[
@@ -166,24 +175,24 @@ export default function IpoCentrePage() {
                         ["Listing Date", ipo.listingDate],
                       ].map(([k, v]) => (
                         <div key={k} className="flex items-center justify-between gap-4">
-                          <dt className="text-[#525B6C]">{k}</dt>
-                          <dd className="font-medium text-[#0B1F3A] text-right">{v}</dd>
+                          <dt className="text-[#41413f]">{k}</dt>
+                          <dd className="font-semibold text-[#030302] text-right">{v}</dd>
                         </div>
                       ))}
                     </dl>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#D6DCE5] flex items-center justify-between gap-3">
+                  <div className="mt-6 pt-4 border-t border-[#efefef] flex items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => setSelectedIpo(ipo)}
-                      className="font-mono-micro text-[#0B1F3A] hover:text-[#174EA6] cursor-pointer"
+                      className="text-sm font-semibold text-[#0087ff] hover:underline cursor-pointer"
                     >
                       View Details →
                     </button>
                     <Link
                       href={`/contact?service=${encodeURIComponent(`IPO: ${ipo.companyName}`)}`}
-                      className="bg-[#0B1F3A] text-white px-4 py-2 font-mono-micro hover:bg-[#174EA6] tal-transition-micro"
+                      className="rounded-full bg-[#030302] text-[#ffffff] px-4 py-2 text-xs font-medium hover:bg-[#41413f] craft-transition"
                     >
                       Apply / Contact
                     </Link>
@@ -192,17 +201,19 @@ export default function IpoCentrePage() {
               ))}
             </div>
           ) : (
-            <div className="border border-[#D6DCE5] bg-white p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-10 shadow-[var(--shadow-xl)] grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-7">
-                <span className="inline-block border border-[#C9A34A] bg-[#FBF7EC] px-3 py-1 font-mono-micro text-[#0B1F3A]">
-                  {data?.configured ? "NO ISSUES MATCHING FILTER" : "LIVE IPO DATA FEED NOT CONFIGURED"}
+                <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                  {data?.configured
+                    ? "No Issues Matching Filter"
+                    : "Live IPO Data Feed Not Configured"}
                 </span>
-                <h2 className="mt-3 text-2xl md:text-3xl font-semibold text-[#0B1F3A]">
+                <h2 className="mt-4 craft-heading-sm text-[#030302]">
                   {data?.configured
                     ? `No ${activeTab} IPOs found right now.`
                     : "Authorised IPO Data Source Required"}
                 </h2>
-                <p className="mt-3 text-base leading-7 text-[#525B6C]">
+                <p className="mt-3 text-base leading-7 text-[#41413f]">
                   {data?.configured
                     ? "Check back shortly or switch between Open, Upcoming, and Recently Closed tabs."
                     : data?.error ||
@@ -210,11 +221,11 @@ export default function IpoCentrePage() {
                       "Three Arrow Legacy does not fabricate IPO dates, price bands, lot sizes, or listing schedules. Connect an authorised exchange or Nuvama IPO feed via IPO_API_URL in your environment configuration."}
                 </p>
 
-                <div className="mt-6 border border-[#D6DCE5] bg-[#F5F7FA] p-5">
-                  <p className="font-mono-micro text-[#174EA6] mb-3">
-                    SUPPORTED ISSUE FIELDS WHEN CONNECTED
+                <div className="mt-6 rounded-[16px] border border-[#e1e1e1] bg-[#f7f7f7] p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#41413f] mb-3">
+                    Supported Issue Fields When Connected
                   </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono text-[#0B1F3A]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-medium text-[#030302]">
                     {[
                       "Company Name",
                       "Opening Date",
@@ -225,7 +236,10 @@ export default function IpoCentrePage() {
                       "Listing Date",
                       "IPO Status",
                     ].map((field) => (
-                      <div key={field} className="bg-white border border-[#D6DCE5] px-3 py-2">
+                      <div
+                        key={field}
+                        className="rounded-[10px] bg-[#ffffff] border border-[#e1e1e1] px-3 py-2"
+                      >
                         {field}
                       </div>
                     ))}
@@ -233,13 +247,15 @@ export default function IpoCentrePage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 border border-[#0B1F3A] bg-[#0B1F3A] text-white p-7 flex flex-col justify-between bg-dot-grid-dark">
+              <div className="lg:col-span-5 rounded-[20px] bg-[#030302] text-[#ffffff] p-7 flex flex-col justify-between shadow-[var(--shadow-md)]">
                 <div>
-                  <span className="font-mono-micro text-[#C9A34A]">VERIFIED EXCHANGE PORTALS</span>
-                  <h3 className="mt-2 text-xl font-semibold text-white">
+                  <span className="inline-block rounded-full bg-[#9bd8a9]/25 px-3 py-1 text-xs font-semibold text-[#9bd8a9]">
+                    Verified Exchange Portals
+                  </span>
+                  <h3 className="mt-3 text-xl font-bold text-[#ffffff]">
                     Verify Live Public Issues Directly
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-white/80">
+                  <p className="mt-2 text-sm leading-6 text-[#bebbba]">
                     Access official exchange IPO calendars or reach our IPO desk for UPI / ASBA
                     application support.
                   </p>
@@ -250,23 +266,23 @@ export default function IpoCentrePage() {
                     href={siteConfig.urls.nseIpoPortal}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between border border-[#213757] bg-[#071528] px-4 py-3 text-xs font-mono uppercase tracking-[0.05em] text-white hover:border-[#C9A34A]"
+                    className="flex items-center justify-between rounded-[14px] border border-[#ffffff]/20 bg-[#41413f]/30 px-4 py-3 text-xs font-medium text-[#ffffff] hover:border-[#fde99b] craft-transition"
                   >
                     <span>NSE India — All Upcoming &amp; Active IPOs</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#C9A34A]" />
+                    <ExternalLink className="w-3.5 h-3.5 text-[#fde99b]" />
                   </a>
                   <a
                     href={siteConfig.urls.bseIpoPortal}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between border border-[#213757] bg-[#071528] px-4 py-3 text-xs font-mono uppercase tracking-[0.05em] text-white hover:border-[#C9A34A]"
+                    className="flex items-center justify-between rounded-[14px] border border-[#ffffff]/20 bg-[#41413f]/30 px-4 py-3 text-xs font-medium text-[#ffffff] hover:border-[#fde99b] craft-transition"
                   >
                     <span>BSE India — Public Issue Desk</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#C9A34A]" />
+                    <ExternalLink className="w-3.5 h-3.5 text-[#fde99b]" />
                   </a>
                   <Link
                     href="/contact?service=IPO+Investments"
-                    className="flex items-center justify-between bg-[#C9A34A] text-[#0B1F3A] px-4 py-3.5 text-xs font-mono uppercase tracking-[0.05em] font-semibold hover:bg-white tal-transition-micro"
+                    className="flex items-center justify-between rounded-full bg-[#fde99b] text-[#030302] px-5 py-3.5 text-xs font-semibold hover:bg-[#9bd8a9] craft-transition"
                   >
                     <span>Contact Three Arrow IPO Desk</span>
                     <ArrowRight className="w-4 h-4" />
@@ -279,58 +295,68 @@ export default function IpoCentrePage() {
       </section>
 
       {/* How to Apply for IPOs */}
-      <section className="py-16 bg-[#F5F7FA]">
-        <div className="tal-shell">
-          <span className="font-mono-micro text-[#174EA6]">UPI &amp; ASBA WORKFLOW</span>
-          <h2 className="mt-2 text-3xl font-semibold text-[#0B1F3A]">
+      <section className="py-12 md:py-20">
+        <div className="craft-shell">
+          <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+            UPI &amp; ASBA Workflow
+          </span>
+          <h2 className="mt-3 craft-heading-sm text-[#030302]">
             Applying for an IPO via Three Arrow Legacy
           </h2>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
                 step: "01",
+                bg: "bg-[#9bd8a9]/45",
                 title: "Active Demat Account",
                 desc: "Ensure your 2-in-1 Demat & Trading account is open and KYC-verified prior to issue closing.",
               },
               {
                 step: "02",
+                bg: "bg-[#fde99b]/65",
                 title: "Select Category & Bid",
                 desc: "Choose Retail (up to ₹2L), sNII (₹2L–₹10L), or bNII (>₹10L via ASBA) and enter cut-off or limit price.",
               },
               {
                 step: "03",
+                bg: "bg-[#b8caf5]/55",
                 title: "Approve UPI / Bank Mandate",
                 desc: "Accept the mandate before the exchange cut-off; funds remain blocked until allotment.",
               },
             ].map((item) => (
-              <div key={item.step} className="border border-[#D6DCE5] bg-white p-6">
-                <div className="flex items-center gap-2 text-[#174EA6] font-mono-micro">
+              <div
+                key={item.step}
+                className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)]"
+              >
+                <div
+                  className={`inline-flex items-center gap-2 rounded-full ${item.bg} px-3 py-1 text-xs font-semibold text-[#030302]`}
+                >
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>STEP {item.step}</span>
+                  <span>Step {item.step}</span>
                 </div>
-                <h3 className="mt-3 text-lg font-semibold text-[#0B1F3A]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#525B6C]">{item.desc}</p>
+                <h3 className="mt-4 text-lg font-bold text-[#030302]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#41413f]">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* IPO Detail Drawer/Modal */}
+      {/* IPO Detail Modal */}
       {selectedIpo && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={selectedIpo.companyName}
-          className="fixed inset-0 z-[300] flex items-center justify-center bg-[#0B1F3A]/65 p-4"
+          className="fixed inset-0 z-[300] flex items-center justify-center bg-[#030302]/45 backdrop-blur-xs p-4"
         >
-          <div className="w-full max-w-xl border border-[#D6DCE5] bg-white p-6 md:p-8">
-            <div className="flex items-start justify-between gap-4 border-b border-[#D6DCE5] pb-4">
+          <div className="w-full max-w-xl rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)]">
+            <div className="flex items-start justify-between gap-4 border-b border-[#efefef] pb-4">
               <div>
-                <span className="font-mono-micro text-[#174EA6]">
+                <span className="inline-block rounded-full bg-[#9bd8a9]/45 px-3 py-0.5 text-xs font-semibold text-[#030302]">
                   {selectedIpo.category} • {selectedIpo.exchange}
                 </span>
-                <h3 className="mt-1 text-2xl font-semibold text-[#0B1F3A]">
+                <h3 className="mt-2 text-2xl font-bold text-[#030302]">
                   {selectedIpo.companyName}
                 </h3>
               </div>
@@ -338,14 +364,14 @@ export default function IpoCentrePage() {
                 type="button"
                 onClick={() => setSelectedIpo(null)}
                 aria-label="Close IPO Details"
-                className="p-2 border border-[#D6DCE5] hover:bg-[#F5F7FA] cursor-pointer"
+                className="w-9 h-9 rounded-full border border-[#e1e1e1] bg-[#f7f7f7] flex items-center justify-center hover:bg-[#efefef] cursor-pointer"
               >
-                <X className="w-4 h-4 text-[#0B1F3A]" />
+                <X className="w-4 h-4 text-[#030302]" />
               </button>
             </div>
 
             {selectedIpo.summary && (
-              <p className="mt-4 text-sm leading-6 text-[#525B6C]">{selectedIpo.summary}</p>
+              <p className="mt-4 text-sm leading-6 text-[#41413f]">{selectedIpo.summary}</p>
             )}
 
             <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
@@ -357,18 +383,18 @@ export default function IpoCentrePage() {
                 ["Issue Size", selectedIpo.issueSize],
                 ["Listing Date", selectedIpo.listingDate],
               ].map(([k, v]) => (
-                <div key={k} className="border border-[#D6DCE5] p-3 bg-[#F5F7FA]">
-                  <dt className="font-mono-micro text-[#525B6C]">{k}</dt>
-                  <dd className="mt-1 font-semibold text-[#0B1F3A]">{v}</dd>
+                <div key={k} className="rounded-[14px] border border-[#e1e1e1] p-3 bg-[#f7f7f7]">
+                  <dt className="text-xs font-medium text-[#41413f]">{k}</dt>
+                  <dd className="mt-1 font-bold text-[#030302]">{v}</dd>
                 </div>
               ))}
             </dl>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <DematActionButton label="Apply via Demat Portal" variant="gold" />
+              <DematActionButton label="Apply via Demat Portal" variant="pill" />
               <Link
                 href={`/contact?service=${encodeURIComponent(`IPO: ${selectedIpo.companyName}`)}`}
-                className="inline-flex items-center justify-center px-5 py-3 border border-[#0B1F3A] text-sm font-medium text-[#0B1F3A] hover:bg-[#F5F7FA]"
+                className="inline-flex items-center justify-center rounded-[14px] px-5 py-3 border border-[#e1e1e1] bg-[#f7f7f7] text-sm font-medium text-[#030302] hover:bg-[#efefef] craft-transition"
               >
                 Request IPO Assistance
               </Link>

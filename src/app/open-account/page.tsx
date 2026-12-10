@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, FileText, Lock, ShieldCheck } from "lucide-re
 import Link from "next/link";
 import { DematActionButton } from "@/components/DematActionButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { faqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
@@ -15,30 +16,30 @@ export default function OpenAccountPage() {
   const accountFaqs = faqs.filter((f) => f.category === "Account Opening & KYC");
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#fff3e7]">
       {/* Hero */}
-      <section className="border-b border-[#D6DCE5] bg-[#0B1F3A] text-white py-16 md:py-22 bg-dot-grid-dark">
-        <div className="tal-shell grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <div className="craft-shell pb-16 md:pb-22 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8">
-            <span className="font-mono-micro text-[#C9A34A]">
-              NUVAMA WEALTH – FRANCHISE PARTNER ONBOARDING
+            <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+              Nuvama Wealth – Franchise Partner Onboarding
             </span>
-            <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.06]">
+            <h1 className="mt-4 craft-heading-lg text-[#030302]">
               Open Your Demat &amp; Trading Account
             </h1>
-            <p className="mt-5 text-lg leading-7 text-white/80 max-w-2xl">
+            <p className="mt-5 text-[18px] leading-relaxed text-[#41413f] max-w-2xl">
               Unlock unified access to Equity Trading, IPOs, Mutual Funds, Bonds, and Wealth
               Management with dedicated Three Arrow Legacy servicing.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <DematActionButton
                 label="Open Demat Account"
-                variant="gold"
+                variant="pill"
                 redirectOnlyIfConfigured
               />
               <Link
                 href="/contact?service=Demat+Accounts"
-                className="inline-flex items-center gap-2 border border-white px-6 py-4 text-[15px] font-medium text-white hover:bg-white hover:text-[#0B1F3A] tal-transition-micro"
+                className="inline-flex items-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#ffffff]/80 px-6 py-3.5 text-[15px] font-medium text-[#030302] hover:bg-[#ffffff] hover:shadow-[var(--shadow-sm)] craft-transition"
               >
                 <span>Request Assisted KYC</span>
                 <ArrowRight className="w-4 h-4" />
@@ -46,53 +47,71 @@ export default function OpenAccountPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 border border-[#213757] bg-[#071528] p-6 space-y-4">
-            <div className="flex items-center gap-2 text-[#C9A34A]">
-              <Lock className="w-4 h-4" aria-hidden="true" />
-              <span className="font-mono-micro">OFFICIAL KYC SECURITY</span>
+          <div className="lg:col-span-4 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-xl)] space-y-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-[12px] bg-[#9bd8a9]/50 flex items-center justify-center text-[#030302]">
+                <Lock className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#030302]">
+                Official KYC Security
+              </span>
             </div>
-            <p className="text-sm leading-6 text-white/80">
+            <p className="text-sm leading-6 text-[#41413f]">
               Three Arrow Legacy never collects PAN, Aadhaar, or banking passwords on unverified
               website forms. All KYC happens strictly via the official Nuvama Wealth franchise
               onboarding workflow.
             </p>
-            <div className="border-t border-[#213757] pt-3 font-mono-micro text-white/60">
-              CDSL / NSDL DEPOSITORY ALIGNED
+            <div className="border-t border-[#efefef] pt-3 text-xs font-semibold text-[#030302]">
+              CDSL / NSDL Depository Aligned
             </div>
           </div>
         </div>
+        <TornPaperEdge fill="#fff3e7" />
       </section>
 
       {/* Account Opening Benefits */}
-      <section className="py-16 border-b border-[#D6DCE5]">
-        <div className="tal-shell">
-          <span className="font-mono-micro text-[#174EA6]">ACCOUNT OPENING BENEFITS</span>
-          <h2 className="mt-2 text-3xl font-semibold text-[#0B1F3A]">
+      <section className="py-16 md:py-24">
+        <div className="craft-shell">
+          <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+            Account Opening Benefits
+          </span>
+          <h2 className="mt-3 craft-heading-sm text-[#030302]">
             One relationship. Multi-asset readiness.
           </h2>
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#D6DCE5] divide-y md:divide-y-0 md:divide-x divide-[#D6DCE5]">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 title: "Unified 2-in-1 Access",
                 desc: "Hold equities, ETFs, sovereign bonds, and mutual funds inside one consolidated Demat account.",
+                bg: "bg-[#9bd8a9]/40",
               },
               {
                 title: "IPO & ASBA/UPI Ready",
                 desc: "Apply smoothly to Mainboard and SME public issues with direct Demat allotment credit.",
+                bg: "bg-[#fde99b]/60",
               },
               {
                 title: "Dedicated Servicing Desk",
                 desc: "Human support from Three Arrow Legacy for KYC updates, nominations, and portfolio reviews.",
+                bg: "bg-[#b8caf5]/50",
               },
               {
                 title: "Research & Reporting",
                 desc: "Access equity research, consolidated holding statements, and annual capital gains summaries.",
+                bg: "bg-[#9ed4ef]/50",
               },
             ].map((b) => (
-              <div key={b.title} className="p-6">
-                <CheckCircle2 className="w-5 h-5 text-[#174EA6]" aria-hidden="true" />
-                <h3 className="mt-3 text-lg font-semibold text-[#0B1F3A]">{b.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#525B6C]">{b.desc}</p>
+              <div
+                key={b.title}
+                className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)]"
+              >
+                <div
+                  className={`w-10 h-10 rounded-[12px] ${b.bg} flex items-center justify-center text-[#030302]`}
+                >
+                  <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-[#030302]">{b.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#41413f]">{b.desc}</p>
               </div>
             ))}
           </div>
@@ -100,44 +119,55 @@ export default function OpenAccountPage() {
       </section>
 
       {/* Account Types */}
-      <section className="py-16 bg-[#F5F7FA] border-b border-[#D6DCE5]">
-        <div className="tal-shell">
-          <span className="font-mono-micro text-[#174EA6]">ACCOUNT CATEGORIES</span>
-          <h2 className="mt-2 text-3xl font-semibold text-[#0B1F3A]">
-            Account Types Supported
-          </h2>
+      <section className="py-12 md:py-20">
+        <div className="craft-shell">
+          <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+            Account Categories
+          </span>
+          <h2 className="mt-3 craft-heading-sm text-[#030302]">Account Types Supported</h2>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 type: "INDIVIDUAL",
+                tint: "bg-[#9bd8a9]/45",
                 title: "Resident Individual Account",
                 desc: "Paperless digital e-KYC onboarding for resident Indian citizens investing in equities, MFs, IPOs, and bonds.",
               },
               {
                 type: "JOINT / FAMILY",
+                tint: "bg-[#fde99b]/65",
                 title: "Joint Demat Account",
                 desc: "Up to three holders with clear survivorship and nomination continuity for family holdings.",
               },
               {
                 type: "HUF & CORPORATE",
+                tint: "bg-[#b8caf5]/55",
                 title: "HUF / Partnership / Corporate",
                 desc: "Assisted documentation for Hindu Undivided Families, LLPs, and private/public company treasuries.",
               },
               {
                 type: "NRI (PIS / NON-PIS)",
+                tint: "bg-[#9ed4ef]/55",
                 title: "Non-Resident Indian Accounts",
                 desc: "Compliant NRE/NRO Demat & Trading workflows for NRIs participating in Indian capital markets.",
               },
             ].map((acc) => (
-              <div key={acc.type} className="border border-[#D6DCE5] bg-white p-6 flex flex-col justify-between">
+              <div
+                key={acc.type}
+                className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)] flex flex-col justify-between"
+              >
                 <div>
-                  <span className="font-mono-micro text-[#C9A34A]">{acc.type}</span>
-                  <h3 className="mt-2 text-lg font-semibold text-[#0B1F3A]">{acc.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#525B6C]">{acc.desc}</p>
+                  <span
+                    className={`inline-block rounded-full ${acc.tint} px-3 py-1 text-[11px] font-semibold text-[#030302]`}
+                  >
+                    {acc.type}
+                  </span>
+                  <h3 className="mt-4 text-lg font-bold text-[#030302]">{acc.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#41413f]">{acc.desc}</p>
                 </div>
                 <Link
                   href={`/contact?service=${encodeURIComponent(`Account Opening (${acc.type})`)}`}
-                  className="mt-5 font-mono-micro text-[#174EA6] hover:text-[#0B1F3A]"
+                  className="mt-5 text-sm font-semibold text-[#0087ff] hover:underline"
                 >
                   Request Checklist →
                 </Link>
@@ -148,14 +178,14 @@ export default function OpenAccountPage() {
       </section>
 
       {/* Step-by-step Process & Required Documents */}
-      <section className="py-16 border-b border-[#D6DCE5]">
-        <div className="tal-shell grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section className="py-12 md:py-20">
+        <div className="craft-shell grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Steps */}
           <div className="lg:col-span-7">
-            <span className="font-mono-micro text-[#174EA6]">STEP-BY-STEP PROCESS</span>
-            <h2 className="mt-2 text-3xl font-semibold text-[#0B1F3A]">
-              How Account Opening Works
-            </h2>
+            <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+              Step-by-Step Process
+            </span>
+            <h2 className="mt-3 craft-heading-sm text-[#030302]">How Account Opening Works</h2>
             <div className="mt-6 space-y-4">
               {[
                 {
@@ -179,13 +209,16 @@ export default function OpenAccountPage() {
                   desc: "Complete Aadhaar e-Sign and quick video IPV. Account credentials are issued upon exchange/depository activation.",
                 },
               ].map((s) => (
-                <div key={s.step} className="border border-[#D6DCE5] p-5 flex gap-4 bg-white">
-                  <span className="font-mono text-sm font-semibold text-[#174EA6] shrink-0 pt-0.5">
+                <div
+                  key={s.step}
+                  className="rounded-[20px] border border-[#e1e1e1] p-5 flex gap-4 bg-[#ffffff] shadow-[var(--shadow-md-2)]"
+                >
+                  <span className="w-9 h-9 rounded-full bg-[#fde99b] text-[#030302] text-xs font-bold flex items-center justify-center shrink-0">
                     {s.step}
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-[#0B1F3A]">{s.title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-[#525B6C]">{s.desc}</p>
+                    <h3 className="text-lg font-bold text-[#030302]">{s.title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#41413f]">{s.desc}</p>
                   </div>
                 </div>
               ))}
@@ -194,15 +227,15 @@ export default function OpenAccountPage() {
 
           {/* Required Documents */}
           <div className="lg:col-span-5">
-            <div className="border border-[#0B1F3A] bg-[#F5F7FA] p-7">
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-8 shadow-[var(--shadow-xl)]">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#174EA6]" aria-hidden="true" />
-                <span className="font-mono-micro text-[#174EA6]">REQUIRED DOCUMENTS</span>
+                <FileText className="w-4 h-4 text-[#0087ff]" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#41413f]">
+                  Required Documents
+                </span>
               </div>
-              <h2 className="mt-2 text-2xl font-semibold text-[#0B1F3A]">
-                Individual KYC Checklist
-              </h2>
-              <ul className="mt-5 space-y-3 text-sm text-[#252B36]">
+              <h2 className="mt-2 craft-heading-sm text-[#030302]">Individual KYC Checklist</h2>
+              <ul className="mt-5 space-y-3 text-sm text-[#41413f]">
                 {[
                   "PAN Card (mandatory for all capital market accounts)",
                   "Aadhaar Card (linked to mobile number for Aadhaar e-Sign)",
@@ -212,22 +245,22 @@ export default function OpenAccountPage() {
                   "Nominee Details (recommended under SEBI nomination norms)",
                 ].map((doc) => (
                   <li key={doc} className="flex items-start gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-[#174EA6] shrink-0 mt-0.5" />
+                    <ShieldCheck className="w-4 h-4 text-[#030302] shrink-0 mt-0.5" />
                     <span>{doc}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-6 pt-5 border-t border-[#D6DCE5] space-y-3">
+              <div className="mt-6 pt-5 border-t border-[#efefef] space-y-3">
                 <DematActionButton
                   label="Proceed to Open Account"
-                  variant="navy"
+                  variant="pill"
                   className="w-full"
                   redirectOnlyIfConfigured
                 />
                 <Link
                   href="/downloads"
-                  className="block text-center font-mono-micro text-[#174EA6] hover:text-[#0B1F3A]"
+                  className="block text-center text-xs font-semibold text-[#0087ff] hover:underline"
                 >
                   Download Offline KYC &amp; Account Forms →
                 </Link>
@@ -238,13 +271,15 @@ export default function OpenAccountPage() {
       </section>
 
       {/* Account Opening FAQs */}
-      <section className="py-16 bg-[#F5F7FA]">
-        <div className="tal-shell max-w-4xl">
-          <span className="font-mono-micro text-[#174EA6]">ACCOUNT OPENING FAQS</span>
-          <h2 className="mt-2 text-3xl font-semibold text-[#0B1F3A] mb-6">
+      <section className="py-12 md:py-20">
+        <div className="craft-shell max-w-4xl">
+          <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+            Account Opening FAQs
+          </span>
+          <h2 className="mt-3 craft-heading-sm text-[#030302] mb-6">
             Common Onboarding Questions
           </h2>
-          <div className="bg-white border border-[#D6DCE5] p-6 md:p-8">
+          <div className="rounded-[24px] bg-[#ffffff] border border-[#e1e1e1] p-6 md:p-8 shadow-[var(--shadow-xl)]">
             <FaqAccordion items={accountFaqs} defaultOpenFirst />
           </div>
         </div>

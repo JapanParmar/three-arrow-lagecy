@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DematActionButton } from "@/components/DematActionButton";
+import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { financialServices, getServiceBySlug } from "@/data/services";
 
@@ -38,40 +39,42 @@ export default async function ServiceDetailPage({
     .slice(0, 3);
 
   return (
-    <div className="bg-white">
-      <section className="border-b border-[#D6DCE5] bg-[#F5F7FA] py-12 md:py-16 bg-hairline-grid">
-        <div className="tal-shell">
+    <div className="bg-[#fff3e7]">
+      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <div className="craft-shell pb-14 md:pb-20">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 font-mono-micro text-[#525B6C] hover:text-[#0B1F3A]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-4 py-1.5 text-xs font-semibold text-[#030302] hover:bg-[#ffffff] craft-transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to All Services</span>
           </Link>
 
-          <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2.5 border border-[#D6DCE5] bg-white px-3 py-1.5">
-                <ServiceIcon name={service.iconName} className="w-4 h-4 text-[#174EA6]" />
-                <span className="font-mono-micro text-[#174EA6]">{service.category}</span>
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#fde99b] px-3.5 py-1.5">
+                <ServiceIcon name={service.iconName} className="w-4 h-4 text-[#030302]" />
+                <span className="text-xs font-semibold text-[#030302]">{service.category}</span>
               </div>
-              <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-[#0B1F3A]">
-                {service.title}
-              </h1>
-              <p className="mt-4 text-lg leading-7 text-[#252B36]">{service.overview}</p>
-              <p className="mt-3 text-base leading-7 text-[#525B6C]">
+              <h1 className="mt-4 craft-heading-lg text-[#030302]">{service.title}</h1>
+              <p className="mt-4 text-[18px] leading-relaxed text-[#030302] font-medium">
+                {service.overview}
+              </p>
+              <p className="mt-3 text-base leading-7 text-[#41413f]">
                 {service.detailedDescription}
               </p>
             </div>
 
-            <div className="lg:col-span-4 border border-[#0B1F3A] bg-[#0B1F3A] text-white p-6 space-y-4">
-              <span className="font-mono-micro text-[#C9A34A]">SUITABLE FOR</span>
-              <p className="text-sm leading-6 text-white/85">{service.idealFor}</p>
+            <div className="lg:col-span-4 rounded-[24px] bg-[#030302] text-[#ffffff] p-7 shadow-[var(--shadow-xl)] space-y-4">
+              <span className="inline-block rounded-full bg-[#9bd8a9]/25 px-3 py-1 text-xs font-semibold text-[#9bd8a9]">
+                Suitable For
+              </span>
+              <p className="text-sm leading-6 text-[#ffffff]/85">{service.idealFor}</p>
               <div className="pt-2 space-y-2.5">
-                <DematActionButton label="Open Demat Account" variant="gold" className="w-full" />
+                <DematActionButton label="Open Demat Account" variant="soft" className="w-full" />
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="block w-full text-center border border-white py-3.5 text-sm font-medium text-white hover:bg-white hover:text-[#0B1F3A] tal-transition-micro"
+                  className="block w-full text-center rounded-[14px] border border-[#ffffff]/25 py-3.5 px-4 text-sm font-medium text-[#ffffff] hover:bg-[#ffffff]/10 craft-transition"
                 >
                   Contact Advisor for {service.shortTitle}
                 </Link>
@@ -79,31 +82,39 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </div>
+        <TornPaperEdge fill="#fff3e7" />
       </section>
 
       {/* Features & Benefits */}
-      <section className="py-16 border-b border-[#D6DCE5]">
-        <div className="tal-shell grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="border border-[#D6DCE5] p-8 bg-white">
-            <span className="font-mono-micro text-[#174EA6]">CAPABILITY HIGHLIGHTS</span>
-            <h2 className="mt-2 text-2xl font-semibold text-[#0B1F3A]">Key Features</h2>
+      <section className="py-16 md:py-24">
+        <div className="craft-shell grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-[24px] border border-[#e1e1e1] p-8 bg-[#ffffff] shadow-[var(--shadow-xl)]">
+            <span className="inline-block rounded-full bg-[#9bd8a9]/45 px-3 py-1 text-xs font-semibold text-[#030302]">
+              Capability Highlights
+            </span>
+            <h2 className="mt-3 craft-heading-sm text-[#030302]">Key Features</h2>
             <ul className="mt-5 space-y-3">
               {service.keyFeatures.map((feat) => (
-                <li key={feat} className="flex items-start gap-3 text-sm leading-6 text-[#252B36]">
-                  <CheckCircle2 className="w-4 h-4 text-[#174EA6] shrink-0 mt-1" />
+                <li key={feat} className="flex items-start gap-3 text-sm leading-6 text-[#41413f]">
+                  <CheckCircle2 className="w-4 h-4 text-[#030302] shrink-0 mt-1" />
                   <span>{feat}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="border border-[#D6DCE5] p-8 bg-white">
-            <span className="font-mono-micro text-[#C9A34A]">CLIENT OUTCOME</span>
-            <h2 className="mt-2 text-2xl font-semibold text-[#0B1F3A]">Investor Benefits</h2>
+          <div className="rounded-[24px] border border-[#e1e1e1] p-8 bg-[#ffffff] shadow-[var(--shadow-xl)]">
+            <span className="inline-block rounded-full bg-[#fde99b]/65 px-3 py-1 text-xs font-semibold text-[#030302]">
+              Client Outcome
+            </span>
+            <h2 className="mt-3 craft-heading-sm text-[#030302]">Investor Benefits</h2>
             <ul className="mt-5 space-y-3">
               {service.benefits.map((benefit) => (
-                <li key={benefit} className="flex items-start gap-3 text-sm leading-6 text-[#252B36]">
-                  <CheckCircle2 className="w-4 h-4 text-[#C9A34A] shrink-0 mt-1" />
+                <li
+                  key={benefit}
+                  className="flex items-start gap-3 text-sm leading-6 text-[#41413f]"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#ff4500] shrink-0 mt-1" />
                   <span>{benefit}</span>
                 </li>
               ))}
@@ -111,35 +122,35 @@ export default async function ServiceDetailPage({
           </div>
         </div>
 
-        <div className="tal-shell mt-6">
-          <div className="border border-[#D6DCE5] bg-[#F5F7FA] p-5 flex items-start gap-3">
-            <ShieldAlert className="w-4 h-4 text-[#0B1F3A] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-xs leading-5 text-[#525B6C]">
-              <strong className="text-[#0B1F3A]">Regulatory Note:</strong> {service.regulatoryNote}
+        <div className="craft-shell mt-6">
+          <div className="rounded-[16px] border border-[#e1e1e1] bg-[#ffffff] p-5 shadow-[var(--shadow-sm)] flex items-start gap-3">
+            <ShieldAlert className="w-4 h-4 text-[#ff4500] shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-xs leading-5 text-[#41413f]">
+              <strong className="text-[#030302]">Regulatory Note:</strong> {service.regulatoryNote}
             </p>
           </div>
         </div>
       </section>
 
       {/* Related Services */}
-      <section className="py-14 bg-[#F5F7FA]">
-        <div className="tal-shell">
-          <h2 className="text-2xl font-semibold text-[#0B1F3A] mb-6">
-            Explore Other Services
-          </h2>
+      <section className="py-12 md:py-20">
+        <div className="craft-shell">
+          <h2 className="craft-heading-sm text-[#030302] mb-6">Explore Other Services</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {related.map((item) => (
               <Link
                 key={item.slug}
                 href={`/services/${item.slug}`}
-                className="border border-[#D6DCE5] bg-white p-6 hover:border-[#0B1F3A] tal-transition-micro flex flex-col justify-between"
+                className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] hover:-translate-y-0.5 craft-transition flex flex-col justify-between"
               >
                 <div>
-                  <span className="font-mono-micro text-[#174EA6]">{item.category}</span>
-                  <h3 className="mt-2 text-lg font-semibold text-[#0B1F3A]">{item.title}</h3>
-                  <p className="mt-2 text-sm text-[#525B6C]">{item.overview}</p>
+                  <span className="inline-block rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-0.5 text-[11px] font-semibold text-[#41413f]">
+                    {item.category}
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold text-[#030302]">{item.title}</h3>
+                  <p className="mt-2 text-sm text-[#41413f] leading-relaxed">{item.overview}</p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1 font-mono-micro text-[#0B1F3A]">
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#0087ff]">
                   Learn More <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>

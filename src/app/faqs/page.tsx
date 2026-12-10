@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { faqCategories, faqs, type FaqCategory } from "@/data/faqs";
 
 export default function FaqsPage() {
@@ -19,16 +20,16 @@ export default function FaqsPage() {
   });
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#fff3e7]">
       {/* Header */}
-      <section className="border-b border-[#D6DCE5] bg-[#F5F7FA] py-14 md:py-20 bg-hairline-grid">
-        <div className="tal-shell">
+      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <div className="craft-shell pb-14 md:pb-20">
           <div className="max-w-3xl">
-            <span className="font-mono-micro text-[#174EA6]">INVESTOR KNOWLEDGE BASE</span>
-            <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#0B1F3A]">
-              Frequently Asked Questions
-            </h1>
-            <p className="mt-4 text-lg leading-7 text-[#525B6C]">
+            <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+              Investor Knowledge Base
+            </span>
+            <h1 className="mt-4 craft-heading-lg text-[#030302]">Frequently Asked Questions</h1>
+            <p className="mt-4 text-[18px] leading-relaxed text-[#41413f]">
               Structured answers covering Demat &amp; KYC onboarding, trading, mutual funds, IPO
               applications, PMS/AIF eligibility, and regulatory safeguards.
             </p>
@@ -38,7 +39,7 @@ export default function FaqsPage() {
           <div className="mt-8 space-y-4">
             <div className="relative max-w-md">
               <Search
-                className="w-4 h-4 text-[#525B6C] absolute left-3.5 top-1/2 -translate-y-1/2"
+                className="w-4 h-4 text-[#41413f] absolute left-4 top-1/2 -translate-y-1/2"
                 aria-hidden="true"
               />
               <input
@@ -47,11 +48,15 @@ export default function FaqsPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search questions (e.g., KYC, IPO, PMS, DDPI)..."
                 aria-label="Search FAQs"
-                className="w-full h-11 pl-10 pr-4 bg-white border border-[#D6DCE5] text-sm text-[#0B1F3A] focus:border-[#174EA6] focus:outline-none"
+                className="w-full h-12 pl-11 pr-4 rounded-[14px] bg-[#ffffff] border border-[#e1e1e1] text-sm text-[#030302] shadow-[var(--shadow-sm)] focus:border-[#030302] focus:outline-none"
               />
             </div>
 
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="FAQ Categories">
+            <div
+              className="inline-flex flex-wrap gap-1.5 rounded-full bg-[#ffffff]/90 border border-[#e1e1e1] p-1.5 shadow-[var(--shadow-sm)]"
+              role="tablist"
+              aria-label="FAQ Categories"
+            >
               {(["All", ...faqCategories] as const).map((cat) => {
                 const selected = activeCategory === cat;
                 return (
@@ -61,10 +66,10 @@ export default function FaqsPage() {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveCategory(cat)}
-                    className={`px-3.5 py-2 font-mono-micro border tal-transition-micro cursor-pointer ${
+                    className={`rounded-full px-4 py-2 text-xs font-medium craft-transition cursor-pointer ${
                       selected
-                        ? "bg-[#0B1F3A] text-white border-[#0B1F3A]"
-                        : "bg-white text-[#252B36] border-[#D6DCE5] hover:border-[#0B1F3A]"
+                        ? "bg-[#030302] text-[#ffffff]"
+                        : "text-[#41413f] hover:bg-[#efefef] hover:text-[#030302]"
                     }`}
                   >
                     {cat}
@@ -74,18 +79,19 @@ export default function FaqsPage() {
             </div>
           </div>
         </div>
+        <TornPaperEdge fill="#fff3e7" />
       </section>
 
       {/* Accordion List */}
-      <section className="py-16 border-b border-[#D6DCE5]">
-        <div className="tal-shell max-w-4xl">
+      <section className="py-16 md:py-24">
+        <div className="craft-shell max-w-4xl">
           {filtered.length > 0 ? (
-            <div className="border border-[#D6DCE5] bg-white p-6 md:p-8">
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)]">
               <FaqAccordion items={filtered} defaultOpenFirst />
             </div>
           ) : (
-            <div className="border border-[#D6DCE5] bg-[#F5F7FA] p-8 text-center">
-              <p className="text-base font-medium text-[#0B1F3A]">
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-10 text-center shadow-[var(--shadow-xl)]">
+              <p className="text-base font-medium text-[#030302]">
                 No FAQs matched &ldquo;{query}&rdquo;.
               </p>
               <button
@@ -94,7 +100,7 @@ export default function FaqsPage() {
                   setQuery("");
                   setActiveCategory("All");
                 }}
-                className="mt-4 bg-[#0B1F3A] text-white px-4 py-2 font-mono-micro cursor-pointer"
+                className="mt-4 rounded-full bg-[#030302] text-[#ffffff] px-5 py-2.5 text-xs font-semibold cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -104,20 +110,24 @@ export default function FaqsPage() {
       </section>
 
       {/* Still have questions */}
-      <section className="py-14 bg-[#F5F7FA]">
-        <div className="tal-shell flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <span className="font-mono-micro text-[#174EA6]">NEED PERSONALISED CLARITY?</span>
-            <h2 className="mt-1 text-2xl font-semibold text-[#0B1F3A]">
-              Speak directly with our advisory desk.
-            </h2>
+      <section className="py-10 md:py-16">
+        <div className="craft-shell max-w-4xl">
+          <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 shadow-[var(--shadow-xl)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <span className="inline-block rounded-full bg-[#fde99b] px-3 py-1 text-xs font-semibold text-[#030302]">
+                Need Personalised Clarity?
+              </span>
+              <h2 className="mt-2.5 craft-heading-sm text-[#030302]">
+                Speak directly with our advisory desk.
+              </h2>
+            </div>
+            <Link
+              href="/contact"
+              className="rounded-full bg-[#030302] text-[#ffffff] px-6 py-3.5 text-sm font-medium hover:bg-[#41413f] craft-transition shrink-0"
+            >
+              Contact Us →
+            </Link>
           </div>
-          <Link
-            href="/contact"
-            className="bg-[#0B1F3A] text-white px-6 py-3.5 text-sm font-medium hover:bg-[#174EA6] tal-transition-micro"
-          >
-            Contact Us →
-          </Link>
         </div>
       </section>
     </div>

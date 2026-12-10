@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Clock, ExternalLink, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { CollageSwatch, TornPaperEdge } from "@/components/ScrapbookElements";
 import { siteConfig } from "@/config/siteConfig";
 
 export const metadata: Metadata = {
@@ -12,46 +13,53 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-white">
-      {/* Top Contact Hub (Blueprint /contact layout) */}
-      <section className="border-b border-[#D6DCE5] py-14 md:py-20 bg-hairline-grid">
-        <div className="tal-shell grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <div className="bg-[#fff3e7]">
+      {/* Top Contact Hub */}
+      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <div className="craft-shell pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <span className="font-mono-micro text-[#174EA6]">CONTACT THREE ARROW LEGACY</span>
-            <h1 className="mt-3 text-4xl sm:text-5xl font-semibold text-[#0B1F3A]">
-              Contact Us
-            </h1>
-            <p className="mt-4 text-base leading-7 text-[#525B6C]">
+            <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+              Contact Three Arrow Legacy
+            </span>
+            <h1 className="mt-4 craft-heading-lg text-[#030302]">Contact Us</h1>
+            <p className="mt-4 text-[17px] leading-relaxed text-[#41413f]">
               Reach our wealth &amp; investment desk for Demat account onboarding, equity &amp; IPO
               support, mutual fund reviews, or HNI mandates.
             </p>
 
             {/* Business Hours */}
-            <div className="mt-8 border border-[#D6DCE5] bg-[#F5F7FA] p-5">
-              <div className="flex items-center gap-2 text-[#174EA6]">
-                <Clock className="w-4 h-4" aria-hidden="true" />
-                <span className="font-mono-micro">BUSINESS HOURS</span>
+            <div className="mt-8 rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)]">
+              <div className="flex items-center gap-2 text-[#030302]">
+                <Clock className="w-4 h-4 text-[#0087ff]" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  Business Hours
+                </span>
               </div>
               <dl className="mt-4 space-y-2.5 text-sm">
                 {siteConfig.contact.businessHours.map((row) => (
-                  <div key={row.days} className="flex flex-col sm:flex-row sm:justify-between gap-1">
-                    <dt className="font-medium text-[#0B1F3A]">{row.days}</dt>
-                    <dd className="text-[#525B6C]">{row.hours}</dd>
+                  <div
+                    key={row.days}
+                    className="flex flex-col sm:flex-row sm:justify-between gap-1"
+                  >
+                    <dt className="font-semibold text-[#030302]">{row.days}</dt>
+                    <dd className="text-[#41413f]">{row.hours}</dd>
                   </div>
                 ))}
               </dl>
             </div>
           </div>
 
-          {/* 4 Bordered Contact Channels (Blueprint ContactRouteCard pattern) */}
-          <div className="lg:col-span-7 border-t border-[#0B1F3A] divide-y divide-[#D6DCE5]">
+          {/* 4 Contact Channels inside Floating White Card */}
+          <div className="lg:col-span-7 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)] divide-y divide-[#efefef]">
             {/* Phone */}
-            <div className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-[#174EA6] shrink-0 mt-1" aria-hidden="true" />
+                <div className="w-10 h-10 rounded-[12px] bg-[#9bd8a9]/45 flex items-center justify-center shrink-0">
+                  <Phone className="w-5 h-5 text-[#030302]" aria-hidden="true" />
+                </div>
                 <div>
-                  <span className="font-mono-micro text-[#525B6C]">TELEPHONE DESK</span>
-                  <h2 className="mt-1 text-xl font-semibold text-[#0B1F3A]">
+                  <span className="text-xs font-semibold text-[#41413f]">Telephone Desk</span>
+                  <h2 className="mt-1 font-sans text-lg font-bold text-[#030302]">
                     {siteConfig.contact.phoneDisplay}
                   </h2>
                 </div>
@@ -59,25 +67,26 @@ export default function ContactPage() {
               {siteConfig.contact.phoneConfigured ? (
                 <a
                   href={siteConfig.contact.phoneHref}
-                  className="inline-flex items-center justify-center border border-[#0B1F3A] px-4 py-2 font-mono-micro text-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white tal-transition-micro"
+                  className="inline-flex items-center justify-center rounded-full bg-[#030302] text-[#ffffff] px-5 py-2.5 text-xs font-semibold hover:bg-[#41413f] craft-transition"
                 >
                   Call Now →
                 </a>
               ) : (
-                <span className="font-mono-micro text-[#7A8496]">SET NEXT_PUBLIC_BUSINESS_PHONE</span>
+                <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-[11px] font-medium text-[#41413f]">
+                  SET NEXT_PUBLIC_BUSINESS_PHONE
+                </span>
               )}
             </div>
 
             {/* WhatsApp */}
             <div className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <MessageSquare
-                  className="w-5 h-5 text-[#174EA6] shrink-0 mt-1"
-                  aria-hidden="true"
-                />
+                <div className="w-10 h-10 rounded-[12px] bg-[#fde99b]/65 flex items-center justify-center shrink-0">
+                  <MessageSquare className="w-5 h-5 text-[#030302]" aria-hidden="true" />
+                </div>
                 <div>
-                  <span className="font-mono-micro text-[#525B6C]">WHATSAPP ADVISORY</span>
-                  <h2 className="mt-1 text-xl font-semibold text-[#0B1F3A]">
+                  <span className="text-xs font-semibold text-[#41413f]">WhatsApp Advisory</span>
+                  <h2 className="mt-1 font-sans text-lg font-bold text-[#030302]">
                     {siteConfig.contact.whatsappDisplay}
                   </h2>
                 </div>
@@ -87,23 +96,27 @@ export default function ContactPage() {
                   href={siteConfig.contact.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 bg-[#0B1F3A] text-white px-4 py-2 font-mono-micro hover:bg-[#174EA6] tal-transition-micro"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#030302] text-[#ffffff] px-5 py-2.5 text-xs font-semibold hover:bg-[#41413f] craft-transition"
                 >
                   <span>Chat on WhatsApp</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               ) : (
-                <span className="font-mono-micro text-[#7A8496]">SET NEXT_PUBLIC_WHATSAPP_NUMBER</span>
+                <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-[11px] font-medium text-[#41413f]">
+                  SET NEXT_PUBLIC_WHATSAPP_NUMBER
+                </span>
               )}
             </div>
 
             {/* Email */}
             <div className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <Mail className="w-5 h-5 text-[#174EA6] shrink-0 mt-1" aria-hidden="true" />
+                <div className="w-10 h-10 rounded-[12px] bg-[#b8caf5]/55 flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5 text-[#030302]" aria-hidden="true" />
+                </div>
                 <div>
-                  <span className="font-mono-micro text-[#525B6C]">BUSINESS EMAIL</span>
-                  <h2 className="mt-1 text-xl font-semibold text-[#0B1F3A] break-all">
+                  <span className="text-xs font-semibold text-[#41413f]">Business Email</span>
+                  <h2 className="mt-1 font-sans text-lg font-bold text-[#030302] break-all">
                     {siteConfig.contact.emailDisplay}
                   </h2>
                 </div>
@@ -111,108 +124,135 @@ export default function ContactPage() {
               {siteConfig.contact.emailConfigured ? (
                 <a
                   href={siteConfig.contact.emailHref}
-                  className="inline-flex items-center justify-center border border-[#0B1F3A] px-4 py-2 font-mono-micro text-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white tal-transition-micro"
+                  className="inline-flex items-center justify-center rounded-full bg-[#030302] text-[#ffffff] px-5 py-2.5 text-xs font-semibold hover:bg-[#41413f] craft-transition"
                 >
                   Send Email →
                 </a>
               ) : (
-                <span className="font-mono-micro text-[#7A8496]">SET NEXT_PUBLIC_BUSINESS_EMAIL</span>
+                <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-[11px] font-medium text-[#41413f]">
+                  SET NEXT_PUBLIC_BUSINESS_EMAIL
+                </span>
               )}
             </div>
 
             {/* Office Address */}
-            <div className="py-6 flex items-start gap-3.5 border-b border-[#D6DCE5]">
-              <MapPin className="w-5 h-5 text-[#174EA6] shrink-0 mt-1" aria-hidden="true" />
+            <div className="pt-6 flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-[12px] bg-[#9ed4ef]/55 flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5 text-[#030302]" aria-hidden="true" />
+              </div>
               <div>
-                <span className="font-mono-micro text-[#525B6C]">OFFICE ADDRESS</span>
-                <h2 className="mt-1 text-lg font-semibold text-[#0B1F3A]">
+                <span className="text-xs font-semibold text-[#41413f]">Office Address</span>
+                <h2 className="mt-1 font-sans text-base font-bold text-[#030302]">
                   {siteConfig.contact.officeAddress}
                 </h2>
               </div>
             </div>
           </div>
         </div>
+        <TornPaperEdge fill="#fff3e7" />
       </section>
 
-      {/* Dark 55/45 Split Enquiry Form (Blueprint /contact/sales Dark Form Shell) */}
-      <section className="bg-[#0B1F3A] text-white py-16 md:py-20 border-b border-[#213757]">
-        <div className="tal-shell grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 flex flex-col justify-between">
+      {/* Enquiry Form Split Section */}
+      <section className="py-16 md:py-24">
+        <div className="craft-shell grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
             <div>
-              <span className="font-mono-micro text-[#C9A34A]">ADVISORY ENQUIRY FORM</span>
-              <h2 className="mt-3 text-3xl sm:text-5xl font-semibold text-white">
+              <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                Advisory Enquiry Form
+              </span>
+              <h2 className="mt-3 craft-heading text-[#030302]">
                 Let&apos;s talk about your goals.
               </h2>
-              <p className="mt-4 text-base leading-7 text-white/80">
+              <p className="mt-4 text-base leading-7 text-[#41413f]">
                 Complete the enquiry form and a Three Arrow Legacy relationship advisor will reach
                 out to schedule a focused discovery call.
               </p>
             </div>
 
-            <div className="mt-10 border border-[#213757] bg-[#071528] p-6 space-y-3">
-              <p className="font-mono-micro text-[#C9A34A]">THREE ARROW LEGACY COMMITMENT</p>
-              <p className="text-sm leading-6 text-white/80">
+            <div className="rounded-[20px] bg-[#030302] text-[#ffffff] p-6 shadow-[var(--shadow-xl)] space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#9bd8a9]">
+                Three Arrow Legacy Commitment
+              </p>
+              <p className="font-serif-display italic text-lg leading-relaxed text-[#ffffff]/90">
                 &ldquo;{siteConfig.brand.heroSupportingText}&rdquo;
               </p>
-              <p className="font-mono-micro text-white/60 pt-2 border-t border-[#213757]">
+              <p className="text-xs text-[#bebbba] pt-3 border-t border-[#ffffff]/15">
                 {siteConfig.brand.partnerAssociation}
               </p>
             </div>
           </div>
 
-          <div className="lg:col-span-7 border border-[#213757] bg-[#071528]/70 p-6 md:p-8">
-            <Suspense fallback={<div className="text-sm text-white/70">Loading form...</div>}>
-              <ContactForm />
-            </Suspense>
+          <div className="lg:col-span-7 relative">
+            <CollageSwatch
+              color="mint"
+              className="hidden sm:block absolute -inset-2.5 rotate-1 opacity-75"
+            />
+            <div className="relative rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-9 shadow-[var(--shadow-xl)]">
+              <Suspense fallback={<div className="text-sm text-[#41413f]">Loading form...</div>}>
+                <ContactForm />
+              </Suspense>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Google Maps Section */}
-      <section className="py-14 bg-[#F5F7FA]">
-        <div className="tal-shell">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-            <div>
-              <span className="font-mono-micro text-[#174EA6]">OFFICE LOCATION</span>
-              <h2 className="mt-1 text-2xl font-semibold text-[#0B1F3A]">Visit Us</h2>
+      <section className="py-10 md:py-16">
+        <div className="craft-shell">
+          <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+              <div>
+                <span className="inline-block rounded-full bg-[#b8caf5]/60 px-3 py-1 text-xs font-semibold text-[#030302]">
+                  Office Location
+                </span>
+                <h2 className="mt-2 craft-heading-sm text-[#030302]">Visit Us</h2>
+              </div>
+              {siteConfig.contact.googleMapsLinkUrl && (
+                <a
+                  href={siteConfig.contact.googleMapsLinkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0087ff] hover:underline"
+                >
+                  Open in Google Maps <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
             </div>
-            {siteConfig.contact.googleMapsLinkUrl && (
-              <a
-                href={siteConfig.contact.googleMapsLinkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono-micro text-[#0B1F3A] hover:text-[#174EA6]"
-              >
-                Open in Google Maps <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+
+            {siteConfig.contact.googleMapsEmbedUrl ? (
+              <div className="rounded-[16px] border border-[#e1e1e1] bg-[#f7f7f7] h-[380px] overflow-hidden">
+                <iframe
+                  title="Three Arrow Legacy Office Map"
+                  src={siteConfig.contact.googleMapsEmbedUrl}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            ) : (
+              <div className="rounded-[16px] border border-[#e1e1e1] bg-[#f7f7f7] p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#41413f]">
+                    Google Maps Embed Placeholder
+                  </p>
+                  <p className="mt-1.5 text-sm text-[#41413f]">
+                    Set{" "}
+                    <code className="rounded-[6px] bg-[#ffffff] px-1.5 py-0.5 text-xs">
+                      NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL
+                    </code>{" "}
+                    and{" "}
+                    <code className="rounded-[6px] bg-[#ffffff] px-1.5 py-0.5 text-xs">
+                      NEXT_PUBLIC_OFFICE_ADDRESS
+                    </code>{" "}
+                    to render your verified office location map here.
+                  </p>
+                </div>
+                <span className="rounded-full border border-[#e1e1e1] bg-[#ffffff] px-3.5 py-1.5 text-xs font-semibold text-[#030302]">
+                  Map Pending Config
+                </span>
+              </div>
             )}
           </div>
-
-          {siteConfig.contact.googleMapsEmbedUrl ? (
-            <div className="border border-[#D6DCE5] bg-white h-[380px] overflow-hidden">
-              <iframe
-                title="Three Arrow Legacy Office Map"
-                src={siteConfig.contact.googleMapsEmbedUrl}
-                className="w-full h-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          ) : (
-            <div className="border border-[#D6DCE5] bg-white p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <div>
-                <p className="font-mono-micro text-[#525B6C]">GOOGLE MAPS EMBED PLACEHOLDER</p>
-                <p className="mt-1 text-sm text-[#525B6C]">
-                  Set <code className="bg-[#F5F7FA] px-1.5 py-0.5 text-xs">NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL</code>{" "}
-                  and <code className="bg-[#F5F7FA] px-1.5 py-0.5 text-xs">NEXT_PUBLIC_OFFICE_ADDRESS</code>{" "}
-                  to render your verified office location map here.
-                </p>
-              </div>
-              <span className="border border-[#D6DCE5] bg-[#F5F7FA] px-3 py-1.5 font-mono-micro text-[#0B1F3A]">
-                MAP PENDING CONFIG
-              </span>
-            </div>
-          )}
         </div>
       </section>
     </div>

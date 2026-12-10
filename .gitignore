@@ -15,7 +15,7 @@ npm-debug.log*
 .DS_Store
 next-env.d.ts
 
-components
+/components
 interactions
 motion-design
 page-blueprints

@@ -1,0 +1,24 @@
+<svg width="576" height="512" viewBox="0 0 576 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="576" height="512" fill="#D1EEF9"/>
+  <path d="M0 320C120 270 220 350 340 310C450 274 510 310 576 285V512H0V320Z" fill="#FFF3E7"/>
+  <circle cx="136" cy="116" r="88" fill="#B8CAF5" fill-opacity="0.65"/>
+  <circle cx="468" cy="156" r="102" fill="#9BD8A9" fill-opacity="0.55"/>
+  <g filter="url(#cardShadow)">
+    <rect x="96" y="88" width="384" height="300" rx="24" fill="#FFFFFF" stroke="#E1E1E1" stroke-width="2"/>
+    <rect x="132" y="126" width="128" height="24" rx="12" fill="#B8CAF5" fill-opacity="0.7"/>
+    <rect x="132" y="174" width="248" height="16" rx="8" fill="#030302" fill-opacity="0.85"/>
+    <rect x="132" y="206" width="196" height="11" rx="5.5" fill="#41413F" fill-opacity="0.35"/>
+    <rect x="132" y="246" width="312" height="44" rx="14" fill="#F7F7F7" stroke="#E1E1E1"/>
+    <circle cx="158" cy="268" r="10" fill="#9BD8A9"/>
+    <rect x="180" y="263" width="170" height="10" rx="5" fill="#030302" fill-opacity="0.7"/>
+    <rect x="132" y="306" width="312" height="44" rx="14" fill="#F7F7F7" stroke="#E1E1E1"/>
+    <circle cx="158" cy="328" r="10" fill="#FDE99B"/>
+    <rect x="180" y="323" width="142" height="10" rx="5" fill="#030302" fill-opacity="0.7"/>
+  </g>
+  <rect x="234" y="74" width="108" height="26" rx="6" transform="rotate(-3 234 74)" fill="#FDE99B" fill-opacity="0.88"/>
+  <defs>
+    <filter id="cardShadow" x="72" y="72" width="432" height="352" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#030302" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+</svg>

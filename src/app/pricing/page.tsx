@@ -4,6 +4,7 @@ import Link from "next/link";
 import { DematActionButton } from "@/components/DematActionButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PricingTableInteractive } from "@/components/PricingTableInteractive";
+import { CollageSwatch, TornPaperEdge } from "@/components/ScrapbookElements";
 import { faqs } from "@/data/faqs";
 import { brokeragePlans, pricingVerificationNotice } from "@/data/pricing";
 
@@ -17,94 +18,104 @@ export default function PricingPage() {
   const tradingFaqs = faqs.filter((f) => f.category === "Trading, Demat & Brokerage");
 
   return (
-    <div className="bg-white">
-      {/* Header (Blueprint /pricing layout) */}
-      <section className="border-b border-[#D6DCE5] bg-[#F5F7FA] py-14 md:py-20 bg-hairline-grid">
-        <div className="tal-shell">
+    <div className="bg-[#fff3e7]">
+      {/* Header */}
+      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <div className="craft-shell pb-14 md:pb-20">
           <div className="max-w-3xl">
-            <span className="font-mono-micro text-[#174EA6]">PRICING &amp; BROKERAGE</span>
-            <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#0B1F3A]">
+            <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+              Pricing &amp; Brokerage
+            </span>
+            <h1 className="mt-4 craft-heading-lg text-[#030302]">
               Transparent tariffs aligned with your investing cadence.
             </h1>
-            <p className="mt-4 text-lg leading-7 text-[#525B6C]">
+            <p className="mt-4 text-[18px] leading-relaxed text-[#41413f]">
               Compare account onboarding structures across Three Arrow Legacy and Nuvama Wealth
               franchise brokerage schedules.
             </p>
           </div>
 
           {/* Verification Integrity Banner */}
-          <div className="mt-8 border border-[#C9A34A] bg-[#FBF7EC] p-4 flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-[#0B1F3A] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-sm leading-6 text-[#0B1F3A]">
+          <div className="mt-8 rounded-[16px] border border-[#e1e1e1] bg-[#fde99b]/85 p-4 md:p-5 flex items-start gap-3 shadow-[var(--shadow-sm)]">
+            <AlertCircle className="w-5 h-5 text-[#030302] shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-sm leading-6 text-[#030302]">
               <strong>Tariff Verification Notice:</strong> {pricingVerificationNotice}
             </p>
           </div>
         </div>
+        <TornPaperEdge fill="#fff3e7" />
       </section>
 
-      {/* Three Plan Cards (Blueprint 3-column 0px radius hairline cards) */}
-      <section className="py-16 border-b border-[#D6DCE5]">
-        <div className="tal-shell grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* Three Plan Cards */}
+      <section className="py-16 md:py-24">
+        <div className="craft-shell grid grid-cols-1 lg:grid-cols-3 gap-7">
           {brokeragePlans.map((plan) => (
-            <div
-              key={plan.id}
-              className={`border p-8 flex flex-col justify-between ${
-                plan.recommended
-                  ? "border-[#0B1F3A] bg-[#F5F7FA]/60 ring-1 ring-[#0B1F3A]"
-                  : "border-[#D6DCE5] bg-white"
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-2xl font-semibold text-[#0B1F3A]">{plan.name}</h2>
-                  {plan.badge && (
-                    <span
-                      className={`font-mono-micro px-2.5 py-1 border ${
-                        plan.recommended
-                          ? "bg-[#0B1F3A] text-[#C9A34A] border-[#0B1F3A]"
-                          : "bg-[#F5F7FA] text-[#525B6C] border-[#D6DCE5]"
-                      }`}
-                    >
-                      {plan.badge}
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-3 text-sm leading-6 text-[#525B6C]">{plan.description}</p>
-
-                <div className="mt-6 pt-6 border-t border-[#D6DCE5]">
-                  <div className="text-3xl font-semibold text-[#0B1F3A]">
-                    {plan.priceHeadline}
+            <div key={plan.id} className="relative flex">
+              {plan.recommended && (
+                <CollageSwatch
+                  color="marigold"
+                  className="hidden sm:block absolute -inset-2 -rotate-1 opacity-85"
+                />
+              )}
+              <div
+                className={`relative w-full rounded-[24px] border p-8 flex flex-col justify-between shadow-[var(--shadow-xl)] ${
+                  plan.recommended
+                    ? "border-[#030302] bg-[#ffffff]"
+                    : "border-[#e1e1e1] bg-[#ffffff]"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-sans text-2xl font-bold text-[#030302]">{plan.name}</h2>
+                    {plan.badge && (
+                      <span
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
+                          plan.recommended
+                            ? "bg-[#030302] text-[#fde99b]"
+                            : "bg-[#f7f7f7] text-[#41413f] border border-[#e1e1e1]"
+                        }`}
+                      >
+                        {plan.badge}
+                      </span>
+                    )}
                   </div>
-                  <p className="mt-1 text-xs font-mono text-[#525B6C]">{plan.priceSublabel}</p>
-                </div>
 
-                <div className="mt-6">
-                  {plan.ctaHref === "/open-account" ? (
-                    <DematActionButton label={plan.ctaLabel} variant="navy" className="w-full" />
-                  ) : (
-                    <Link
-                      href={plan.ctaHref}
-                      className={`block w-full text-center py-4 px-5 text-sm font-medium tal-transition-micro ${
-                        plan.recommended
-                          ? "bg-[#C9A34A] text-[#0B1F3A] font-semibold hover:bg-[#0B1F3A] hover:text-white"
-                          : "border border-[#0B1F3A] text-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white"
-                      }`}
-                    >
-                      {plan.ctaLabel}
-                    </Link>
-                  )}
-                </div>
+                  <p className="mt-3 text-sm leading-6 text-[#41413f]">{plan.description}</p>
 
-                <p className="mt-7 font-mono-micro text-[#525B6C]">INCLUDES:</p>
-                <ul className="mt-3 space-y-2.5">
-                  {plan.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#252B36]">
-                      <Check className="w-4 h-4 text-[#174EA6] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <div className="mt-6 pt-6 border-t border-[#efefef]">
+                    <div className="text-3xl font-bold text-[#030302]">{plan.priceHeadline}</div>
+                    <p className="mt-1 text-xs text-[#41413f]">{plan.priceSublabel}</p>
+                  </div>
+
+                  <div className="mt-6">
+                    {plan.ctaHref === "/open-account" ? (
+                      <DematActionButton label={plan.ctaLabel} variant="pill" className="w-full" />
+                    ) : (
+                      <Link
+                        href={plan.ctaHref}
+                        className={`block w-full text-center rounded-full py-3.5 px-5 text-sm font-semibold craft-transition ${
+                          plan.recommended
+                            ? "bg-[#030302] text-[#ffffff] hover:bg-[#41413f] hover:shadow-[var(--shadow-md)]"
+                            : "border border-[#e1e1e1] bg-[#f7f7f7] text-[#030302] hover:bg-[#efefef]"
+                        }`}
+                      >
+                        {plan.ctaLabel}
+                      </Link>
+                    )}
+                  </div>
+
+                  <p className="mt-7 text-xs font-semibold uppercase tracking-wider text-[#41413f]">
+                    Includes:
+                  </p>
+                  <ul className="mt-3 space-y-2.5">
+                    {plan.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-[#41413f]">
+                        <Check className="w-4 h-4 text-[#030302] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           ))}
@@ -112,14 +123,16 @@ export default function PricingPage() {
       </section>
 
       {/* Detailed Feature Comparison Table */}
-      <section className="py-16 bg-[#F5F7FA] border-b border-[#D6DCE5]">
-        <div className="tal-shell">
+      <section className="py-12 md:py-20">
+        <div className="craft-shell">
           <div className="mb-8">
-            <span className="font-mono-micro text-[#174EA6]">DETAILED SCHEDULE</span>
-            <h2 className="mt-2 text-3xl font-semibold text-[#0B1F3A]">
+            <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+              Detailed Schedule
+            </span>
+            <h2 className="mt-3 craft-heading-sm text-[#030302]">
               Brokerage &amp; Statutory Comparison Table
             </h2>
-            <p className="mt-2 text-sm text-[#525B6C]">
+            <p className="mt-2 text-sm text-[#41413f]">
               Click any <span className="font-semibold">?</span> icon for an explanation of how
               that charge applies.
             </p>
@@ -129,13 +142,15 @@ export default function PricingPage() {
       </section>
 
       {/* FAQs */}
-      <section className="py-16">
-        <div className="tal-shell max-w-4xl">
-          <span className="font-mono-micro text-[#174EA6]">PRICING &amp; TRADING FAQS</span>
-          <h2 className="mt-2 text-3xl font-semibold text-[#0B1F3A] mb-6">
+      <section className="py-12 md:py-20">
+        <div className="craft-shell max-w-4xl">
+          <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+            Pricing &amp; Trading FAQs
+          </span>
+          <h2 className="mt-3 craft-heading-sm text-[#030302] mb-6">
             Tariff &amp; Settlement Questions
           </h2>
-          <div className="border border-[#D6DCE5] p-6 md:p-8 bg-white">
+          <div className="rounded-[24px] border border-[#e1e1e1] p-6 md:p-8 bg-[#ffffff] shadow-[var(--shadow-xl)]">
             <FaqAccordion items={tradingFaqs} defaultOpenFirst />
           </div>
         </div>

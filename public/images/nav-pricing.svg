@@ -1,0 +1,29 @@
+<svg width="576" height="512" viewBox="0 0 576 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="576" height="512" fill="#FFF3E7"/>
+  <circle cx="480" cy="96" r="140" fill="#FDE99B" fill-opacity="0.75"/>
+  <circle cx="96" cy="420" r="120" fill="#9BD8A9" fill-opacity="0.55"/>
+  <g filter="url(#shadow1)">
+    <rect x="64" y="76" width="280" height="330" rx="24" transform="rotate(-4 64 76)" fill="#FFFFFF" stroke="#E1E1E1" stroke-width="2"/>
+    <rect x="92" y="114" width="110" height="24" rx="12" transform="rotate(-4 92 114)" fill="#FDE99B"/>
+    <rect x="96" y="160" width="180" height="14" rx="7" transform="rotate(-4 96 160)" fill="#030302" fill-opacity="0.85"/>
+    <rect x="98" y="190" width="140" height="10" rx="5" transform="rotate(-4 98 190)" fill="#41413F" fill-opacity="0.35"/>
+    <rect x="104" y="236" width="206" height="54" rx="14" transform="rotate(-4 104 236)" fill="#F7F7F7" stroke="#E1E1E1"/>
+    <rect x="110" y="308" width="206" height="54" rx="14" transform="rotate(-4 110 308)" fill="#9BD8A9" fill-opacity="0.35" stroke="#9BD8A9"/>
+  </g>
+  <g filter="url(#shadow2)">
+    <rect x="250" y="128" width="256" height="280" rx="24" transform="rotate(3 250 128)" fill="#030302"/>
+    <rect x="282" y="162" width="112" height="24" rx="12" transform="rotate(3 282 162)" fill="#9BD8A9"/>
+    <rect x="280" y="210" width="160" height="16" rx="8" transform="rotate(3 280 210)" fill="#FFFFFF"/>
+    <rect x="278" y="242" width="120" height="10" rx="5" transform="rotate(3 278 242)" fill="#BEBBBA" fill-opacity="0.6"/>
+    <rect x="274" y="286" width="196" height="44" rx="14" transform="rotate(3 274 286)" fill="#FFFFFF" fill-opacity="0.14"/>
+    <rect x="271" y="346" width="140" height="36" rx="18" transform="rotate(3 271 346)" fill="#FDE99B"/>
+  </g>
+  <defs>
+    <filter id="shadow1" x="48" y="46" width="335" height="385" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#030302" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow2" x="218" y="114" width="302" height="325" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#030302" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+</svg>

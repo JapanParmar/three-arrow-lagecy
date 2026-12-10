@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Figtree, Lora } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { siteConfig } from "@/config/siteConfig";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  variable: "--font-figtree",
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const lora = Lora({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
+  style: ["normal", "italic"],
+  variable: "--font-lora",
   display: "swap",
 });
 
@@ -54,11 +53,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${ibmPlexMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-[#252B36] antialiased">
+    <html lang="en" className={`${figtree.variable} ${lora.variable}`}>
+      <body className="min-h-screen flex flex-col bg-[#fff3e7] text-[#030302] antialiased selection:bg-[#fde99b] selection:text-[#030302]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[400] bg-[#0B1F3A] text-white px-4 py-2 text-sm font-mono"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[400] rounded-full bg-[#030302] text-[#ffffff] px-5 py-2.5 text-sm font-medium shadow-[var(--shadow-md)]"
         >
           Skip to main content
         </a>
