@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Clock, ExternalLink, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { HeroEntrance } from "@/components/MotionPrimitives";
+import { Reveal } from "@/components/Reveal";
 import { CollageSwatch, TornPaperEdge } from "@/components/ScrapbookElements";
 import { siteConfig } from "@/config/siteConfig";
 
@@ -18,17 +20,24 @@ export default function ContactPage() {
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
-              Contact Three Arrow Legacy
-            </span>
-            <h1 className="mt-4 craft-heading-lg text-[#030302]">Contact Us</h1>
-            <p className="mt-4 text-[17px] leading-relaxed text-[#41413f]">
-              Reach our wealth &amp; investment desk for Demat account onboarding, equity &amp; IPO
-              support, mutual fund reviews, or HNI mandates.
-            </p>
+            <HeroEntrance delay={0}>
+              <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                Contact Three Arrows Legacy
+              </span>
+            </HeroEntrance>
+            <HeroEntrance delay={0.08}>
+              <h1 className="mt-4 craft-heading-lg text-[#030302]">Contact Us</h1>
+            </HeroEntrance>
+            <HeroEntrance delay={0.16}>
+              <p className="mt-4 text-[17px] leading-relaxed text-[#41413f]">
+                Reach our wealth &amp; investment desk for Demat account onboarding, equity &amp; IPO
+                support, mutual fund reviews, or HNI mandates.
+              </p>
+            </HeroEntrance>
 
             {/* Business Hours */}
-            <div className="mt-8 rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)]">
+            <HeroEntrance delay={0.24}>
+              <div className="mt-8 rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)]">
               <div className="flex items-center gap-2 text-[#030302]">
                 <Clock className="w-4 h-4 text-[#0087ff]" aria-hidden="true" />
                 <span className="text-xs font-semibold uppercase tracking-wider">
@@ -46,11 +55,12 @@ export default function ContactPage() {
                   </div>
                 ))}
               </dl>
-            </div>
+              </div>
+            </HeroEntrance>
           </div>
 
           {/* 4 Contact Channels inside Floating White Card */}
-          <div className="lg:col-span-7 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)] divide-y divide-[#efefef]">
+          <HeroEntrance delay={0.2} className="lg:col-span-7 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)] divide-y divide-[#efefef]">
             {/* Phone */}
             <div className="pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
@@ -147,7 +157,7 @@ export default function ContactPage() {
                 </h2>
               </div>
             </div>
-          </div>
+          </HeroEntrance>
         </div>
         <TornPaperEdge fill="#fff3e7" />
       </section>
@@ -155,7 +165,7 @@ export default function ContactPage() {
       {/* Enquiry Form Split Section */}
       <section className="py-16 md:py-24">
         <div className="craft-shell grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+          <Reveal direction="right" className="lg:col-span-5 flex flex-col justify-between space-y-8">
             <div>
               <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 Advisory Enquiry Form
@@ -180,9 +190,9 @@ export default function ContactPage() {
                 {siteConfig.brand.partnerAssociation}
               </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7 relative">
+          <Reveal delayMs={100} className="lg:col-span-7 relative">
             <CollageSwatch
               color="mint"
               className="hidden sm:block absolute -inset-2.5 rotate-1 opacity-75"
@@ -192,13 +202,13 @@ export default function ContactPage() {
                 <ContactForm />
               </Suspense>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Google Maps Section */}
       <section className="py-10 md:py-16">
-        <div className="craft-shell">
+        <Reveal className="craft-shell">
           <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
               <div>
@@ -253,7 +263,7 @@ export default function ContactPage() {
               </div>
             )}
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

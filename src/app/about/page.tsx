@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { ArrowRight, Award, Compass, Handshake, ShieldCheck, Target, Users } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { DematActionButton } from "@/components/DematActionButton";
+import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
+import { Reveal } from "@/components/Reveal";
 import { CollageSwatch, TornPaperEdge } from "@/components/ScrapbookElements";
 import { siteConfig } from "@/config/siteConfig";
 
@@ -16,27 +19,44 @@ export default function AboutPage() {
     <div className="bg-[#fff3e7]">
       {/* Page Hero */}
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
-        <div className="craft-shell pb-14 md:pb-20">
-          <div className="max-w-4xl">
-            <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
-              About Three Arrow Legacy
-            </span>
-            <h1 className="mt-4 craft-heading-lg text-[#030302]">
-              Trusted guidance for building wealth and securing lasting legacies.
-            </h1>
-            <p className="mt-5 text-[18px] leading-relaxed text-[#41413f] max-w-2xl">
-              Three Arrow Legacy is a dedicated financial services partner offering structured
-              investment solutions, wealth management, and long-term financial planning in
-              association with Nuvama Wealth.
-            </p>
+        <div className="craft-shell pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 max-w-4xl">
+            <HeroEntrance delay={0}>
+              <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                About Three Arrows Legacy
+              </span>
+            </HeroEntrance>
+            <HeroEntrance delay={0.08}>
+              <h1 className="mt-4 craft-heading-lg text-[#030302]">
+                Trusted guidance for building wealth and securing lasting legacies.
+              </h1>
+            </HeroEntrance>
+            <HeroEntrance delay={0.16}>
+              <p className="mt-5 text-[18px] leading-relaxed text-[#41413f] max-w-2xl">
+                Three Arrows Legacy is a dedicated financial services partner offering structured
+                investment solutions, wealth management, and long-term financial planning in
+                association with Nuvama Wealth.
+              </p>
+            </HeroEntrance>
           </div>
+          <HeroEntrance delay={0.22} className="lg:col-span-4 flex justify-start lg:justify-end">
+            <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-[28px] bg-[#ffffff] border border-[#e1e1e1] p-5 shadow-[var(--shadow-xl)] flex items-center justify-center">
+              <Image
+                src="/images/three-arrows-logo.png"
+                alt="Three Arrows Legacy Logo"
+                width={240}
+                height={240}
+                className="w-full h-full object-contain"
+              />
+            </div>
+          </HeroEntrance>
         </div>
         <TornPaperEdge fill="#fff3e7" />
       </section>
 
       {/* Our Story */}
       <section className="py-16 md:py-24">
-        <div className="craft-shell">
+        <Reveal className="craft-shell">
           <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-12 shadow-[var(--shadow-xl)] grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
               <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3 py-1 text-xs font-semibold text-[#030302]">
@@ -67,13 +87,13 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Vision & Mission */}
       <section className="py-12 md:py-20">
         <div className="craft-shell grid grid-cols-1 md:grid-cols-2 gap-7">
-          <div className="relative">
+          <Reveal delayMs={40} className="relative">
             <CollageSwatch
               color="marigold"
               className="hidden sm:block absolute -inset-2 -rotate-1 opacity-75"
@@ -96,9 +116,9 @@ export default function AboutPage() {
                 life legacies.
               </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="relative">
+          <Reveal delayMs={120} className="relative">
             <CollageSwatch
               color="mint"
               className="hidden sm:block absolute -inset-2 rotate-1 opacity-75"
@@ -121,14 +141,14 @@ export default function AboutPage() {
                 servicing.
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Association with Nuvama Wealth */}
       <section className="py-16 md:py-24">
         <div className="craft-shell grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5">
+          <Reveal direction="right" className="lg:col-span-5">
             <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
               02 / Partnership Structure
             </span>
@@ -141,8 +161,8 @@ export default function AboutPage() {
               primary brand identity is Three Arrow Legacy, and this website represents our
               franchise practice—not Nuvama Wealth&apos;s corporate portal.
             </p>
-          </div>
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          </Reveal>
+          <StaggerGroup className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               {
                 title: "Regulated Principal Execution",
@@ -165,8 +185,9 @@ export default function AboutPage() {
                 bg: "bg-[#9ed4ef]/50",
               },
             ].map((card) => (
-              <div
+              <StaggerItem
                 key={card.title}
+                hoverLift
                 className="rounded-[20px] border border-[#e1e1e1] p-6 bg-[#ffffff] shadow-[var(--shadow-md-2)]"
               >
                 <div
@@ -176,9 +197,9 @@ export default function AboutPage() {
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-[#030302]">{card.title}</h3>
                 <p className="mt-1.5 text-sm leading-6 text-[#41413f]">{card.desc}</p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -186,13 +207,15 @@ export default function AboutPage() {
       <section className="py-12 md:py-20">
         <div className="craft-shell space-y-16">
           <div>
-            <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
-              03 / Our Approach
-            </span>
-            <h2 className="mt-3 craft-heading-sm text-[#030302]">
-              Four-Stage Wealth Methodology
-            </h2>
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-4 gap-5">
+            <Reveal>
+              <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                03 / Our Approach
+              </span>
+              <h2 className="mt-3 craft-heading-sm text-[#030302]">
+                Four-Stage Wealth Methodology
+              </h2>
+            </Reveal>
+            <StaggerGroup className="mt-8 grid grid-cols-1 md:grid-cols-4 gap-5">
               {[
                 {
                   step: "01. Assess",
@@ -219,8 +242,9 @@ export default function AboutPage() {
                   desc: "Track progress against milestones and adapt calmly as life priorities evolve.",
                 },
               ].map((step) => (
-                <div
+                <StaggerItem
                   key={step.step}
+                  hoverLift
                   className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)]"
                 >
                   <span
@@ -230,12 +254,13 @@ export default function AboutPage() {
                   </span>
                   <h3 className="mt-4 text-lg font-bold text-[#030302]">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-[#41413f]">{step.desc}</p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
 
-          <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-10 shadow-[var(--shadow-xl)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <Reveal>
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-10 shadow-[var(--shadow-xl)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-[#0087ff]" aria-hidden="true" />
@@ -263,6 +288,7 @@ export default function AboutPage() {
               </Link>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 

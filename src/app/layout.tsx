@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Figtree, Lora } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { LiveStockMarquee } from "@/components/LiveStockMarquee";
+import { ScrollProgressBar } from "@/components/MotionPrimitives";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { siteConfig } from "@/config/siteConfig";
 import "./globals.css";
 
@@ -55,17 +58,21 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${figtree.variable} ${lora.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#fff3e7] text-[#030302] antialiased selection:bg-[#fde99b] selection:text-[#030302]">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[400] rounded-full bg-[#030302] text-[#ffffff] px-5 py-2.5 text-sm font-medium shadow-[var(--shadow-md)]"
-        >
-          Skip to main content
-        </a>
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <SmoothScrollProvider>
+          <ScrollProgressBar />
+          <LiveStockMarquee />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-12 focus:left-3 focus:z-[400] rounded-full bg-[#030302] text-[#ffffff] px-5 py-2.5 text-sm font-medium shadow-[var(--shadow-md)]"
+          >
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

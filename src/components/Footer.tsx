@@ -1,5 +1,6 @@
 import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { siteConfig } from "@/config/siteConfig";
 import { BrandMark } from "./BrandMark";
 import { DematActionButton } from "./DematActionButton";
@@ -7,23 +8,23 @@ import { DematActionButton } from "./DematActionButton";
 export function Footer() {
   return (
     <footer className="bg-[#fff3e7] pt-10 pb-12 border-t border-[#e1e1e1]">
-      <div className="craft-shell space-y-8">
+      <Reveal className="craft-shell space-y-8">
         {/* Ink Callout Card inside the warm Canvas */}
-        <div className="rounded-[24px] bg-[#030302] text-[#ffffff] p-8 md:p-12 shadow-[var(--shadow-xl)]">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-10 border-b border-[#ffffff]/15">
+        <div className="rounded-[20px] sm:rounded-[24px] bg-[#030302] text-[#ffffff] p-5 sm:p-8 md:p-12 shadow-[var(--shadow-xl)]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[#ffffff]/15">
             <div className="space-y-3 max-w-xl">
               <BrandMark dark showSubtext />
-              <p className="text-[15px] leading-relaxed text-[#bebbba]">{siteConfig.brand.summary}</p>
+              <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#bebbba]">{siteConfig.brand.summary}</p>
               <span className="inline-flex items-center rounded-full bg-[#9bd8a9]/20 border border-[#9bd8a9]/40 px-3 py-1 text-xs font-medium text-[#9bd8a9]">
                 {siteConfig.brand.tagline}
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
-              <DematActionButton label="Open Demat Account" variant="soft" />
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+              <DematActionButton label="Open Demat Account" variant="soft" className="w-full sm:w-auto" />
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-[14px] border border-[#ffffff]/25 px-6 py-3.5 text-[15px] font-medium text-[#ffffff] hover:bg-[#ffffff]/10 craft-transition"
+                className="inline-flex items-center justify-center rounded-[14px] border border-[#ffffff]/25 px-6 py-3.5 text-[15px] font-medium text-[#ffffff] hover:bg-[#ffffff]/10 craft-transition w-full sm:w-auto"
               >
                 Talk to an Advisor
               </Link>
@@ -241,7 +242,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 }

@@ -145,6 +145,16 @@ export function Header() {
             <span>Advisor Desk</span>
           </button>
         }
+        mobileExtraActionSlot={
+          <button
+            type="button"
+            onClick={() => setAdvisorOpen(true)}
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-[#e1e1e1] bg-[#f7f7f7] px-5 py-3 text-sm font-semibold text-[#030302] hover:bg-[#efefef] cursor-pointer"
+          >
+            <MessageSquare className="w-4 h-4 text-[#0087ff]" aria-hidden="true" />
+            <span>Open Advisor Quick Desk</span>
+          </button>
+        }
         primaryActionSlot={<DematActionButton label="Open Demat" variant="header" />}
       />
 

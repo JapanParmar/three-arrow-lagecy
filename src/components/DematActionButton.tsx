@@ -71,7 +71,7 @@ export function DematActionButton({
           aria-modal="true"
           aria-labelledby="demat-portal-modal-title"
         >
-          <div className="w-full max-w-lg rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 text-[#41413f] shadow-[var(--shadow-xl)]">
+          <div className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-5 sm:p-6 md:p-8 text-[#41413f] shadow-[var(--shadow-xl)]">
             <div className="flex items-start justify-between gap-4 border-b border-[#efefef] pb-4">
               <div>
                 <span className="inline-flex items-center rounded-full bg-[#9bd8a9]/45 px-3 py-1 text-[12px] font-medium text-[#030302]">

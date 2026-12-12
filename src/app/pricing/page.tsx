@@ -3,7 +3,9 @@ import { AlertCircle, Check } from "lucide-react";
 import Link from "next/link";
 import { DematActionButton } from "@/components/DematActionButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
 import { PricingTableInteractive } from "@/components/PricingTableInteractive";
+import { Reveal } from "@/components/Reveal";
 import { CollageSwatch, TornPaperEdge } from "@/components/ScrapbookElements";
 import { faqs } from "@/data/faqs";
 import { brokeragePlans, pricingVerificationNotice } from "@/data/pricing";
@@ -23,34 +25,42 @@ export default function PricingPage() {
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-14 md:pb-20">
           <div className="max-w-3xl">
-            <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
-              Pricing &amp; Brokerage
-            </span>
-            <h1 className="mt-4 craft-heading-lg text-[#030302]">
-              Transparent tariffs aligned with your investing cadence.
-            </h1>
-            <p className="mt-4 text-[18px] leading-relaxed text-[#41413f]">
-              Compare account onboarding structures across Three Arrow Legacy and Nuvama Wealth
-              franchise brokerage schedules.
-            </p>
+            <HeroEntrance delay={0}>
+              <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                Pricing &amp; Brokerage
+              </span>
+            </HeroEntrance>
+            <HeroEntrance delay={0.08}>
+              <h1 className="mt-4 craft-heading-lg text-[#030302]">
+                Transparent tariffs aligned with your investing cadence.
+              </h1>
+            </HeroEntrance>
+            <HeroEntrance delay={0.16}>
+              <p className="mt-4 text-[18px] leading-relaxed text-[#41413f]">
+                Compare account onboarding structures across Three Arrows Legacy and Nuvama Wealth
+                franchise brokerage schedules.
+              </p>
+            </HeroEntrance>
           </div>
 
           {/* Verification Integrity Banner */}
-          <div className="mt-8 rounded-[16px] border border-[#e1e1e1] bg-[#fde99b]/85 p-4 md:p-5 flex items-start gap-3 shadow-[var(--shadow-sm)]">
-            <AlertCircle className="w-5 h-5 text-[#030302] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-sm leading-6 text-[#030302]">
-              <strong>Tariff Verification Notice:</strong> {pricingVerificationNotice}
-            </p>
-          </div>
+          <HeroEntrance delay={0.24}>
+            <div className="mt-8 rounded-[16px] border border-[#e1e1e1] bg-[#fde99b]/85 p-4 md:p-5 flex items-start gap-3 shadow-[var(--shadow-sm)]">
+              <AlertCircle className="w-5 h-5 text-[#030302] shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-sm leading-6 text-[#030302]">
+                <strong>Tariff Verification Notice:</strong> {pricingVerificationNotice}
+              </p>
+            </div>
+          </HeroEntrance>
         </div>
         <TornPaperEdge fill="#fff3e7" />
       </section>
 
       {/* Three Plan Cards */}
       <section className="py-16 md:py-24">
-        <div className="craft-shell grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <StaggerGroup className="craft-shell grid grid-cols-1 lg:grid-cols-3 gap-7">
           {brokeragePlans.map((plan) => (
-            <div key={plan.id} className="relative flex">
+            <StaggerItem key={plan.id} hoverLift className="relative flex">
               {plan.recommended && (
                 <CollageSwatch
                   color="marigold"
@@ -117,14 +127,14 @@ export default function PricingPage() {
                   </ul>
                 </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </section>
 
       {/* Detailed Feature Comparison Table */}
       <section className="py-12 md:py-20">
-        <div className="craft-shell">
+        <Reveal className="craft-shell">
           <div className="mb-8">
             <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
               Detailed Schedule
@@ -138,12 +148,12 @@ export default function PricingPage() {
             </p>
           </div>
           <PricingTableInteractive />
-        </div>
+        </Reveal>
       </section>
 
       {/* FAQs */}
       <section className="py-12 md:py-20">
-        <div className="craft-shell max-w-4xl">
+        <Reveal className="craft-shell max-w-4xl">
           <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
             Pricing &amp; Trading FAQs
           </span>
@@ -153,7 +163,7 @@ export default function PricingPage() {
           <div className="rounded-[24px] border border-[#e1e1e1] p-6 md:p-8 bg-[#ffffff] shadow-[var(--shadow-xl)]">
             <FaqAccordion items={tradingFaqs} defaultOpenFirst />
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

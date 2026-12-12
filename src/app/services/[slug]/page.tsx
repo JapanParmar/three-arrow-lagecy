@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DematActionButton } from "@/components/DematActionButton";
+import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
+import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { financialServices, getServiceBySlug } from "@/data/services";
@@ -52,20 +54,26 @@ export default async function ServiceDetailPage({
 
           <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#fde99b] px-3.5 py-1.5">
-                <ServiceIcon name={service.iconName} className="w-4 h-4 text-[#030302]" />
-                <span className="text-xs font-semibold text-[#030302]">{service.category}</span>
-              </div>
-              <h1 className="mt-4 craft-heading-lg text-[#030302]">{service.title}</h1>
-              <p className="mt-4 text-[18px] leading-relaxed text-[#030302] font-medium">
-                {service.overview}
-              </p>
-              <p className="mt-3 text-base leading-7 text-[#41413f]">
-                {service.detailedDescription}
-              </p>
+              <HeroEntrance delay={0}>
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#fde99b] px-3.5 py-1.5">
+                  <ServiceIcon name={service.iconName} className="w-4 h-4 text-[#030302]" />
+                  <span className="text-xs font-semibold text-[#030302]">{service.category}</span>
+                </div>
+              </HeroEntrance>
+              <HeroEntrance delay={0.08}>
+                <h1 className="mt-4 craft-heading-lg text-[#030302]">{service.title}</h1>
+              </HeroEntrance>
+              <HeroEntrance delay={0.16}>
+                <p className="mt-4 text-[18px] leading-relaxed text-[#030302] font-medium">
+                  {service.overview}
+                </p>
+                <p className="mt-3 text-base leading-7 text-[#41413f]">
+                  {service.detailedDescription}
+                </p>
+              </HeroEntrance>
             </div>
 
-            <div className="lg:col-span-4 rounded-[24px] bg-[#030302] text-[#ffffff] p-7 shadow-[var(--shadow-xl)] space-y-4">
+            <HeroEntrance delay={0.22} className="lg:col-span-4 rounded-[24px] bg-[#030302] text-[#ffffff] p-7 shadow-[var(--shadow-xl)] space-y-4">
               <span className="inline-block rounded-full bg-[#9bd8a9]/25 px-3 py-1 text-xs font-semibold text-[#9bd8a9]">
                 Suitable For
               </span>
@@ -79,7 +87,7 @@ export default async function ServiceDetailPage({
                   Contact Advisor for {service.shortTitle}
                 </Link>
               </div>
-            </div>
+            </HeroEntrance>
           </div>
         </div>
         <TornPaperEdge fill="#fff3e7" />
@@ -88,7 +96,7 @@ export default async function ServiceDetailPage({
       {/* Features & Benefits */}
       <section className="py-16 md:py-24">
         <div className="craft-shell grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-[24px] border border-[#e1e1e1] p-8 bg-[#ffffff] shadow-[var(--shadow-xl)]">
+          <Reveal delayMs={40} className="rounded-[24px] border border-[#e1e1e1] p-8 bg-[#ffffff] shadow-[var(--shadow-xl)]">
             <span className="inline-block rounded-full bg-[#9bd8a9]/45 px-3 py-1 text-xs font-semibold text-[#030302]">
               Capability Highlights
             </span>
@@ -101,9 +109,9 @@ export default async function ServiceDetailPage({
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <div className="rounded-[24px] border border-[#e1e1e1] p-8 bg-[#ffffff] shadow-[var(--shadow-xl)]">
+          <Reveal delayMs={120} className="rounded-[24px] border border-[#e1e1e1] p-8 bg-[#ffffff] shadow-[var(--shadow-xl)]">
             <span className="inline-block rounded-full bg-[#fde99b]/65 px-3 py-1 text-xs font-semibold text-[#030302]">
               Client Outcome
             </span>
@@ -119,43 +127,46 @@ export default async function ServiceDetailPage({
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="craft-shell mt-6">
+        <Reveal delayMs={150} className="craft-shell mt-6">
           <div className="rounded-[16px] border border-[#e1e1e1] bg-[#ffffff] p-5 shadow-[var(--shadow-sm)] flex items-start gap-3">
             <ShieldAlert className="w-4 h-4 text-[#ff4500] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-xs leading-5 text-[#41413f]">
               <strong className="text-[#030302]">Regulatory Note:</strong> {service.regulatoryNote}
             </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Related Services */}
       <section className="py-12 md:py-20">
         <div className="craft-shell">
-          <h2 className="craft-heading-sm text-[#030302] mb-6">Explore Other Services</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <Reveal>
+            <h2 className="craft-heading-sm text-[#030302] mb-6">Explore Other Services</h2>
+          </Reveal>
+          <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {related.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/services/${item.slug}`}
-                className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] hover:-translate-y-0.5 craft-transition flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-block rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-0.5 text-[11px] font-semibold text-[#41413f]">
-                    {item.category}
+              <StaggerItem key={item.slug} hoverLift>
+                <Link
+                  href={`/services/${item.slug}`}
+                  className="h-full rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] craft-transition flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="inline-block rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-0.5 text-[11px] font-semibold text-[#41413f]">
+                      {item.category}
+                    </span>
+                    <h3 className="mt-3 text-lg font-bold text-[#030302]">{item.title}</h3>
+                    <p className="mt-2 text-sm text-[#41413f] leading-relaxed">{item.overview}</p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#0087ff]">
+                    Learn More <ArrowRight className="w-3.5 h-3.5" />
                   </span>
-                  <h3 className="mt-3 text-lg font-bold text-[#030302]">{item.title}</h3>
-                  <p className="mt-2 text-sm text-[#41413f] leading-relaxed">{item.overview}</p>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#0087ff]">
-                  Learn More <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
     </div>

@@ -3,6 +3,8 @@ import { ArrowRight, CheckCircle2, FileText, Lock, ShieldCheck } from "lucide-re
 import Link from "next/link";
 import { DematActionButton } from "@/components/DematActionButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
+import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { faqs } from "@/data/faqs";
 
@@ -21,17 +23,23 @@ export default function OpenAccountPage() {
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-16 md:pb-22 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8">
-            <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
-              Nuvama Wealth – Franchise Partner Onboarding
-            </span>
-            <h1 className="mt-4 craft-heading-lg text-[#030302]">
-              Open Your Demat &amp; Trading Account
-            </h1>
-            <p className="mt-5 text-[18px] leading-relaxed text-[#41413f] max-w-2xl">
-              Unlock unified access to Equity Trading, IPOs, Mutual Funds, Bonds, and Wealth
-              Management with dedicated Three Arrow Legacy servicing.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <HeroEntrance delay={0}>
+              <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                Nuvama Wealth – Franchise Partner Onboarding
+              </span>
+            </HeroEntrance>
+            <HeroEntrance delay={0.08}>
+              <h1 className="mt-4 craft-heading-lg text-[#030302]">
+                Open Your Demat &amp; Trading Account
+              </h1>
+            </HeroEntrance>
+            <HeroEntrance delay={0.16}>
+              <p className="mt-5 text-[18px] leading-relaxed text-[#41413f] max-w-2xl">
+                Unlock unified access to Equity Trading, IPOs, Mutual Funds, Bonds, and Wealth
+                Management with dedicated Three Arrows Legacy servicing.
+              </p>
+            </HeroEntrance>
+            <HeroEntrance delay={0.24} className="mt-8 flex flex-wrap gap-4">
               <DematActionButton
                 label="Open Demat Account"
                 variant="pill"
@@ -44,10 +52,10 @@ export default function OpenAccountPage() {
                 <span>Request Assisted KYC</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
+            </HeroEntrance>
           </div>
 
-          <div className="lg:col-span-4 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-xl)] space-y-4">
+          <HeroEntrance delay={0.28} className="lg:col-span-4 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-xl)] space-y-4">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-[12px] bg-[#9bd8a9]/50 flex items-center justify-center text-[#030302]">
                 <Lock className="w-4 h-4" aria-hidden="true" />
@@ -64,7 +72,7 @@ export default function OpenAccountPage() {
             <div className="border-t border-[#efefef] pt-3 text-xs font-semibold text-[#030302]">
               CDSL / NSDL Depository Aligned
             </div>
-          </div>
+          </HeroEntrance>
         </div>
         <TornPaperEdge fill="#fff3e7" />
       </section>
@@ -72,13 +80,15 @@ export default function OpenAccountPage() {
       {/* Account Opening Benefits */}
       <section className="py-16 md:py-24">
         <div className="craft-shell">
-          <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
-            Account Opening Benefits
-          </span>
-          <h2 className="mt-3 craft-heading-sm text-[#030302]">
-            One relationship. Multi-asset readiness.
-          </h2>
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <Reveal>
+            <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+              Account Opening Benefits
+            </span>
+            <h2 className="mt-3 craft-heading-sm text-[#030302]">
+              One relationship. Multi-asset readiness.
+            </h2>
+          </Reveal>
+          <StaggerGroup className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 title: "Unified 2-in-1 Access",
@@ -101,8 +111,9 @@ export default function OpenAccountPage() {
                 bg: "bg-[#9ed4ef]/50",
               },
             ].map((b) => (
-              <div
+              <StaggerItem
                 key={b.title}
+                hoverLift
                 className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)]"
               >
                 <div
@@ -112,20 +123,22 @@ export default function OpenAccountPage() {
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-[#030302]">{b.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#41413f]">{b.desc}</p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
       {/* Account Types */}
       <section className="py-12 md:py-20">
         <div className="craft-shell">
-          <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
-            Account Categories
-          </span>
-          <h2 className="mt-3 craft-heading-sm text-[#030302]">Account Types Supported</h2>
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <Reveal>
+            <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+              Account Categories
+            </span>
+            <h2 className="mt-3 craft-heading-sm text-[#030302]">Account Types Supported</h2>
+          </Reveal>
+          <StaggerGroup className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 type: "INDIVIDUAL",
@@ -152,8 +165,9 @@ export default function OpenAccountPage() {
                 desc: "Compliant NRE/NRO Demat & Trading workflows for NRIs participating in Indian capital markets.",
               },
             ].map((acc) => (
-              <div
+              <StaggerItem
                 key={acc.type}
+                hoverLift
                 className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)] flex flex-col justify-between"
               >
                 <div>
@@ -171,9 +185,9 @@ export default function OpenAccountPage() {
                 >
                   Request Checklist →
                 </Link>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -181,7 +195,7 @@ export default function OpenAccountPage() {
       <section className="py-12 md:py-20">
         <div className="craft-shell grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Steps */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
               Step-by-Step Process
             </span>
@@ -223,10 +237,10 @@ export default function OpenAccountPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Required Documents */}
-          <div className="lg:col-span-5">
+          <Reveal delayMs={100} className="lg:col-span-5">
             <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-8 shadow-[var(--shadow-xl)]">
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-[#0087ff]" aria-hidden="true" />
@@ -266,13 +280,13 @@ export default function OpenAccountPage() {
                 </Link>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Account Opening FAQs */}
       <section className="py-12 md:py-20">
-        <div className="craft-shell max-w-4xl">
+        <Reveal className="craft-shell max-w-4xl">
           <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
             Account Opening FAQs
           </span>
@@ -282,7 +296,7 @@ export default function OpenAccountPage() {
           <div className="rounded-[24px] bg-[#ffffff] border border-[#e1e1e1] p-6 md:p-8 shadow-[var(--shadow-xl)]">
             <FaqAccordion items={accountFaqs} defaultOpenFirst />
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

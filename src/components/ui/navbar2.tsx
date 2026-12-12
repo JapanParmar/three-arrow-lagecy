@@ -2,8 +2,14 @@
 
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Check, ChevronDown, Languages } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "motion/react";
+import { ArrowRight, Check, ChevronDown, Languages, Menu, X } from "lucide-react";
 import {
   FaXTwitter,
   FaInstagram,
@@ -36,6 +42,7 @@ export interface Navbar2Props {
   megaMenus?: Record<string, MegaMenu>;
   secondaryActionSlot?: ReactNode;
   primaryActionSlot?: ReactNode;
+  mobileExtraActionSlot?: ReactNode;
   showLanguageSwitcher?: boolean;
   socials?: { href: string; label: string; icon: React.ComponentType<{ className?: string }> }[];
   sticky?: boolean;
@@ -50,6 +57,7 @@ const DEFAULT_MEGA_MENUS: Record<string, MegaMenu> = {
         links: [
           { label: "Equity & Stock Trading", href: "/services/equity-stock-trading", active: true },
           { label: "Demat Accounts", href: "/services/demat-accounts" },
+          { label: "Futures & Options", href: "/services/futures-options" },
           { label: "Mutual Funds & SIPs", href: "/services/mutual-funds-sips" },
           { label: "IPO Investments", href: "/services/ipo-investments", badge: "Primary" },
         ],
@@ -60,6 +68,7 @@ const DEFAULT_MEGA_MENUS: Record<string, MegaMenu> = {
           { label: "Portfolio Management (PMS)", href: "/services/pms" },
           { label: "Alternative Funds (AIFs)", href: "/services/aif" },
           { label: "Fixed Income & Bonds", href: "/services/fixed-income-bonds" },
+          { label: "Wealth Management", href: "/services/wealth-management" },
           { label: "Explore all 12 services", href: "/services" },
         ],
       },
@@ -72,7 +81,7 @@ const DEFAULT_MEGA_MENUS: Record<string, MegaMenu> = {
     showSocials: true,
     image: {
       src: "/images/nav-services.jpg",
-      alt: "Three Arrow Legacy wealth notebook and financial planning workspace",
+      alt: "Three Arrows Legacy wealth notebook and financial planning workspace",
     },
     imageCaption: "Structured wealth & market capabilities",
   },
@@ -160,17 +169,37 @@ export default function Navbar2({
   megaMenus = DEFAULT_MEGA_MENUS,
   secondaryActionSlot,
   primaryActionSlot,
+  mobileExtraActionSlot,
   showLanguageSwitcher = false,
   socials = DEFAULT_SOCIALS,
   sticky = true,
   activePath = "",
 }: Navbar2Props) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>("Services");
   const [langOpen, setLangOpen] = useState(false);
   const [language, setLanguage] = useState<(typeof LANGUAGES)[number]>(LANGUAGES[0]);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const wrapperRef = useRef<HTMLElement>(null);
   const langRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    if (!sticky) return;
+    if (openMenu || langOpen || mobileOpen || latest < 56) {
+      if (hiddenOnScroll) setHiddenOnScroll(false);
+      return;
+    }
+    const previous = scrollY.getPrevious() ?? 0;
+    if (latest > previous + 5 && latest > 72) {
+      if (!hiddenOnScroll) setHiddenOnScroll(true);
+    } else if (latest < previous - 5) {
+      if (hiddenOnScroll) setHiddenOnScroll(false);
+    }
+  });
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current) {
@@ -204,7 +233,19 @@ export default function Navbar2({
 
   useEffect(() => {
     setOpenMenu(null);
+    setMobileOpen(false);
   }, [activePath]);
+
+  useEffect(() => {
+    if (!mobileOpen) {
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -213,12 +254,14 @@ export default function Navbar2({
       }
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
+        setMobileOpen(false);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpenMenu(null);
         setLangOpen(false);
+        setMobileOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -233,36 +276,49 @@ export default function Navbar2({
   const activeMenu = openMenu ? megaMenus[openMenu] : null;
 
   return (
-    <header
+    <motion.header
       ref={wrapperRef}
+      animate={
+        sticky && !prefersReducedMotion
+          ? {
+              y: hiddenOnScroll ? "-125%" : "0%",
+              opacity: hiddenOnScroll ? 0 : 1,
+            }
+          : undefined
+      }
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className={`${
-        sticky ? "fixed top-0 inset-x-0 z-[200]" : "relative z-[200]"
+        sticky ? "fixed top-[36px] inset-x-0 z-[200]" : "relative z-[200]"
       } w-full pointer-events-none`}
     >
-      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 pt-3.5 pointer-events-auto">
+      <div
+        className={`mx-auto w-full max-w-[1280px] px-3 sm:px-6 pt-2 sm:pt-2.5 ${
+          hiddenOnScroll ? "pointer-events-none" : "pointer-events-auto"
+        }`}
+      >
         <motion.div
           layout
           onMouseLeave={scheduleCloseMenu}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden rounded-[22px] border border-[#e1e1e1]/90 bg-[#ffffff]/95 backdrop-blur-md shadow-[var(--shadow-xl)]"
+          className="overflow-hidden rounded-[18px] sm:rounded-[22px] border border-[#e1e1e1]/90 bg-[#ffffff]/95 backdrop-blur-md shadow-[var(--shadow-xl)]"
         >
-          {/* Single-Row Desktop Header */}
-          <div className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+          {/* Top Bar */}
+          <div className="flex items-center justify-between gap-2 sm:gap-3 px-3 py-2 sm:px-6 sm:py-2.5">
             {/* Logo */}
-            <div className="flex shrink-0 items-center" onMouseEnter={scheduleCloseMenu}>
+            <div className="flex shrink-0 items-center min-w-0" onMouseEnter={scheduleCloseMenu}>
               {brandSlot ?? (
                 <Link href="/" className="flex shrink-0 items-center gap-2">
-                  <span className="text-[1.15rem] font-bold tracking-tight text-[#030302]">
-                    Three Arrow Legacy
+                  <span className="text-[1.1rem] font-bold tracking-tight text-[#030302]">
+                    Three Arrows Legacy
                   </span>
                 </Link>
               )}
             </div>
 
-            {/* Center Navigation Links — Hover Opens Sub-Menus */}
+            {/* Desktop Center Navigation Links */}
             <nav
               aria-label="Primary Navigation"
-              className="flex items-center gap-0.5 lg:gap-1 overflow-x-auto no-scrollbar"
+              className="hidden lg:flex items-center gap-1"
             >
               {navItems.map((item) => {
                 const isOpen = openMenu === item.label;
@@ -278,7 +334,7 @@ export default function Navbar2({
                         setOpenMenu(null);
                       }}
                       onClick={() => handleTriggerClick(item.label, false)}
-                      className={`inline-flex items-center rounded-full px-3 lg:px-3.5 py-1.5 text-[14px] font-medium transition-all duration-200 whitespace-nowrap ${
+                      className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-all duration-200 whitespace-nowrap ${
                         isActive
                           ? "bg-[#fde99b] text-[#030302] shadow-[var(--shadow-subtle)]"
                           : "text-[#41413f] hover:bg-[#fff3e7] hover:text-[#030302]"
@@ -297,7 +353,7 @@ export default function Navbar2({
                     onFocus={() => openMenuOnHover(item.label)}
                     onClick={() => handleTriggerClick(item.label, item.hasMenu)}
                     aria-expanded={isOpen}
-                    className={`inline-flex items-center gap-1 rounded-full px-3 lg:px-3.5 py-1.5 text-[14px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap ${
                       isOpen
                         ? "bg-[#fde99b] text-[#030302] shadow-[var(--shadow-subtle)]"
                         : "text-[#41413f] hover:bg-[#fff3e7] hover:text-[#030302]"
@@ -315,13 +371,13 @@ export default function Navbar2({
               })}
             </nav>
 
-            {/* Right Actions */}
+            {/* Right Actions + Mobile Toggle */}
             <div
-              className="flex shrink-0 items-center gap-2"
+              className="flex shrink-0 items-center gap-1.5 sm:gap-2"
               onMouseEnter={scheduleCloseMenu}
             >
               {showLanguageSwitcher && (
-                <div className="relative" ref={langRef}>
+                <div className="relative hidden sm:block" ref={langRef}>
                   <button
                     type="button"
                     onClick={() => {
@@ -380,20 +436,38 @@ export default function Navbar2({
                 </div>
               )}
 
-              {secondaryActionSlot}
+              <div className="hidden lg:flex items-center gap-2">
+                {secondaryActionSlot}
+                {primaryActionSlot ?? (
+                  <Link
+                    href="/open-account"
+                    className="rounded-full bg-[#030302] px-4 py-2 text-[13px] font-semibold text-[#ffffff] transition-all duration-200 hover:bg-[#41413f] hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] whitespace-nowrap"
+                  >
+                    Open Demat
+                  </Link>
+                )}
+              </div>
 
-              {primaryActionSlot ?? (
-                <Link
-                  href="/open-account"
-                  className="rounded-full bg-[#030302] px-4 py-2 text-[13px] font-semibold text-[#ffffff] transition-all duration-200 hover:bg-[#41413f] hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] whitespace-nowrap"
-                >
-                  Open Demat
-                </Link>
-              )}
+              {/* Tablet / Large Phone quick CTA */}
+              <div className="hidden sm:flex lg:hidden items-center gap-2">
+                {secondaryActionSlot}
+                {primaryActionSlot}
+              </div>
+
+              {/* Mobile Menu Button */}
+              <button
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                aria-expanded={mobileOpen}
+                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-[#e1e1e1] bg-[#f7f7f7] text-[#030302] hover:bg-[#fde99b] active:scale-95 transition-all cursor-pointer"
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
           </div>
 
-          {/* Expandable Side-by-Side Mega Dropdown (Opens on Hover) */}
+          {/* Desktop Expandable Side-by-Side Mega Dropdown */}
           <AnimatePresence initial={false}>
             {activeMenu && (
               <motion.div
@@ -403,7 +477,7 @@ export default function Navbar2({
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden border-t border-[#efefef]"
+                className="hidden lg:block overflow-hidden border-t border-[#efefef]"
               >
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
@@ -494,15 +568,151 @@ export default function Navbar2({
                       ))}
                     </div>
                     <span className="text-xs font-medium text-[#41413f]">
-                      Three Arrow Legacy • Nuvama Wealth – Franchise Partner
+                      Three Arrows Legacy • Nuvama Wealth – Franchise Partner
                     </span>
                   </div>
                 )}
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* Mobile Full-Screen Accordion Drawer */}
+          <AnimatePresence initial={false}>
+            {mobileOpen && (
+              <motion.nav
+                aria-label="Mobile Navigation"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="lg:hidden border-t border-[#efefef] overflow-hidden"
+              >
+                <div className="max-h-[calc(100dvh-118px)] overflow-y-auto px-4 py-4 space-y-2">
+                  {navItems.map((item) => {
+                    if (!item.hasMenu) {
+                      const isActive = activePath === item.href;
+                      return (
+                        <Link
+                          key={item.label}
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex items-center justify-between rounded-[14px] px-4 py-3 text-[15px] font-semibold min-h-[46px] transition-colors ${
+                            isActive
+                              ? "bg-[#fde99b] text-[#030302]"
+                              : "bg-[#f7f7f7] text-[#030302] hover:bg-[#fff3e7]"
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          <ArrowRight className="w-4 h-4 text-[#41413f]" />
+                        </Link>
+                      );
+                    }
+
+                    const menu = megaMenus[item.label];
+                    const isExpanded = mobileExpanded === item.label;
+
+                    return (
+                      <div
+                        key={item.label}
+                        className="rounded-[16px] border border-[#e1e1e1] bg-[#ffffff] overflow-hidden"
+                      >
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setMobileExpanded(isExpanded ? null : item.label)
+                          }
+                          aria-expanded={isExpanded}
+                          className="w-full flex items-center justify-between px-4 py-3.5 text-[15px] font-semibold text-[#030302] min-h-[48px] cursor-pointer"
+                        >
+                          <span>{item.label}</span>
+                          <ChevronDown
+                            className={`w-4 h-4 text-[#41413f] transition-transform duration-200 ${
+                              isExpanded ? "rotate-180 text-[#030302]" : ""
+                            }`}
+                          />
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isExpanded && menu && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.22 }}
+                              className="overflow-hidden border-t border-[#efefef] bg-[#fff3e7]/40 px-3 py-3 space-y-4"
+                            >
+                              {menu.columns.map((col) => (
+                                <div key={col.eyebrow} className="space-y-1.5">
+                                  <span className="inline-block rounded-full bg-[#9bd8a9]/45 px-2.5 py-0.5 text-[11px] font-semibold text-[#030302]">
+                                    {col.eyebrow}
+                                  </span>
+                                  <ul className="space-y-1">
+                                    {col.links.map((link) => (
+                                      <li key={link.label}>
+                                        <Link
+                                          href={link.href}
+                                          onClick={() => setMobileOpen(false)}
+                                          className="flex items-center justify-between rounded-[12px] px-3 py-2.5 text-sm font-medium text-[#030302] hover:bg-[#ffffff] active:bg-[#fde99b]/40 min-h-[42px]"
+                                        >
+                                          <span className="flex items-center gap-2">
+                                            <span>{link.label}</span>
+                                            {link.badge && (
+                                              <span className="rounded-full bg-[#fde99b] px-2 py-0.5 text-[10px] font-bold uppercase text-[#030302]">
+                                                {link.badge}
+                                              </span>
+                                            )}
+                                          </span>
+                                          <ArrowRight className="w-3.5 h-3.5 text-[#41413f]" />
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })}
+
+                  {/* Mobile Actions */}
+                  <div className="pt-3 border-t border-[#efefef] space-y-2.5">
+                    {mobileExtraActionSlot && (
+                      <div onClick={() => setMobileOpen(false)}>
+                        {mobileExtraActionSlot}
+                      </div>
+                    )}
+                    <div onClick={() => setMobileOpen(false)}>
+                      <Link
+                        href="/open-account"
+                        className="flex w-full items-center justify-center gap-2 rounded-full bg-[#030302] text-[#ffffff] px-5 py-3.5 text-sm font-semibold shadow-[var(--shadow-md)]"
+                      >
+                        <span>Open Demat Account</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+
+                    <div className="flex items-center justify-center gap-2 pt-2">
+                      {socials.map(({ href, label, icon: Icon }) => (
+                        <Link
+                          key={label}
+                          href={href}
+                          onClick={() => setMobileOpen(false)}
+                          aria-label={label}
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e1e1e1] bg-[#f7f7f7] text-[#41413f] hover:bg-[#fde99b] hover:text-[#030302]"
+                        >
+                          <Icon className="h-3.5 w-3.5" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.nav>
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
-    </header>
+    </motion.header>
   );
 }

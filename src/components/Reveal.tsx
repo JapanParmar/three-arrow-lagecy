@@ -1,49 +1,63 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  direction?: "up" | "down" | "left" | "right" | "none";
+  blur?: boolean;
 }
 
-export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+const OFFSET_MAP = {
+  up: { y: 36, x: 0 },
+  down: { y: -36, x: 0 },
+  left: { x: 36, y: 0 },
+  right: { x: -36, y: 0 },
+  none: { x: 0, y: 0 },
+};
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+export function Reveal({
+  children,
+  className = "",
+  delayMs = 0,
+  direction = "up",
+  blur = true,
+}: RevealProps) {
+  const prefersReducedMotion = useReducedMotion();
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(true);
-      return;
-    }
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const offset = OFFSET_MAP[direction];
 
   return (
-    <div
-      ref={ref}
-      style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`tal-reveal ${visible ? "is-visible" : ""} ${className}`}
+    <motion.div
+      initial={{
+        opacity: 0,
+        x: offset.x,
+        y: offset.y,
+        scale: 0.97,
+        ...(blur ? { filter: "blur(6px)" } : {}),
+      }}
+      whileInView={{
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        ...(blur ? { filter: "blur(0px)" } : {}),
+      }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{
+        duration: 0.65,
+        delay: delayMs / 1000,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

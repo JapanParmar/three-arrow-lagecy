@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { AlertTriangle, ExternalLink, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { HeroEntrance } from "@/components/MotionPrimitives";
+import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { siteConfig } from "@/config/siteConfig";
 import { regulatorySections } from "@/data/regulatory";
@@ -18,14 +20,20 @@ export default function RegulatoryPage() {
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-14 md:pb-20">
           <div className="max-w-3xl">
-            <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
-              Compliance &amp; Investor Rights
-            </span>
-            <h1 className="mt-4 craft-heading-lg text-[#030302]">Regulatory Information</h1>
-            <p className="mt-4 text-[18px] leading-relaxed text-[#41413f]">
-              Governance disclosures, SEBI Investor Charter framework, grievance escalation
-              channels, risk disclosures, and legal policies for Three Arrow Legacy.
-            </p>
+            <HeroEntrance delay={0}>
+              <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                Compliance &amp; Investor Rights
+              </span>
+            </HeroEntrance>
+            <HeroEntrance delay={0.08}>
+              <h1 className="mt-4 craft-heading-lg text-[#030302]">Regulatory Information</h1>
+            </HeroEntrance>
+            <HeroEntrance delay={0.16}>
+              <p className="mt-4 text-[18px] leading-relaxed text-[#41413f]">
+                Governance disclosures, SEBI Investor Charter framework, grievance escalation
+                channels, risk disclosures, and legal policies for Three Arrows Legacy.
+              </p>
+            </HeroEntrance>
           </div>
         </div>
         <TornPaperEdge fill="#fff3e7" />
@@ -33,7 +41,7 @@ export default function RegulatoryPage() {
 
       {/* Registration Matrix */}
       <section className="py-12">
-        <div className="craft-shell">
+        <Reveal className="craft-shell">
           <div className="rounded-[24px] bg-[#030302] text-[#ffffff] p-7 md:p-10 shadow-[var(--shadow-xl)]">
             <div className="flex items-center gap-2 text-[#fde99b]">
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
@@ -65,7 +73,7 @@ export default function RegulatoryPage() {
               ))}
             </dl>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Main Split Anchor Layout */}
@@ -116,12 +124,12 @@ export default function RegulatoryPage() {
 
           {/* Right Detailed Sections */}
           <div className="lg:col-span-8 space-y-6">
-            {regulatorySections.map((sec) => (
-              <article
-                key={sec.id}
-                id={sec.id}
-                className="scroll-mt-24 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-9 shadow-[var(--shadow-xl)]"
-              >
+            {regulatorySections.map((sec, idx) => (
+              <Reveal key={sec.id} delayMs={Math.min(idx * 60, 240)}>
+                <article
+                  id={sec.id}
+                  className="scroll-mt-24 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-9 shadow-[var(--shadow-xl)]"
+                >
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#efefef]">
                   <span className="rounded-full bg-[#9bd8a9]/45 px-3 py-1 text-xs font-semibold text-[#030302]">
                     {sec.label}
@@ -153,7 +161,8 @@ export default function RegulatoryPage() {
                     ))}
                   </ul>
                 )}
-              </article>
+                </article>
+              </Reveal>
             ))}
 
             <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 shadow-[var(--shadow-xl)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
