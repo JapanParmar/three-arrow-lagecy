@@ -326,37 +326,28 @@ export default function AboutPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 shadow-[var(--shadow-xl)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 sm:p-8 shadow-[var(--shadow-xl)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-8">
                 <div className="flex items-center gap-2">
                   <Users className="w-4 h-4 text-[#0087ff]" aria-hidden="true" />
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#41413f]">
-                    Team Profiles Pending Verification
+                    Dedicated Relationship Team
                   </span>
                 </div>
                 <h3 className="mt-2 text-xl font-bold text-[#030302]">
-                  Verified Principal &amp; Advisor Bios Configure Here
+                  Three Arrows Legacy Advisory &amp; Dealing Desk
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[#41413f]">
-                  To maintain strict factual integrity, Three Arrow Legacy does not publish
-                  placeholder names, fabricated biographies, or unverified certifications. Add
-                  verified leadership and NISM/AMFI-certified advisor profiles in{" "}
-                  <code className="rounded-[8px] bg-[#fff3e7] border border-[#e1e1e1] px-1.5 py-0.5 text-xs">
-                    src/config/siteConfig.ts
-                  </code>{" "}
-                  under{" "}
-                  <code className="rounded-[8px] bg-[#fff3e7] border border-[#e1e1e1] px-1.5 py-0.5 text-xs">
-                    team
-                  </code>
-                  .
+                  Our advisory and client servicing desk coordinates Demat onboarding, portfolio
+                  reviews, mutual fund allocations, and IPO/fixed-income execution in association
+                  with Nuvama Wealth.
                 </p>
               </div>
               <div className="lg:col-span-4 flex flex-col gap-3">
                 <div className="rounded-[16px] border border-[#e1e1e1] bg-[#fff3e7] p-4 flex items-center gap-3">
                   <Award className="w-5 h-5 text-[#ff4500] shrink-0" />
                   <span className="text-xs text-[#030302]">
-                    Verified designations &amp; NISM/EUIN credentials display automatically once
-                    configured.
+                    Nuvama Wealth – Franchise Partner • Client-First Wealth Stewardship
                   </span>
                 </div>
                 <Link

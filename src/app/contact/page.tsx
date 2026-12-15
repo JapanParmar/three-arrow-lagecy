@@ -82,9 +82,12 @@ export default function ContactPage() {
                   Call Now →
                 </a>
               ) : (
-                <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-[11px] font-medium text-[#41413f]">
-                  SET NEXT_PUBLIC_BUSINESS_PHONE
-                </span>
+                <a
+                  href="#enquiry-form"
+                  className="inline-flex items-center justify-center rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-4 py-2 text-xs font-semibold text-[#030302] hover:bg-[#efefef] craft-transition"
+                >
+                  Request Callback →
+                </a>
               )}
             </div>
 
@@ -112,9 +115,12 @@ export default function ContactPage() {
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               ) : (
-                <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-[11px] font-medium text-[#41413f]">
-                  SET NEXT_PUBLIC_WHATSAPP_NUMBER
-                </span>
+                <a
+                  href="#enquiry-form"
+                  className="inline-flex items-center justify-center rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-4 py-2 text-xs font-semibold text-[#030302] hover:bg-[#efefef] craft-transition"
+                >
+                  Message Desk →
+                </a>
               )}
             </div>
 
@@ -139,9 +145,12 @@ export default function ContactPage() {
                   Send Email →
                 </a>
               ) : (
-                <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-[11px] font-medium text-[#41413f]">
-                  SET NEXT_PUBLIC_BUSINESS_EMAIL
-                </span>
+                <a
+                  href="#enquiry-form"
+                  className="inline-flex items-center justify-center rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-4 py-2 text-xs font-semibold text-[#030302] hover:bg-[#efefef] craft-transition"
+                >
+                  Enquire Online →
+                </a>
               )}
             </div>
 
@@ -163,7 +172,7 @@ export default function ContactPage() {
       </section>
 
       {/* Enquiry Form Split Section */}
-      <section className="py-16 md:py-24">
+      <section id="enquiry-form" className="py-16 md:py-24 scroll-mt-24">
         <div className="craft-shell grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <Reveal direction="right" className="lg:col-span-5 flex flex-col justify-between space-y-8">
             <div>
@@ -240,26 +249,21 @@ export default function ContactPage() {
                 />
               </div>
             ) : (
-              <div className="rounded-[16px] border border-[#e1e1e1] bg-[#f7f7f7] p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="rounded-[16px] border border-[#e1e1e1] bg-[#f7f7f7] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#41413f]">
-                    Google Maps Embed Placeholder
+                    In-Person Consultations
                   </p>
                   <p className="mt-1.5 text-sm text-[#41413f]">
-                    Set{" "}
-                    <code className="rounded-[6px] bg-[#ffffff] px-1.5 py-0.5 text-xs">
-                      NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL
-                    </code>{" "}
-                    and{" "}
-                    <code className="rounded-[6px] bg-[#ffffff] px-1.5 py-0.5 text-xs">
-                      NEXT_PUBLIC_OFFICE_ADDRESS
-                    </code>{" "}
-                    to render your verified office location map here.
+                    {siteConfig.contact.officeAddress}
                   </p>
                 </div>
-                <span className="rounded-full border border-[#e1e1e1] bg-[#ffffff] px-3.5 py-1.5 text-xs font-semibold text-[#030302]">
-                  Map Pending Config
-                </span>
+                <a
+                  href="#enquiry-form"
+                  className="rounded-full border border-[#e1e1e1] bg-[#ffffff] px-4 py-2 text-xs font-semibold text-[#030302] hover:bg-[#fde99b] craft-transition shrink-0"
+                >
+                  Schedule Office Visit →
+                </a>
               </div>
             )}
           </div>

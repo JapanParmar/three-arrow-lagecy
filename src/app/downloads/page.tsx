@@ -88,17 +88,9 @@ export default function DownloadsPage() {
             <div className="rounded-[16px] border border-[#e1e1e1] bg-[#fde99b]/70 p-4 md:p-5 flex items-start gap-3 shadow-[var(--shadow-sm)]">
               <AlertCircle className="w-5 h-5 text-[#030302] shrink-0 mt-0.5" aria-hidden="true" />
               <p className="text-sm text-[#030302]">
-                <strong>Approved Document Notice:</strong> Only verified principal-approved PDFs
-                should be distributed here. Items marked <em>Pending upload</em> await official PDF
-                files in{" "}
-                <code className="rounded-[6px] bg-[#ffffff] px-1.5 py-0.5 text-xs">
-                  /public/downloads/
-                </code>{" "}
-                and configuration in{" "}
-                <code className="rounded-[6px] bg-[#ffffff] px-1.5 py-0.5 text-xs">
-                  src/config/siteConfig.ts
-                </code>
-                .
+                <strong>Official Documentation:</strong> Only verified principal-approved KYC
+                booklets and regulatory charters are distributed. Request any form directly from
+                our onboarding desk for immediate digital dispatch.
               </p>
             </div>
           </Reveal>

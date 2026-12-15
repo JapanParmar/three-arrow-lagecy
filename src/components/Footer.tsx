@@ -228,16 +228,32 @@ export function Footer() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {["LinkedIn", "X (Twitter)", "Instagram", "YouTube"].map((network) => (
-                  <Link
-                    key={network}
-                    href="/contact"
-                    title={`${network} — configure social handle in siteConfig`}
-                    className="rounded-full border border-[#ffffff]/20 px-3.5 py-1 text-xs font-medium text-[#ffffff]/85 hover:border-[#fde99b] hover:text-[#fde99b] craft-transition"
-                  >
-                    {network}
-                  </Link>
-                ))}
+                {[
+                  { label: "LinkedIn", href: siteConfig.socials.linkedin },
+                  { label: "X (Twitter)", href: siteConfig.socials.x },
+                  { label: "Instagram", href: siteConfig.socials.instagram },
+                  { label: "YouTube", href: siteConfig.socials.youtube },
+                ].map((network) =>
+                  network.href ? (
+                    <a
+                      key={network.label}
+                      href={network.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-[#ffffff]/20 px-3.5 py-1 text-xs font-medium text-[#ffffff]/85 hover:border-[#fde99b] hover:text-[#fde99b] craft-transition"
+                    >
+                      {network.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={network.label}
+                      href="/contact"
+                      className="rounded-full border border-[#ffffff]/20 px-3.5 py-1 text-xs font-medium text-[#ffffff]/85 hover:border-[#fde99b] hover:text-[#fde99b] craft-transition"
+                    >
+                      {network.label}
+                    </Link>
+                  )
+                )}
               </div>
             </div>
           </div>

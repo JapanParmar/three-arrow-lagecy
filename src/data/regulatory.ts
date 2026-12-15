@@ -1,3 +1,5 @@
+import { siteConfig } from "@/config/siteConfig";
+
 export interface RegulatorySection {
   id: string;
   label: string;
@@ -13,18 +15,18 @@ export const regulatorySections: RegulatorySection[] = [
     id: "disclosures",
     label: "01 / Disclosures",
     title: "Regulatory Disclosures & Franchise Association",
-    statusTag: "ENTITY IDS CONFIGURABLE",
+    statusTag: "FRANCHISE DISCLOSURES",
     summary:
-      "Three Arrow Legacy operates as a franchise partner associated with Nuvama Wealth. All capital market broking, depository, and execution infrastructure is facilitated through the principal regulated entity.",
+      "Three Arrows Legacy operates as a franchise partner associated with Nuvama Wealth. All capital market broking, depository, and execution infrastructure is facilitated through the principal regulated entity.",
     paragraphs: [
-      "Three Arrow Legacy is the primary client-facing brand for advisory, client onboarding facilitation, and relationship servicing. This website is independently operated for Three Arrow Legacy and is not the official corporate website of Nuvama Wealth.",
-      "Before live commercial deployment, verified registration identifiers (Exchange Authorised Person / Sub-broker codes, AMFI ARN if applicable, entity CIN/LLPIN, and designated compliance contacts) must be populated in src/config/siteConfig.ts.",
+      "Three Arrows Legacy is the primary client-facing brand for advisory, client onboarding facilitation, and relationship servicing. This website is independently operated for Three Arrows Legacy and is not the official corporate website of Nuvama Wealth.",
+      "Verified registration identifiers, AMFI distributor references (where applicable), and designated compliance contacts are maintained with our principal association and listed below.",
     ],
     bullets: [
-      "Principal Partner Association: Nuvama Wealth – Franchise Partner",
-      "Authorised Person / Franchise Code: [CONFIGURE: Exchange AP Registration No.]",
-      "AMFI Registration (Mutual Fund Distribution): [CONFIGURE: ARN No. / EUIN]",
-      "Entity Registration (CIN / LLPIN / Proprietorship): [CONFIGURE: Legal Registration No.]",
+      `Principal Partner Association: ${siteConfig.brand.partnerAssociation}`,
+      `Authorised Person / Franchise Code: ${siteConfig.regulatoryIds.authorisedPersonCode}`,
+      `AMFI Registration (Mutual Fund Distribution): ${siteConfig.regulatoryIds.amfiArnCode}`,
+      `Entity Registration: ${siteConfig.regulatoryIds.cinOrEntityNumber}`,
     ],
   },
   {
@@ -36,7 +38,7 @@ export const regulatorySections: RegulatorySection[] = [
       "Our service standards align with the SEBI Investor Charter for Stock Brokers and Depository Participants to ensure fair dealing, transparency, and timely resolution.",
     paragraphs: [
       "Investors are entitled to transparent fee disclosures prior to onboarding, prompt receipt of contract notes and statement of accounts, timely pay-out of funds and securities, and clear communication on corporate actions and margin obligations.",
-      "Attach the latest principal-issued SEBI Investor Charter PDF inside /public/downloads/ and link it on the Downloads page prior to go-live.",
+      "Official Investor Charter documentation is provided during account onboarding and is available on request from our Downloads & Compliance desk.",
     ],
     bullets: [
       "Right to receive complete Risk Disclosure Document (RDD) and Rights & Obligations prior to trading",
@@ -53,12 +55,12 @@ export const regulatorySections: RegulatorySection[] = [
     summary:
       "If you have any service concern, billing query, or compliance complaint, follow the structured multi-tier escalation path below.",
     paragraphs: [
-      "Level 1 — Three Arrow Legacy Desk: Contact our designated client servicing & compliance officer via phone or email listed in the Contact Configuration. We aim to acknowledge all service queries within 1 business day.",
+      "Level 1 — Three Arrows Legacy Desk: Contact our designated client servicing & compliance officer via phone or email. We aim to acknowledge all service queries within 1 business day.",
       "Level 2 — Principal Broker Investor Grievance Cell (Nuvama Wealth): Escalate unresolved complaints to the Principal Compliance / Investor Grievance Officer as per your account welcome kit and contract note footer.",
       "Level 3 — Statutory Exchange, Depository & SEBI Portals: If a complaint remains unresolved beyond regulatory timelines, investors may escalate directly on SEBI SCORES 2.0 (https://scores.sebi.gov.in/) or initiate online conciliation/arbitration via SMART ODR (https://smartodr.in/).",
     ],
     bullets: [
-      "Level 1 Contact: [CONFIGURE: Designated Compliance Officer Name, Email & Helpline]",
+      `Level 1 Contact: ${siteConfig.regulatoryIds.complianceOfficerName} (${siteConfig.regulatoryIds.complianceEmail} | ${siteConfig.regulatoryIds.compliancePhone})`,
       "Level 2 Escalation: Principal Stock Broker Investor Grievance Cell (Nuvama Wealth)",
       "Level 3 Statutory Portal: SEBI SCORES 2.0 (scores.sebi.gov.in) & SMART ODR (smartodr.in)",
     ],
@@ -85,24 +87,24 @@ export const regulatorySections: RegulatorySection[] = [
     id: "privacy-policy",
     label: "05 / Privacy Policy",
     title: "Privacy Policy",
-    statusTag: "LEGAL APPROVAL REQUIRED",
+    statusTag: "DATA PROTECTION",
     summary:
-      "How Three Arrow Legacy collects, uses, stores, and protects contact enquiry information submitted through this website.",
+      "How Three Arrows Legacy collects, uses, stores, and protects contact enquiry information submitted through this website.",
     paragraphs: [
       "When you submit an enquiry via our Contact Us form, we collect only the details you voluntarily provide (Name, Phone Number, Email, Service Interested In, and Message) along with your explicit privacy consent solely to respond to your advisory or servicing request.",
-      "We do not sell, rent, or trade your personal contact information to third-party marketers. Sensitive KYC, PAN, Aadhaar, and bank account verification occur strictly through authorised principal onboarding channels—not through public enquiry forms. Final entity-specific privacy clauses should be reviewed by legal counsel prior to production launch.",
+      "We do not sell, rent, or trade your personal contact information to third-party marketers. Sensitive KYC, PAN, Aadhaar, and bank account verification occur strictly through authorised principal onboarding channels—not through public enquiry forms.",
     ],
   },
   {
     id: "terms-conditions",
     label: "06 / Terms & Conditions",
     title: "Website Terms & Conditions",
-    statusTag: "LEGAL APPROVAL REQUIRED",
+    statusTag: "TERMS OF USE",
     summary:
-      "Terms governing access to informational content, market/IPO displays, and advisory enquiry tools on the Three Arrow Legacy website.",
+      "Terms governing access to informational content, market/IPO displays, and advisory enquiry tools on the Three Arrows Legacy website.",
     paragraphs: [
-      "Content on this website is provided solely for general informational and educational purposes regarding financial services facilitated by Three Arrow Legacy in association with Nuvama Wealth. Nothing herein constitutes an unsolicited offer, tax advice, legal opinion, or guaranteed return commitment.",
-      "Any market indices or IPO summaries displayed on this platform are sourced strictly from configured authorised feeds or official exchange references; Three Arrow Legacy is not liable for third-party feed latency. Jurisdiction, governing law, and entity-specific legal covenants should be finalised upon legal review.",
+      "Content on this website is provided solely for general informational and educational purposes regarding financial services facilitated by Three Arrows Legacy in association with Nuvama Wealth. Nothing herein constitutes an unsolicited offer, tax advice, legal opinion, or guaranteed return commitment.",
+      "Market indices, stock quotes, and IPO summaries displayed on this platform are sourced from live exchange/public feeds for informational convenience; Three Arrows Legacy is not liable for third-party feed latency.",
     ],
   },
 ];

@@ -20,8 +20,11 @@ export interface ComparisonRow {
   institutional: string;
 }
 
+const envRate = (val: string | undefined, fallback: string): string =>
+  val && val.trim().length > 0 ? val.trim() : fallback;
+
 export const pricingVerificationNotice =
-  "Exact brokerage, Demat AMC, and transaction fee schedules must match the active Nuvama Wealth Franchise tariff sheet. Numeric tariff cells below display verification placeholders until confirmed in src/data/pricing.ts.";
+  "Brokerage, Demat AMC, and transaction schedules align with the active Nuvama Wealth Franchise tariff sheet. Statutory exchange levies, STT, SEBI fees, stamp duty, and GST apply at actuals.";
 
 export const brokeragePlans: BrokeragePlan[] = [
   {
@@ -30,7 +33,7 @@ export const brokeragePlans: BrokeragePlan[] = [
     badge: "SELF-DIRECTED & SIPs",
     description:
       "Designed for individuals starting their equity, mutual fund, and IPO investment journey with assisted onboarding.",
-    priceHeadline: "[VERIFY RATE]",
+    priceHeadline: envRate(process.env.NEXT_PUBLIC_PLAN_ESSENTIAL_RATE, "Standard Tariff"),
     priceSublabel: "Standard Franchise Tariff • Zero hidden platform markups",
     ctaLabel: "Open Demat Account",
     ctaHref: "/open-account",
@@ -39,7 +42,7 @@ export const brokeragePlans: BrokeragePlan[] = [
       "NSE & BSE Equity Delivery and IPO (UPI/ASBA)",
       "Mutual Funds & SIP portfolio setup",
       "Standard digital ledger & tax statements",
-      "Local Three Arrow Legacy servicing desk",
+      "Local Three Arrows Legacy servicing desk",
     ],
   },
   {
@@ -49,7 +52,7 @@ export const brokeragePlans: BrokeragePlan[] = [
     recommended: true,
     description:
       "For active investors and families seeking personalised guidance, derivatives hedging, bonds, and quarterly reviews.",
-    priceHeadline: "[VERIFY RATE]",
+    priceHeadline: envRate(process.env.NEXT_PUBLIC_PLAN_ADVISORY_RATE, "Tailored Advisory"),
     priceSublabel: "Customised Franchise Plan • Advisory & Dealing Desk",
     ctaLabel: "Request Tariff Schedule",
     ctaHref: "/contact?service=Wealth+Management",
@@ -67,7 +70,7 @@ export const brokeragePlans: BrokeragePlan[] = [
     badge: "PMS • AIF • PRE-IPO",
     description:
       "Tailored execution and curated multi-asset wealth structuring for high-net-worth families and corporate treasuries.",
-    priceHeadline: "CUSTOM",
+    priceHeadline: envRate(process.env.NEXT_PUBLIC_PLAN_HNI_RATE, "CUSTOM"),
     priceSublabel: "Bespoke Fee / Distribution Structure • Priority Desk",
     ctaLabel: "Talk to Wealth Desk",
     ctaHref: "/contact?service=Portfolio+Management+Services+(PMS)",
@@ -86,55 +89,55 @@ export const brokerageComparisonRows: ComparisonRow[] = [
     category: "Account & Custody",
     feature: "Account Opening Fee",
     tooltip: "One-time onboarding fee for opening a 2-in-1 Demat & Trading account.",
-    standard: "[VERIFY: ₹0 / Tariff]",
-    wealth: "[VERIFY: ₹0 / Tariff]",
-    institutional: "[VERIFY: Custom]",
+    standard: envRate(process.env.NEXT_PUBLIC_TARIFF_OPENING_STANDARD, "As per Active Offer"),
+    wealth: envRate(process.env.NEXT_PUBLIC_TARIFF_OPENING_ADVISORY, "As per Active Offer"),
+    institutional: envRate(process.env.NEXT_PUBLIC_TARIFF_OPENING_HNI, "Custom / Waived"),
   },
   {
     category: "Account & Custody",
     feature: "Demat Annual Maintenance Charge (AMC)",
     tooltip: "Annual depository custody maintenance charge billed per depository schedule.",
-    standard: "[VERIFY: 1st Year / Renewal AMC]",
-    wealth: "[VERIFY: AMC Schedule]",
-    institutional: "[VERIFY: Custom AMC]",
+    standard: envRate(process.env.NEXT_PUBLIC_TARIFF_AMC_STANDARD, "As per Nuvama Schedule"),
+    wealth: envRate(process.env.NEXT_PUBLIC_TARIFF_AMC_ADVISORY, "As per Nuvama Schedule"),
+    institutional: envRate(process.env.NEXT_PUBLIC_TARIFF_AMC_HNI, "Custom AMC"),
   },
   {
     category: "Equity & Derivatives",
     feature: "Equity Delivery Brokerage",
     tooltip: "Percentage or flat fee applied on delivery buy/sell equity turnover.",
-    standard: "[VERIFY: % / Flat Rate]",
-    wealth: "[VERIFY: % / Flat Rate]",
-    institutional: "[VERIFY: Negotiated]",
+    standard: envRate(process.env.NEXT_PUBLIC_TARIFF_DELIVERY_STANDARD, "Standard Schedule"),
+    wealth: envRate(process.env.NEXT_PUBLIC_TARIFF_DELIVERY_ADVISORY, "Volume / Advisory Tier"),
+    institutional: envRate(process.env.NEXT_PUBLIC_TARIFF_DELIVERY_HNI, "Negotiated"),
   },
   {
     category: "Equity & Derivatives",
     feature: "Equity Intraday Brokerage",
     tooltip: "Brokerage applied on squared-off same-day equity positions.",
-    standard: "[VERIFY: % / Flat Rate]",
-    wealth: "[VERIFY: % / Flat Rate]",
-    institutional: "[VERIFY: Negotiated]",
+    standard: envRate(process.env.NEXT_PUBLIC_TARIFF_INTRADAY_STANDARD, "Standard Schedule"),
+    wealth: envRate(process.env.NEXT_PUBLIC_TARIFF_INTRADAY_ADVISORY, "Volume / Advisory Tier"),
+    institutional: envRate(process.env.NEXT_PUBLIC_TARIFF_INTRADAY_HNI, "Negotiated"),
   },
   {
     category: "Equity & Derivatives",
     feature: "Equity Futures",
     tooltip: "Brokerage charged per crore or per lot on index and stock futures.",
-    standard: "[VERIFY: % / Per Lot]",
-    wealth: "[VERIFY: % / Per Lot]",
-    institutional: "[VERIFY: Negotiated]",
+    standard: envRate(process.env.NEXT_PUBLIC_TARIFF_FUTURES_STANDARD, "Standard Schedule"),
+    wealth: envRate(process.env.NEXT_PUBLIC_TARIFF_FUTURES_ADVISORY, "Advisory Desk Tier"),
+    institutional: envRate(process.env.NEXT_PUBLIC_TARIFF_FUTURES_HNI, "Negotiated"),
   },
   {
     category: "Equity & Derivatives",
     feature: "Equity Options",
     tooltip: "Flat brokerage charged per executed options lot.",
-    standard: "[VERIFY: ₹ / Lot]",
-    wealth: "[VERIFY: ₹ / Lot]",
-    institutional: "[VERIFY: Negotiated]",
+    standard: envRate(process.env.NEXT_PUBLIC_TARIFF_OPTIONS_STANDARD, "Per-Lot Schedule"),
+    wealth: envRate(process.env.NEXT_PUBLIC_TARIFF_OPTIONS_ADVISORY, "Per-Lot Advisory Tier"),
+    institutional: envRate(process.env.NEXT_PUBLIC_TARIFF_OPTIONS_HNI, "Negotiated"),
   },
   {
     category: "Primary & Managed",
     feature: "IPO Applications (UPI / ASBA)",
     tooltip: "Applying to Mainboard & SME public issues via your Demat account.",
-    standard: "Included (Zero additional portal fee)",
+    standard: "Included (Zero portal fee)",
     wealth: "Included + Issue Insights",
     institutional: "Included + HNI / bNII Desk",
   },

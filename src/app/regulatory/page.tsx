@@ -50,9 +50,8 @@ export default function RegulatoryPage() {
               </span>
             </div>
             <p className="mt-2.5 text-sm text-[#bebbba] max-w-3xl">
-              {siteConfig.regulatoryIds.sebiPrincipalPartnerNote} Populate verified registration
-              numbers below in <code className="text-[#fde99b]">src/config/siteConfig.ts</code>{" "}
-              prior to commercial launch.
+              {siteConfig.regulatoryIds.sebiPrincipalPartnerNote} Contact our compliance desk for
+              statutory registration copies or verification queries.
             </p>
             <dl className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
               {[
@@ -130,37 +129,37 @@ export default function RegulatoryPage() {
                   id={sec.id}
                   className="scroll-mt-24 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-9 shadow-[var(--shadow-xl)]"
                 >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#efefef]">
-                  <span className="rounded-full bg-[#9bd8a9]/45 px-3 py-1 text-xs font-semibold text-[#030302]">
-                    {sec.label}
-                  </span>
-                  <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-xs font-medium text-[#41413f]">
-                    {sec.statusTag}
-                  </span>
-                </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#efefef]">
+                    <span className="rounded-full bg-[#9bd8a9]/45 px-3 py-1 text-xs font-semibold text-[#030302]">
+                      {sec.label}
+                    </span>
+                    <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-xs font-medium text-[#41413f]">
+                      {sec.statusTag}
+                    </span>
+                  </div>
 
-                <h2 className="mt-4 craft-heading-sm text-[#030302]">{sec.title}</h2>
-                <p className="mt-2 text-base font-medium text-[#030302]">{sec.summary}</p>
+                  <h2 className="mt-4 craft-heading-sm text-[#030302]">{sec.title}</h2>
+                  <p className="mt-2 text-base font-medium text-[#030302]">{sec.summary}</p>
 
-                <div className="mt-4 space-y-3 text-sm md:text-base leading-7 text-[#41413f]">
-                  {sec.paragraphs.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
-
-                {sec.bullets && (
-                  <ul className="mt-5 border-t border-[#efefef] pt-5 space-y-2.5">
-                    {sec.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2.5 text-sm text-[#41413f]">
-                        <AlertTriangle
-                          className="w-4 h-4 text-[#ff4500] shrink-0 mt-1"
-                          aria-hidden="true"
-                        />
-                        <span>{b}</span>
-                      </li>
+                  <div className="mt-4 space-y-3 text-sm md:text-base leading-7 text-[#41413f]">
+                    {sec.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
                     ))}
-                  </ul>
-                )}
+                  </div>
+
+                  {sec.bullets && (
+                    <ul className="mt-5 border-t border-[#efefef] pt-5 space-y-2.5">
+                      {sec.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-2.5 text-sm text-[#41413f]">
+                          <AlertTriangle
+                            className="w-4 h-4 text-[#ff4500] shrink-0 mt-1"
+                            aria-hidden="true"
+                          />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               </Reveal>
             ))}
