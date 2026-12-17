@@ -16,11 +16,47 @@ export const metadata: Metadata = {
     "Explore Three Arrow Legacy account tiers, brokerage tariff comparison schedule, and statutory fee disclosures.",
 };
 
+const SHOW_PRICING = false;
+
 export default function PricingPage() {
   const tradingFaqs = faqs.filter((f) => f.category === "Trading, Demat & Brokerage");
 
   return (
     <div className="bg-[#fff3e7]">
+      {!SHOW_PRICING && (
+        <section className="py-36 md:py-44">
+          <div className="craft-shell max-w-2xl text-center">
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-12 shadow-[var(--shadow-xl)]">
+              <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                Advisory Desk
+              </span>
+              <h1 className="mt-4 craft-heading-sm text-[#030302]">
+                Tariff details are shared directly by our advisory desk.
+              </h1>
+              <p className="mt-3 text-sm leading-6 text-[#41413f]">
+                Connect with a Three Arrows Legacy advisor for tailored account onboarding and
+                verified brokerage schedules.
+              </p>
+              <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <Link
+                  href="/contact"
+                  className="rounded-full bg-[#030302] text-[#ffffff] px-6 py-3 text-sm font-medium hover:bg-[#41413f] craft-transition"
+                >
+                  Talk to an Advisor →
+                </Link>
+                <Link
+                  href="/services"
+                  className="rounded-[14px] border border-[#e1e1e1] bg-[#f7f7f7] text-[#030302] px-6 py-3 text-sm font-medium hover:bg-[#efefef] craft-transition"
+                >
+                  Explore Services
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+      {SHOW_PRICING && (
+        <>
       {/* Header */}
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-14 md:pb-20">
@@ -165,6 +201,8 @@ export default function PricingPage() {
           </div>
         </Reveal>
       </section>
+        </>
+      )}
     </div>
   );
 }

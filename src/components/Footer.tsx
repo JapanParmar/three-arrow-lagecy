@@ -44,11 +44,13 @@ export function Footer() {
                   { label: "About Us", href: "/about" },
                   { label: "IPO Centre", href: "/ipo-centre" },
                   { label: "Open Account", href: "/open-account" },
-                  { label: "Pricing & Brokerage", href: "/pricing" },
+                  { label: "Pricing & Brokerage", href: "/pricing", hidden: true },
                   { label: "Frequently Asked Questions", href: "/faqs" },
                   { label: "Downloads & KYC Checklist", href: "/downloads" },
                   { label: "Contact Us", href: "/contact" },
-                ].map((link) => (
+                ]
+                  .filter((link) => !("hidden" in link && link.hidden))
+                  .map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}

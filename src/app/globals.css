@@ -306,7 +306,7 @@
 .craft-marquee-track {
   display: flex;
   width: max-content;
-  animation: craft-marquee 58s linear infinite;
+  animation: craft-marquee 96s linear infinite;
 }
 
 .craft-marquee-track:hover {

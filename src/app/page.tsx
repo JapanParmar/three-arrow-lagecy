@@ -432,12 +432,14 @@ export default function HomePage() {
                   Tailored strategies across market cycles.
                 </h2>
               </div>
-              <Link
-                href="/pricing"
-                className="text-sm font-semibold text-[#0087ff] hover:underline underline-offset-4 shrink-0"
-              >
-                View Pricing &amp; Brokerage →
-              </Link>
+              {false && (
+                <Link
+                  href="/pricing"
+                  className="text-sm font-semibold text-[#0087ff] hover:underline underline-offset-4 shrink-0"
+                >
+                  View Pricing &amp; Brokerage →
+                </Link>
+              )}
             </div>
           </Reveal>
           <Reveal delayMs={80}>

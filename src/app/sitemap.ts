@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/siteConfig";
 import { financialServices } from "@/data/services";
 
+const SHOW_PRICING = false;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.urls.siteUrl.replace(/\/$/, "");
   const staticRoutes = [
@@ -11,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ipo-centre",
     "/open-account",
     "/contact",
-    "/pricing",
+    ...(SHOW_PRICING ? ["/pricing"] : []),
     "/faqs",
     "/downloads",
     "/regulatory",

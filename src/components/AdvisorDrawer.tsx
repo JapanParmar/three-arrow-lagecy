@@ -163,11 +163,13 @@ export function AdvisorDrawer({ open, onClose }: AdvisorDrawerProps) {
                       { label: "All 12 Financial Services", href: "/services" },
                       { label: "IPO Centre (Open / Upcoming / Closed)", href: "/ipo-centre" },
                       { label: "Open Demat & Trading Account", href: "/open-account" },
-                      { label: "Pricing & Brokerage Schedule", href: "/pricing" },
+                      { label: "Pricing & Brokerage Schedule", href: "/pricing", hidden: true },
                       { label: "Downloads & KYC Forms", href: "/downloads" },
                       { label: "FAQs & Investor Guide", href: "/faqs" },
                       { label: "Regulatory & Investor Charter", href: "/regulatory" },
-                    ].map((link) => (
+                    ]
+                      .filter((link) => !("hidden" in link && link.hidden))
+                      .map((link) => (
                       <Link
                         key={link.href}
                         href={link.href}

@@ -139,13 +139,19 @@ const DEFAULT_MEGA_MENUS: Record<string, MegaMenu> = {
   },
 };
 
-const DEFAULT_NAV_ITEMS: readonly NavbarItem[] = [
+const SHOW_PRICING_DEFAULT = false;
+
+const ALL_DEFAULT_NAV_ITEMS: readonly NavbarItem[] = [
   { label: "Services", hasMenu: true },
   { label: "IPO Centre", hasMenu: false, href: "/ipo-centre" },
   { label: "Pricing", hasMenu: true },
   { label: "Resources", hasMenu: true },
   { label: "Contact", hasMenu: false, href: "/contact" },
 ];
+
+const DEFAULT_NAV_ITEMS: readonly NavbarItem[] = ALL_DEFAULT_NAV_ITEMS.filter(
+  (item) => SHOW_PRICING_DEFAULT || item.label !== "Pricing"
+);
 
 const LANGUAGES = [
   { code: "EN", label: "English" },

@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 
+export type MarketExchange = "BSE" | "NSE" | "MCX" | "NYSE" | "NASDAQ";
+export type MarketRegion = "IN" | "MCX" | "US";
+
 export interface MarketIndexQuote {
   symbol: string;
+  yahooSymbol?: string;
   name: string;
-  exchange: "BSE" | "NSE" | "NYSE" | "NASDAQ";
-  region: "IN" | "US";
+  exchange: MarketExchange;
+  region: MarketRegion;
   price: string;
   change: string;
   changePercent: string;
@@ -14,9 +18,10 @@ export interface MarketIndexQuote {
 
 export interface TopStockQuote {
   symbol: string;
+  yahooSymbol?: string;
   name: string;
-  exchange: "BSE" | "NSE" | "NYSE" | "NASDAQ";
-  region: "IN" | "US";
+  exchange: MarketExchange;
+  region: MarketRegion;
   price: string;
   change: string;
   changePercent: string;
@@ -36,8 +41,10 @@ interface YahooChartMeta {
 interface CachedMarketPayload {
   timestamp: number;
   indices: MarketIndexQuote[];
+  mcxIndices: MarketIndexQuote[];
   usIndices: MarketIndexQuote[];
   stocks: TopStockQuote[];
+  mcxStocks: TopStockQuote[];
   usStocks: TopStockQuote[];
   updatedAt: string;
 }
@@ -55,6 +62,18 @@ const INDIA_INDEX_SYMBOLS: Array<{
   { yahoo: "^NSEI", symbol: "NIFTY50", name: "NIFTY 50", exchange: "NSE" },
   { yahoo: "^NSEBANK", symbol: "BANKNIFTY", name: "NIFTY BANK", exchange: "NSE" },
   { yahoo: "^CNXIT", symbol: "NIFTYIT", name: "NIFTY IT", exchange: "NSE" },
+];
+
+const MCX_INDEX_SYMBOLS: Array<{
+  yahoo: string;
+  symbol: string;
+  name: string;
+  exchange: "MCX";
+}> = [
+  { yahoo: "GC=F", symbol: "GOLD", name: "MCX Gold Benchmark", exchange: "MCX" },
+  { yahoo: "SI=F", symbol: "SILVER", name: "MCX Silver Benchmark", exchange: "MCX" },
+  { yahoo: "CL=F", symbol: "CRUDEOIL", name: "MCX Crude Oil Benchmark", exchange: "MCX" },
+  { yahoo: "NG=F", symbol: "NATURALGAS", name: "MCX Natural Gas", exchange: "MCX" },
 ];
 
 const US_INDEX_SYMBOLS: Array<{
@@ -90,6 +109,21 @@ const INDIA_STOCK_SYMBOLS: Array<{
   { yahoo: "BAJFINANCE.NS", symbol: "BAJFINANCE", name: "Bajaj Finance", exchange: "NSE" },
 ];
 
+const MCX_COMMODITY_SYMBOLS: Array<{
+  yahoo: string;
+  symbol: string;
+  name: string;
+  exchange: "MCX";
+  currency: "$" | "₹";
+}> = [
+  { yahoo: "GC=F", symbol: "GOLD", name: "Gold Futures", exchange: "MCX", currency: "$" },
+  { yahoo: "SI=F", symbol: "SILVER", name: "Silver Futures", exchange: "MCX", currency: "$" },
+  { yahoo: "CL=F", symbol: "CRUDEOIL", name: "Crude Oil", exchange: "MCX", currency: "$" },
+  { yahoo: "NG=F", symbol: "NATGAS", name: "Natural Gas", exchange: "MCX", currency: "$" },
+  { yahoo: "HG=F", symbol: "COPPER", name: "Copper Futures", exchange: "MCX", currency: "$" },
+  { yahoo: "MCX.NS", symbol: "MCX", name: "MCX India", exchange: "MCX", currency: "₹" },
+];
+
 const US_STOCK_SYMBOLS: Array<{
   yahoo: string;
   symbol: string;
@@ -112,7 +146,7 @@ function formatNumber(val: number, locale: "en-IN" | "en-US", decimals = 2): str
   });
 }
 
-function formatMarketTime(unixSeconds: number | undefined, region: "IN" | "US"): string {
+function formatMarketTime(unixSeconds: number | undefined, region: MarketRegion): string {
   const date = unixSeconds ? new Date(unixSeconds * 1000) : new Date();
   if (region === "US") {
     return (
@@ -164,9 +198,9 @@ function parseDirection(change: number): "up" | "down" | "flat" {
 }
 
 function mapIndexQuote(
-  item: { symbol: string; name: string; exchange: "BSE" | "NSE" | "NYSE" | "NASDAQ" },
+  item: { yahoo: string; symbol: string; name: string; exchange: MarketExchange },
   meta: YahooChartMeta | null,
-  region: "IN" | "US"
+  region: MarketRegion
 ): MarketIndexQuote | null {
   if (!meta || typeof meta.regularMarketPrice !== "number") return null;
 
@@ -188,10 +222,11 @@ function mapIndexQuote(
   const sign = changeVal > 0 ? "+" : "";
   return {
     symbol: item.symbol,
+    yahooSymbol: item.yahoo,
     name: item.name,
     exchange: item.exchange,
     region,
-    price: formatNumber(price, locale),
+    price: region === "MCX" ? `$${formatNumber(price, locale)}` : formatNumber(price, locale),
     change: `${sign}${formatNumber(changeVal, locale)}`,
     changePercent: `${sign}${changePct.toFixed(2)}%`,
     direction: parseDirection(changeVal),
@@ -200,14 +235,20 @@ function mapIndexQuote(
 }
 
 function mapStockQuote(
-  item: { symbol: string; name: string; exchange: "BSE" | "NSE" | "NYSE" | "NASDAQ" },
+  item: {
+    yahoo: string;
+    symbol: string;
+    name: string;
+    exchange: MarketExchange;
+    currency?: "$" | "₹";
+  },
   meta: YahooChartMeta | null,
-  region: "IN" | "US"
+  region: MarketRegion
 ): TopStockQuote | null {
   if (!meta || typeof meta.regularMarketPrice !== "number") return null;
 
-  const locale = region === "IN" ? "en-IN" : "en-US";
-  const currency = region === "IN" ? "₹" : "$";
+  const currency = item.currency ?? (region === "IN" ? "₹" : "$");
+  const locale = currency === "₹" ? "en-IN" : "en-US";
   const price = meta.regularMarketPrice;
   const changePct =
     typeof meta.fulldayChangePercent === "number"
@@ -225,6 +266,7 @@ function mapStockQuote(
   const sign = changeVal > 0 ? "+" : "";
   return {
     symbol: item.symbol,
+    yahooSymbol: item.yahoo,
     name: item.name,
     exchange: item.exchange,
     region,
@@ -259,18 +301,26 @@ export async function GET() {
           : Array.isArray(payload)
           ? payload
           : [];
+        const mcxIndices: MarketIndexQuote[] = Array.isArray(payload?.mcxIndices)
+          ? payload.mcxIndices
+          : [];
         const usIndices: MarketIndexQuote[] = Array.isArray(payload?.usIndices)
           ? payload.usIndices
           : [];
         const stocks: TopStockQuote[] = Array.isArray(payload?.stocks) ? payload.stocks : [];
+        const mcxStocks: TopStockQuote[] = Array.isArray(payload?.mcxStocks)
+          ? payload.mcxStocks
+          : [];
         const usStocks: TopStockQuote[] = Array.isArray(payload?.usStocks) ? payload.usStocks : [];
 
         return NextResponse.json({
           configured: true,
           source: "authorised-feed",
           indices,
+          mcxIndices,
           usIndices,
           stocks,
+          mcxStocks,
           usStocks,
           updatedAt: new Date().toISOString(),
         });
@@ -285,23 +335,32 @@ export async function GET() {
       configured: true,
       source: "public-live-feed",
       indices: marketCache.indices,
+      mcxIndices: marketCache.mcxIndices,
       usIndices: marketCache.usIndices,
       stocks: marketCache.stocks,
+      mcxStocks: marketCache.mcxStocks,
       usStocks: marketCache.usStocks,
       updatedAt: marketCache.updatedAt,
     });
   }
 
   try {
-    const [inIdxMeta, usIdxMeta, inStockMeta, usStockMeta] = await Promise.all([
-      Promise.all(INDIA_INDEX_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
-      Promise.all(US_INDEX_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
-      Promise.all(INDIA_STOCK_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
-      Promise.all(US_STOCK_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
-    ]);
+    const [inIdxMeta, mcxIdxMeta, usIdxMeta, inStockMeta, mcxStockMeta, usStockMeta] =
+      await Promise.all([
+        Promise.all(INDIA_INDEX_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
+        Promise.all(MCX_INDEX_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
+        Promise.all(US_INDEX_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
+        Promise.all(INDIA_STOCK_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
+        Promise.all(MCX_COMMODITY_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
+        Promise.all(US_STOCK_SYMBOLS.map((item) => fetchYahooQuote(item.yahoo))),
+      ]);
 
     const indices = INDIA_INDEX_SYMBOLS.map((item, idx) =>
       mapIndexQuote(item, inIdxMeta[idx], "IN")
+    ).filter((x): x is MarketIndexQuote => x !== null);
+
+    const mcxIndices = MCX_INDEX_SYMBOLS.map((item, idx) =>
+      mapIndexQuote(item, mcxIdxMeta[idx], "MCX")
     ).filter((x): x is MarketIndexQuote => x !== null);
 
     const usIndices = US_INDEX_SYMBOLS.map((item, idx) =>
@@ -310,6 +369,10 @@ export async function GET() {
 
     const stocks = INDIA_STOCK_SYMBOLS.map((item, idx) =>
       mapStockQuote(item, inStockMeta[idx], "IN")
+    ).filter((x): x is TopStockQuote => x !== null);
+
+    const mcxStocks = MCX_COMMODITY_SYMBOLS.map((item, idx) =>
+      mapStockQuote(item, mcxStockMeta[idx], "MCX")
     ).filter((x): x is TopStockQuote => x !== null);
 
     const usStocks = US_STOCK_SYMBOLS.map((item, idx) =>
@@ -321,28 +384,36 @@ export async function GET() {
       marketCache = {
         timestamp: Date.now(),
         indices,
+        mcxIndices,
         usIndices,
         stocks,
+        mcxStocks,
         usStocks,
         updatedAt,
       };
     }
 
     const finalIndices = indices.length > 0 ? indices : marketCache?.indices ?? [];
+    const finalMcxIndices = mcxIndices.length > 0 ? mcxIndices : marketCache?.mcxIndices ?? [];
     const finalUsIndices = usIndices.length > 0 ? usIndices : marketCache?.usIndices ?? [];
     const finalStocks = stocks.length > 0 ? stocks : marketCache?.stocks ?? [];
+    const finalMcxStocks = mcxStocks.length > 0 ? mcxStocks : marketCache?.mcxStocks ?? [];
     const finalUsStocks = usStocks.length > 0 ? usStocks : marketCache?.usStocks ?? [];
 
     return NextResponse.json({
       configured:
         finalIndices.length > 0 ||
+        finalMcxIndices.length > 0 ||
         finalUsIndices.length > 0 ||
         finalStocks.length > 0 ||
+        finalMcxStocks.length > 0 ||
         finalUsStocks.length > 0,
       source: "public-live-feed",
       indices: finalIndices,
+      mcxIndices: finalMcxIndices,
       usIndices: finalUsIndices,
       stocks: finalStocks,
+      mcxStocks: finalMcxStocks,
       usStocks: finalUsStocks,
       updatedAt,
     });
@@ -352,8 +423,10 @@ export async function GET() {
         configured: true,
         source: "public-live-feed-cached",
         indices: marketCache.indices,
+        mcxIndices: marketCache.mcxIndices,
         usIndices: marketCache.usIndices,
         stocks: marketCache.stocks,
+        mcxStocks: marketCache.mcxStocks,
         usStocks: marketCache.usStocks,
         updatedAt: marketCache.updatedAt,
       });
@@ -364,8 +437,10 @@ export async function GET() {
         configured: false,
         error: "Unable to reach live market data feed right now.",
         indices: [] as MarketIndexQuote[],
+        mcxIndices: [] as MarketIndexQuote[],
         usIndices: [] as MarketIndexQuote[],
         stocks: [] as TopStockQuote[],
+        mcxStocks: [] as TopStockQuote[],
         usStocks: [] as TopStockQuote[],
       },
       { status: 502 }

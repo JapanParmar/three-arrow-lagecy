@@ -8,13 +8,19 @@ import { AdvisorDrawer } from "./AdvisorDrawer";
 import { BrandMark } from "./BrandMark";
 import { DematActionButton } from "./DematActionButton";
 
-const navItems: readonly NavbarItem[] = [
+const SHOW_PRICING = false;
+
+const allNavItems: readonly NavbarItem[] = [
   { label: "Services", hasMenu: true },
   { label: "IPO Centre", hasMenu: false, href: "/ipo-centre" },
   { label: "Pricing", hasMenu: true },
   { label: "Resources", hasMenu: true },
   { label: "Contact", hasMenu: false, href: "/contact" },
 ];
+
+const navItems: readonly NavbarItem[] = allNavItems.filter(
+  (item) => SHOW_PRICING || item.label !== "Pricing"
+);
 
 const megaMenus: Record<string, MegaMenu> = {
   Services: {
