@@ -2,6 +2,7 @@
 
 import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { IpoRecord } from "@/app/api/ipo/route";
@@ -9,7 +10,26 @@ import { siteConfig } from "@/config/siteConfig";
 import { financialServices, type ServiceCategory } from "@/data/services";
 import { ServiceIcon } from "./ServiceIcon";
 
-const featuredSolutionsTabs = [
+interface FeaturedSolutionTab {
+  id: string;
+  label: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  bullets: string[];
+  primaryHref: string;
+  primaryLabel: string;
+  secondaryHref: string;
+  secondaryLabel: string;
+  swatch: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
+  metrics: Array<{ label: string; value: string }>;
+}
+
+const featuredSolutionsTabs: FeaturedSolutionTab[] = [
   {
     id: "equities",
     label: "Equity & Derivatives",
@@ -102,12 +122,67 @@ const featuredSolutionsTabs = [
       { label: "Reviews", value: "Quarterly Calibration" },
     ],
   },
+  {
+    id: "fixed-deposits",
+    label: "Fixed Deposits (FD) & Bonds",
+    eyebrow: "Predictable Fixed Income",
+    title: "High-rated Corporate FDs, G-Secs & scheduled payout ladders",
+    description:
+      "Lock in predictable yields with AAA / AA+ rated NBFC and corporate Fixed Deposits, RBI bonds, and Sovereign Gold / Tax-free instruments structured around your cash-flow calendar.",
+    bullets: [
+      "Issuer credit screening focused on AAA / AA+ corporate & NBFC FDs",
+      "Cumulative & non-cumulative payouts (monthly, quarterly, annual, maturity)",
+      "Senior citizen rate advantages & seamless maturity-ladder diversification",
+    ],
+    primaryHref: "/services/corporate-fixed-deposits",
+    primaryLabel: "Explore Corporate FDs",
+    secondaryHref: "/services/fixed-income-bonds",
+    secondaryLabel: "View Fixed Income & Bonds",
+    swatch: "bg-[#b8caf5]",
+    image: {
+      src: "/images/service-fd-bonds.jpg",
+      alt: "Corporate fixed deposits, bond certificates, and scheduled calendar interest payouts",
+    },
+    metrics: [
+      { label: "Instruments", value: "Corporate FDs & Bonds" },
+      { label: "Tenures", value: "12 to 60 Months" },
+      { label: "Payouts", value: "Monthly / Cumulative" },
+    ],
+  },
+  {
+    id: "insurance-protection",
+    label: "Insurance & Protection",
+    eyebrow: "Life, Health, Pension & Child Goals",
+    title: "Comprehensive family, health, pension & education protection",
+    description:
+      "Shield household wealth against medical shocks, income loss, and longevity risk with pure term life cover, Super Top-Up health policies, guaranteed annuities, and child education plans.",
+    bullets: [
+      "Pure Term & Whole-Life policies sized scientifically to family liabilities",
+      "Family Floater Health, Senior Citizen & Critical Illness Super Top-Up cover",
+      "Guaranteed Pension Annuities & Child Education Waiver-of-Premium plans",
+    ],
+    primaryHref: "/services/term-life-insurance",
+    primaryLabel: "Explore Insurance Advisory",
+    secondaryHref: "/services/pension-retirement-plans",
+    secondaryLabel: "View Pension & Education Plans",
+    swatch: "bg-[#9bd8a9]",
+    image: {
+      src: "/images/service-insurance.jpg",
+      alt: "Umbrella and shield protecting family health, child education, and pension milestones",
+    },
+    metrics: [
+      { label: "Personal Cover", value: "Term, Health & Critical" },
+      { label: "Goal Plans", value: "Pension & Child Education" },
+      { label: "Asset Cover", value: "Motor, Travel & SME" },
+    ],
+  },
 ];
 
 const categories: ServiceCategory[] = [
   "Capital Markets",
   "Managed Investments",
   "Fixed Income & Alternates",
+  "Insurance & Protection",
   "Advisory & Legacy",
 ];
 
@@ -115,6 +190,7 @@ const categoryTint: Record<ServiceCategory, string> = {
   "Capital Markets": "bg-[#9bd8a9]/45",
   "Managed Investments": "bg-[#fde99b]/60",
   "Fixed Income & Alternates": "bg-[#b8caf5]/55",
+  "Insurance & Protection": "bg-[#9bd8a9]/55",
   "Advisory & Legacy": "bg-[#9ed4ef]/55",
 };
 
@@ -327,6 +403,17 @@ export function FeaturedSolutionsTabs() {
             />
             <div className="relative h-full rounded-[20px] bg-[#030302] text-[#ffffff] p-7 md:p-8 flex flex-col justify-between shadow-[var(--shadow-md)]">
               <div>
+                {current.image && (
+                  <div className="mb-5 overflow-hidden rounded-[14px] border border-[#ffffff]/15 bg-[#fff3e7]">
+                    <Image
+                      src={current.image.src}
+                      alt={current.image.alt}
+                      width={520}
+                      height={320}
+                      className="h-40 w-full object-cover"
+                    />
+                  </div>
+                )}
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#fde99b]">
                   Mandate Snapshot
                 </p>

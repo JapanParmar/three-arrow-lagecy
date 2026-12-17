@@ -2,6 +2,7 @@
 
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { DematActionButton } from "@/components/DematActionButton";
@@ -16,6 +17,7 @@ const filterOptions: Array<"All" | ServiceCategory> = [
   "Capital Markets",
   "Managed Investments",
   "Fixed Income & Alternates",
+  "Insurance & Protection",
   "Advisory & Legacy",
 ];
 
@@ -23,6 +25,7 @@ const categoryTint: Record<ServiceCategory, string> = {
   "Capital Markets": "bg-[#9bd8a9]/45",
   "Managed Investments": "bg-[#fde99b]/60",
   "Fixed Income & Alternates": "bg-[#b8caf5]/55",
+  "Insurance & Protection": "bg-[#9bd8a9]/55",
   "Advisory & Legacy": "bg-[#9ed4ef]/55",
 };
 
@@ -46,7 +49,7 @@ export default function ServicesPage() {
           </HeroEntrance>
           <HeroEntrance delay={0.08}>
             <h1 className="mt-4 craft-heading-lg text-[#030302] max-w-4xl">
-              Twelve integrated investment &amp; wealth capabilities.
+              {financialServices.length} integrated investment, protection &amp; wealth capabilities.
             </h1>
           </HeroEntrance>
           <HeroEntrance delay={0.16}>
@@ -120,7 +123,7 @@ export default function ServicesPage() {
                 <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#efefef]">
                   <div className="flex items-center gap-3.5">
                     <div
-                      className={`w-12 h-12 rounded-[14px] ${categoryTint[service.category]} flex items-center justify-center text-[#030302]`}
+                      className={`w-12 h-12 rounded-[14px] ${categoryTint[service.category]} flex items-center justify-center text-[#030302] shrink-0`}
                     >
                       <ServiceIcon name={service.iconName} className="w-5 h-5" />
                     </div>
@@ -133,6 +136,17 @@ export default function ServicesPage() {
                       </h2>
                     </div>
                   </div>
+                  {service.image && (
+                    <div className="w-16 h-16 rounded-[14px] overflow-hidden border border-[#e1e1e1] bg-[#fff3e7] shrink-0">
+                      <Image
+                        src={service.image.src}
+                        alt={service.image.alt}
+                        width={96}
+                        height={96}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <p className="mt-4 text-[15px] font-medium text-[#030302]">{service.overview}</p>

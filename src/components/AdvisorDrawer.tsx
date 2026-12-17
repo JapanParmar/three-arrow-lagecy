@@ -160,7 +160,7 @@ export function AdvisorDrawer({ open, onClose }: AdvisorDrawerProps) {
                     className="rounded-[16px] border border-[#e1e1e1] bg-[#ffffff] shadow-[var(--shadow-md-2)] divide-y divide-[#efefef] overflow-hidden"
                   >
                     {[
-                      { label: "All 12 Financial Services", href: "/services" },
+                      { label: "All 18 Financial Services", href: "/services" },
                       { label: "IPO Centre (Open / Upcoming / Closed)", href: "/ipo-centre" },
                       { label: "Open Demat & Trading Account", href: "/open-account" },
                       { label: "Pricing & Brokerage Schedule", href: "/pricing", hidden: true },

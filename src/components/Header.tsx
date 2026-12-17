@@ -34,6 +34,7 @@ const megaMenus: Record<string, MegaMenu> = {
             active: true,
           },
           { label: "Demat Accounts", href: "/services/demat-accounts" },
+          { label: "Physical-to-Demat Shares", href: "/services/physical-to-demat" },
           { label: "Futures & Options", href: "/services/futures-options" },
           { label: "Mutual Funds & SIPs", href: "/services/mutual-funds-sips" },
           {
@@ -44,13 +45,15 @@ const megaMenus: Record<string, MegaMenu> = {
         ],
       },
       {
-        eyebrow: "Alternates, Bonds & Wealth",
+        eyebrow: "FDs, Insurance & Wealth",
         links: [
+          { label: "Corporate Fixed Deposits (FDs)", href: "/services/corporate-fixed-deposits" },
+          { label: "Life, Health & Pension Insurance", href: "/services/term-life-insurance" },
           { label: "Portfolio Management (PMS)", href: "/services/pms" },
           { label: "Alternative Funds (AIFs)", href: "/services/aif" },
           { label: "Fixed Income & Bonds", href: "/services/fixed-income-bonds" },
           { label: "Wealth Management", href: "/services/wealth-management" },
-          { label: "Explore all 12 services", href: "/services" },
+          { label: "Explore all 18 services", href: "/services" },
         ],
       },
     ],

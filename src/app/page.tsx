@@ -273,8 +273,8 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          {/* 5-Column Clean Icon & Label Grid */}
-          <StaggerGroup className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {/* 6-Column Clean Icon & Label Grid */}
+          <StaggerGroup className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {[
               {
                 icon: TrendingUp,
@@ -296,24 +296,26 @@ export default function HomePage() {
               },
               {
                 icon: Landmark,
-                label: "Bonds & FDs",
-                href: "/services/fixed-income-bonds",
+                label: "FDs & Bonds",
+                href: "/services/corporate-fixed-deposits",
                 bg: "bg-[#9ed4ef]/45",
+              },
+              {
+                icon: ShieldCheck,
+                label: "Insurance & Demat",
+                href: "/services/term-life-insurance",
+                bg: "bg-[#9bd8a9]/40",
               },
               {
                 icon: Briefcase,
                 label: "PMS & Wealth",
                 href: "/services/wealth-management",
-                bg: "bg-[#9bd8a9]/40",
+                bg: "bg-[#fde99b]/55",
               },
-            ].map((item, idx) => {
+            ].map((item) => {
               const Icon = item.icon;
               return (
-                <StaggerItem
-                  key={item.label}
-                  hoverLift
-                  className={idx === 4 ? "col-span-2 sm:col-span-1" : undefined}
-                >
+                <StaggerItem key={item.label} hoverLift>
                   <Link
                     href={item.href}
                     className="group rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-5 flex flex-col items-center text-center shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] craft-transition h-full"
@@ -339,11 +341,11 @@ export default function HomePage() {
                 tag: "Pillar 01",
                 swatch: "mint" as const,
                 tape: "marigold" as const,
-                title: "Capital Markets & Trading",
+                title: "Capital Markets & Demat",
                 description:
-                  "Direct NSE & BSE equity execution, Demat custody, derivatives hedging, and primary IPO access.",
-                href: "/services/equity-stock-trading",
-                cta: "Explore Markets",
+                  "Direct NSE & BSE equity execution, Demat custody, paper-to-Demat share conversion, and primary IPO access.",
+                href: "/services/physical-to-demat",
+                cta: "Explore Markets & Demat",
               },
               {
                 tag: "Pillar 02",
@@ -359,11 +361,11 @@ export default function HomePage() {
                 tag: "Pillar 03",
                 swatch: "periwinkle" as const,
                 tape: "periwinkle" as const,
-                title: "Fixed Income & Planning",
+                title: "FDs, Insurance & Planning",
                 description:
-                  "Government & corporate bonds, corporate FDs, AIFs, Pre-IPO access, and holistic financial planning.",
-                href: "/services/wealth-management",
-                cta: "Explore Planning",
+                  "Corporate FDs, sovereign & corporate bonds, life & health insurance, pension & child education plans, and legacy planning.",
+                href: "/services/corporate-fixed-deposits",
+                cta: "Explore Protection & FDs",
               },
             ].map((card, i) => (
               <Reveal key={card.tag} delayMs={i * 95}>
@@ -400,7 +402,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. FINANCIAL SERVICES OVERVIEW (12 Authorised Services Explorer) */}
+      {/* 5. FINANCIAL SERVICES OVERVIEW (18 Authorised Services Explorer) */}
       <section className="py-16 md:py-24">
         <div className="craft-shell">
           <Reveal>

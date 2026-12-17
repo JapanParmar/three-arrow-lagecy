@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DematActionButton } from "@/components/DematActionButton";
@@ -74,6 +75,17 @@ export default async function ServiceDetailPage({
             </div>
 
             <HeroEntrance delay={0.22} className="lg:col-span-4 rounded-[24px] bg-[#030302] text-[#ffffff] p-7 shadow-[var(--shadow-xl)] space-y-4">
+              {service.image && (
+                <div className="overflow-hidden rounded-[16px] border border-[#ffffff]/15 bg-[#fff3e7]">
+                  <Image
+                    src={service.image.src}
+                    alt={service.image.alt}
+                    width={640}
+                    height={420}
+                    className="w-full h-44 object-cover"
+                  />
+                </div>
+              )}
               <span className="inline-block rounded-full bg-[#9bd8a9]/25 px-3 py-1 text-xs font-semibold text-[#9bd8a9]">
                 Suitable For
               </span>

@@ -72,6 +72,7 @@ export function Footer() {
                 {[
                   { label: "Equity & Stock Trading", href: "/services/equity-stock-trading" },
                   { label: "Demat Accounts", href: "/services/demat-accounts" },
+                  { label: "Physical-to-Demat Shares", href: "/services/physical-to-demat" },
                   { label: "Futures & Options (F&O)", href: "/services/futures-options" },
                   { label: "Mutual Funds & SIPs", href: "/services/mutual-funds-sips" },
                   { label: "IPO Investments", href: "/services/ipo-investments" },
@@ -99,10 +100,12 @@ export function Footer() {
                   { label: "Alternative Funds (AIFs)", href: "/services/aif" },
                   { label: "Fixed Income & Bonds", href: "/services/fixed-income-bonds" },
                   { label: "Corporate Fixed Deposits", href: "/services/corporate-fixed-deposits" },
+                  { label: "Life, Term & Health Insurance", href: "/services/term-life-insurance" },
+                  { label: "Pension & Child Education Plans", href: "/services/pension-retirement-plans" },
                   { label: "Unlisted & Pre-IPO Shares", href: "/services/unlisted-shares-pre-ipo" },
                   { label: "Wealth Management", href: "/services/wealth-management" },
                   { label: "Financial Planning", href: "/services/financial-planning" },
-                  { label: "View All 12 Services →", href: "/services" },
+                  { label: "View All 18 Services →", href: "/services" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link
