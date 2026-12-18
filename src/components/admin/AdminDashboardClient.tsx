@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ActivityLogsManager } from "./ActivityLogsManager";
 import { FaqManager } from "./FaqManager";
 import { IpoManager } from "./IpoManager";
 import { LeadsManager } from "./LeadsManager";
@@ -130,12 +131,10 @@ export function AdminDashboardClient({
           <TestimonialManager />
         ) : activeTab === "leads" ? (
           <LeadsManager />
-        ) : activeTab === "settings" ? (
-          <SettingsManager />
+        ) : activeTab === "logs" ? (
+          <ActivityLogsManager />
         ) : (
-          <p className="text-sm text-[#41413f]">
-            Selected module: <strong className="text-[#030302]">{activeTab}</strong>
-          </p>
+          <SettingsManager />
         )}
       </div>
     </div>
