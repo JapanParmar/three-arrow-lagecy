@@ -23,7 +23,7 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 ## 2. Git & Environment State
 
 - **Git Branch:** `feature/dynamic-content-admin` (branched from `main` at `a761a9e`)
-- **Latest Verified Commit:** `586ef58` (`feat: implement dynamic IPO management`) *(updating with Phase 6 commit)*
+- **Latest Verified Commit:** `782fecc` (`feat: implement dynamic testimonial management`) *(updating with Phase 7 commit)*
 - **Runtime Environment:** Node `v22.19.0`, npm `10.9.3`
 - **Local Databases Detected:** PostgreSQL 18 (`postgresql-x64-18` running, `DATABASE_URL` not yet set in `.env`); MySQL CLI/service not installed locally.
 
@@ -37,45 +37,48 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 - [x] **Phase 3 – Admin Authentication & Security** (`de60f11`)
 - [x] **Phase 4 – FAQ Management** (`a28dac3`)
 - [x] **Phase 5 – IPO Management** (`586ef58`)
-- [x] **Phase 6 – Testimonials Management**
-- [ ] **Phase 7 – Lead Management & Email Notifications**
+- [x] **Phase 6 – Testimonials Management** (`782fecc`)
+- [x] **Phase 7 – Lead Management & Email Notifications**
 - [ ] **Phase 8 – Admin Activity Logs**
 - [ ] **Phase 9 – SEO & Secondary Page Improvements**
 - [ ] **Phase 10 – Final Testing & Documentation**
 
 ### Active / Pending Status
-- **Completed Phases:** Phases 1, 2, 3, 4, 5, 6
-- **Currently Active Phase:** Phase 7 – Lead Management & Email Notifications
-- **Pending Phases:** Phases 7, 8, 9, 10
+- **Completed Phases:** Phases 1, 2, 3, 4, 5, 6, 7
+- **Currently Active Phase:** Phase 8 – Admin Activity Logs
+- **Pending Phases:** Phases 8, 9, 10
 
 ---
 
 ## 4. Completed Features
 
-- **Phase 1–5:** Branch setup, multi-DB Kysely layer + migrations + seed, secure admin auth, dynamic FAQ & IPO management.
-- **Phase 6 (Testimonials Management):**
-  - Shared types/defaults (`src/data/testimonials.ts`) and repository (`src/db/repositories/testimonials.ts`).
-  - Public `GET /api/testimonials` and protected admin CRUD `/api/admin/testimonials`, `/api/admin/testimonials/[id]`, plus authenticated photo upload `/api/admin/uploads`.
-  - Admin `TestimonialManager` (`src/components/admin/TestimonialManager.tsx`) integrated into `AdminDashboardClient`.
-  - Updated `ClientFeedback` (`src/components/ui/testimonial.tsx`) and `src/app/page.tsx` to render dynamic DB testimonials while preserving the bento layout and initials fallback.
+- **Phase 1–6:** Branch setup, multi-DB Kysely layer + migrations + seed, secure admin auth, dynamic FAQs, IPOs, and Testimonials.
+- **Phase 7 (Lead Management & Email Notifications):**
+  - Mobile validation & normalization (`src/lib/phone.ts`) and SMTP email alerts (`src/lib/mailer.ts` via `nodemailer`).
+  - Lead & runtime settings repositories (`src/db/repositories/leads.ts`, `src/db/repositories/settings.ts`).
+  - `POST /api/leads` and updated `POST /api/contact` storing leads with timestamps, sending SMTP alerts, and returning configured Demat redirect URL.
+  - Updated `HeroPhoneCallback.tsx` to validate, save lead, display success message, and redirect automatically to the configured Demat URL.
+  - Admin `LeadsManager` & `SettingsManager` with `/api/admin/leads` and `/api/admin/settings`.
 
 ---
 
 ## 5. Files Created & Modified
 
-### Created (Phase 6)
-- `src/data/testimonials.ts`
-- `src/db/repositories/testimonials.ts`
-- `src/app/api/testimonials/route.ts`
-- `src/app/api/admin/testimonials/route.ts`
-- `src/app/api/admin/testimonials/[id]/route.ts`
-- `src/app/api/admin/uploads/route.ts`
-- `src/components/admin/TestimonialManager.tsx`
+### Created (Phase 7)
+- `src/lib/phone.ts`
+- `src/lib/mailer.ts`
+- `src/db/repositories/leads.ts`
+- `src/db/repositories/settings.ts`
+- `src/app/api/leads/route.ts`
+- `src/app/api/admin/leads/route.ts`
+- `src/app/api/admin/settings/route.ts`
+- `src/components/admin/LeadsManager.tsx`
+- `src/components/admin/SettingsManager.tsx`
 
-### Modified (Phase 6)
-- `src/components/ui/testimonial.tsx`
+### Modified (Phase 7)
+- `src/app/api/contact/route.ts`
+- `src/components/HeroPhoneCallback.tsx`
 - `src/components/admin/AdminDashboardClient.tsx`
-- `src/app/page.tsx`
 - `PROJECT_PROGRESS.md`
 
 ---
@@ -93,23 +96,20 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 | Baseline TypeScript check | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
 | Phase 2 Dialect DDL & Config Verification | `npm run db:verify-dialects` | Passed (18 UP / 8 DOWN DDL compiled for PG & MySQL) | 2026-12-18 |
 | Phase 3 Security & Auth Unit Suite | `npm run test:security` | Passed (exit code `0`) | 2026-12-18 |
-| Phase 4 TypeScript Verification | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
-| Phase 5 TypeScript Verification | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
-| Phase 6 TypeScript Verification | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
+| Phase 4–6 TypeScript Verification | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
+| Phase 7 TypeScript & Phone Validation | `npx tsc --noEmit` + phone validation script | Passed (exit code `0`) | 2026-12-18 |
 
 ---
 
 ## 8. Known Issues & Open Decisions
 
-- Live database integration testing awaits a configured `DATABASE_URL` in `.env`.
+- Live database integration & SMTP tests await configured `DATABASE_URL` and `SMTP_*` values in `.env`.
 
 ---
 
-## 9. Exact Next Steps (Phase 7)
+## 9. Exact Next Steps (Phase 8)
 
-1. Build `src/db/repositories/leads.ts` and `src/db/repositories/settings.ts` (configurable Demat URL + lead notification email).
-2. Build `src/lib/mailer.ts` using `nodemailer` for SMTP email notifications on new leads.
-3. Build `POST /api/leads` (mobile number validation, DB storage with timestamp, SMTP alert, returning success message + resolved Demat redirect URL) and update `POST /api/contact` to also persist leads to DB + send SMTP alert.
-4. Update `HeroPhoneCallback.tsx` to call `POST /api/leads`, show success feedback, and automatically redirect to the configured Demat account opening URL.
-5. Build `LeadsManager` & `SettingsManager` inside `AdminDashboardClient` and add `/api/admin/leads` & `/api/admin/settings`.
-6. Verify TypeScript and commit Phase 7.
+1. Add activity log repository (`src/db/repositories/activity-logs.ts`) with action/entity filtering.
+2. Create protected `GET /api/admin/activity-logs`.
+3. Build `ActivityLogsManager` inside `AdminDashboardClient` displaying admin identifier, action badge, entity, description, IP, and timestamp.
+4. Verify TypeScript and commit Phase 8.
