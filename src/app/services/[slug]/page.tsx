@@ -9,6 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { financialServices, getServiceBySlug } from "@/data/services";
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return financialServices.map((s) => ({ slug: s.slug }));
@@ -22,10 +23,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) return { title: "Service Not Found" };
-  return {
+  return buildPageMetadata({
     title: service.title,
     description: service.overview,
-  };
+    path: `/services/${service.slug}`,
+    keywords: [service.title, service.category, "Three Arrows Legacy", "Nuvama Wealth"],
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -40,9 +43,23 @@ export default async function ServiceDetailPage({
   const related = financialServices
     .filter((s) => s.slug !== service.slug)
     .slice(0, 3);
+  const serviceJsonLd = buildServiceJsonLd(service);
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: service.title, path: `/services/${service.slug}` },
+  ]);
 
   return (
     <div className="bg-[#fff3e7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-14 md:pb-20">
           <Link

@@ -6,16 +6,28 @@ import { HeroEntrance } from "@/components/MotionPrimitives";
 import { Reveal } from "@/components/Reveal";
 import { CollageSwatch, TornPaperEdge } from "@/components/ScrapbookElements";
 import { siteConfig } from "@/config/siteConfig";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us",
   description:
-    "Connect with Three Arrow Legacy (Nuvama Wealth – Franchise Partner) by phone, WhatsApp, email, office visit, or our advisory enquiry form.",
-};
+    "Connect with Three Arrows Legacy (Nuvama Wealth – Franchise Partner) by phone, WhatsApp, email, office visit, or our advisory enquiry form.",
+  path: "/contact",
+  keywords: ["Contact Three Arrows Legacy", "Demat Advisory Desk", "Wealth Advisor Consultation"],
+});
 
 export default function ContactPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact Us", path: "/contact" },
+  ]);
+
   return (
     <div className="bg-[#fff3e7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       {/* Top Contact Hub */}
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

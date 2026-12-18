@@ -7,16 +7,28 @@ import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrim
 import { Reveal } from "@/components/Reveal";
 import { CollageSwatch, TornPaperEdge } from "@/components/ScrapbookElements";
 import { siteConfig } from "@/config/siteConfig";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "Learn about Three Arrow Legacy — our story, vision, mission, approach, commitment to clients, and franchise association with Nuvama Wealth.",
-};
+    "Learn about Three Arrows Legacy — our story, wealth philosophy, governance standards, and franchise association with Nuvama Wealth.",
+  path: "/about",
+  keywords: ["About Three Arrows Legacy", "Nuvama Wealth Franchise Partner", "Wealth Advisory India"],
+});
 
 export default function AboutPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+  ]);
+
   return (
     <div className="bg-[#fff3e7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       {/* Page Hero */}
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

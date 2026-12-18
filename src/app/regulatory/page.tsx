@@ -6,16 +6,28 @@ import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { siteConfig } from "@/config/siteConfig";
 import { regulatorySections } from "@/data/regulatory";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Regulatory Information",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Regulatory Information & Investor Charter",
   description:
-    "Investor Charter, Grievance Redressal, Regulatory Disclosures, Risk Disclosure, Privacy Policy, and Terms & Conditions for Three Arrow Legacy.",
-};
+    "Investor Charter, Grievance Redressal matrix, SEBI SCORES & SMART ODR links, Risk Disclosure, Privacy Policy, and Terms & Conditions for Three Arrows Legacy.",
+  path: "/regulatory",
+  keywords: ["SEBI Investor Charter", "Grievance Redressal", "Risk Disclosure", "SMART ODR"],
+});
 
 export default function RegulatoryPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Regulatory Information", path: "/regulatory" },
+  ]);
+
   return (
     <div className="bg-[#fff3e7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       {/* Header */}
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-14 md:pb-20">

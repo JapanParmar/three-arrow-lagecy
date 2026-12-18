@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Figtree, Lora } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -6,6 +6,7 @@ import { LiveStockMarquee } from "@/components/LiveStockMarquee";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { siteConfig } from "@/config/siteConfig";
+import { buildFinancialServiceOrgJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -21,32 +22,63 @@ const lora = Lora({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#fff3e7",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.urls.siteUrl),
   title: {
-    default: "Three Arrow Legacy | Building Wealth. Creating Legacies.",
-    template: "%s | Three Arrow Legacy",
+    default: "Three Arrows Legacy | Building Wealth. Creating Legacies.",
+    template: "%s | Three Arrows Legacy",
   },
   description:
-    "Three Arrow Legacy — Nuvama Wealth – Franchise Partner. Trusted investment solutions, equity & stock trading, mutual funds, IPOs, PMS, AIFs, bonds, and long-term wealth management.",
+    "Three Arrows Legacy — Nuvama Wealth – Franchise Partner. Trusted investment solutions, equity & stock trading, mutual funds, IPOs, PMS, AIFs, bonds, and long-term wealth management.",
   keywords: [
-    "Three Arrow Legacy",
+    "Three Arrows Legacy",
     "Nuvama Wealth Franchise Partner",
-    "Wealth Management",
+    "Wealth Management India",
     "Demat Account",
     "Equity Trading",
-    "Mutual Funds",
+    "Mutual Funds and SIPs",
     "IPO Centre",
     "PMS",
     "AIF",
+    "Corporate Fixed Deposits",
     "Financial Planning",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Three Arrow Legacy | Building Wealth. Creating Legacies.",
+    title: "Three Arrows Legacy | Building Wealth. Creating Legacies.",
     description:
       "Trusted financial services partner providing investment solutions, wealth management, and financial planning in association with Nuvama Wealth.",
     type: "website",
-    siteName: "Three Arrow Legacy",
+    locale: "en_IN",
+    url: siteConfig.urls.siteUrl,
+    siteName: "Three Arrows Legacy",
+    images: [
+      {
+        url: "/images/three-arrows-logo.png",
+        width: 512,
+        height: 512,
+        alt: "Three Arrows Legacy — Nuvama Wealth Franchise Partner",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Three Arrows Legacy | Building Wealth. Creating Legacies.",
+    description:
+      "Trusted investment solutions, Demat onboarding, IPOs, mutual funds, and wealth management in association with Nuvama Wealth.",
+    images: ["/images/three-arrows-logo.png"],
   },
 };
 
@@ -55,9 +87,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const orgJsonLd = buildFinancialServiceOrgJsonLd();
+
   return (
     <html lang="en" className={`${figtree.variable} ${lora.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#fff3e7] text-[#030302] antialiased selection:bg-[#fde99b] selection:text-[#030302]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         <SmoothScrollProvider>
           <ScrollProgressBar />
           <LiveStockMarquee />

@@ -7,21 +7,37 @@ import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrim
 import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { listPublishedFaqs } from "@/db/repositories/faqs";
+import { buildBreadcrumbJsonLd, buildFaqPageJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Open Account",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Open Demat & Trading Account",
   description:
-    "Open a Demat & Trading account with Three Arrow Legacy (Nuvama Wealth – Franchise Partner). View account types, KYC document checklist, and onboarding steps.",
-};
+    "Open a 2-in-1 Demat & Trading account with Three Arrows Legacy (Nuvama Wealth – Franchise Partner). View account types, KYC document checklist, and onboarding steps.",
+  path: "/open-account",
+  keywords: ["Open Demat Account", "Trading Account KYC", "HUF Demat Account", "NRI Demat Account"],
+});
 
 export default async function OpenAccountPage() {
   const allFaqs = await listPublishedFaqs();
   const accountFaqs = allFaqs.filter((f) => f.category === "Account Opening & KYC");
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Open Account", path: "/open-account" },
+  ]);
+  const faqJsonLd = buildFaqPageJsonLd(accountFaqs);
 
   return (
     <div className="bg-[#fff3e7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* Hero */}
       <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
         <div className="craft-shell pb-16 md:pb-22 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

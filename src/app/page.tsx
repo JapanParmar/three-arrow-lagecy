@@ -37,11 +37,20 @@ import {
   TornPaperEdge,
 } from "@/components/ScrapbookElements";
 import ClientFeedback from "@/components/ui/testimonial";
+import type { Metadata } from "next";
 import { siteConfig } from "@/config/siteConfig";
 import { listPublishedFaqs } from "@/db/repositories/faqs";
 import { listPublishedTestimonials } from "@/db/repositories/testimonials";
+import { buildFaqPageJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Building Wealth. Creating Legacies.",
+  description:
+    "Three Arrows Legacy (Nuvama Wealth – Franchise Partner) offers disciplined equity trading, Demat accounts, Mutual Funds & SIPs, IPO access, Corporate FDs, Insurance, PMS, and AIF wealth advisory.",
+  path: "/",
+});
 
 export default async function HomePage() {
   const [allFaqs, testimonials] = await Promise.all([
@@ -49,9 +58,14 @@ export default async function HomePage() {
     listPublishedTestimonials(),
   ]);
   const homeFaqs = allFaqs.slice(0, 5);
+  const faqJsonLd = buildFaqPageJsonLd(homeFaqs);
 
   return (
     <div className="bg-[#fff3e7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* 1. FULL-BLEED SKY HERO WITH SCRAPBOOK COLLAGE */}
       <section className="relative bg-craft-hero pt-24 sm:pt-28 md:pt-32 overflow-hidden">
         <AmbientHeroOrbs />
