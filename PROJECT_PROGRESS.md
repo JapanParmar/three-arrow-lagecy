@@ -23,7 +23,7 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 ## 2. Git & Environment State
 
 - **Git Branch:** `feature/dynamic-content-admin` (branched from `main` at `a761a9e`)
-- **Latest Verified Commit:** `56d6d23` (`feat: add lead management and email notifications`) *(updating with Phase 8 commit)*
+- **Latest Verified Commit:** `f518e36` (`seo: optimize metadata and technical SEO`) *(updating with Phase 9B content commit)*
 - **Runtime Environment:** Node `v22.19.0`, npm `10.9.3`
 - **Local Databases Detected:** PostgreSQL 18 (`postgresql-x64-18` running, `DATABASE_URL` not yet set in `.env`); MySQL CLI/service not installed locally.
 
@@ -39,36 +39,36 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 - [x] **Phase 5 – IPO Management** (`586ef58`)
 - [x] **Phase 6 – Testimonials Management** (`782fecc`)
 - [x] **Phase 7 – Lead Management & Email Notifications** (`56d6d23`)
-- [x] **Phase 8 – Admin Activity Logs**
-- [ ] **Phase 9 – SEO & Secondary Page Improvements**
+- [x] **Phase 8 – Admin Activity Logs** (`0110bc8`)
+- [x] **Phase 9 – SEO & Secondary Page Improvements** (`f518e36` + content commit)
 - [ ] **Phase 10 – Final Testing & Documentation**
 
 ### Active / Pending Status
-- **Completed Phases:** Phases 1, 2, 3, 4, 5, 6, 7, 8
-- **Currently Active Phase:** Phase 9 – SEO & Secondary Page Improvements
-- **Pending Phases:** Phases 9, 10
+- **Completed Phases:** Phases 1, 2, 3, 4, 5, 6, 7, 8, 9
+- **Currently Active Phase:** Phase 10 – Final Testing & Documentation
+- **Pending Phases:** Phase 10
 
 ---
 
 ## 4. Completed Features
 
-- **Phase 1–7:** Branch setup, multi-DB Kysely layer + migrations + seed, secure admin auth, dynamic FAQs/IPOs/Testimonials, lead management + SMTP email alerts + Demat redirect.
-- **Phase 8 (Admin Activity Logs):**
-  - Activity log query repository (`src/db/repositories/activity-logs.ts`) with entity/action filtering.
-  - Protected `GET /api/admin/activity-logs`.
-  - `ActivityLogsManager` (`src/components/admin/ActivityLogsManager.tsx`) integrated into `AdminDashboardClient` displaying login/logout, failed login attempts, and FAQ/IPO/Testimonial/Settings audit events.
+- **Phase 1–8:** Multi-DB layer + migrations + seed, secure admin auth, dynamic FAQs/IPOs/Testimonials, lead management + SMTP email alerts + Demat redirect, admin activity logs.
+- **Phase 9 (SEO & Secondary Pages):**
+  - `src/lib/seo.ts` with canonical metadata builder, Open Graph/Twitter cards, `FinancialService`, `FAQPage`, `Service`, and `BreadcrumbList` JSON-LD schemas.
+  - Updated `src/app/layout.tsx`, `src/app/robots.ts`, and all public pages with unique metadata, canonicals, and schema markup.
+  - Enriched secondary pages (`/about`, `/services`, `/open-account`, `/downloads`, `/contact`, `/regulatory`) with original governance, onboarding readiness, KYC/CKYC guidance, portfolio horizon mapping, and anti-fraud reminders with internal linking.
 
 ---
 
 ## 5. Files Created & Modified
 
-### Created (Phase 8)
-- `src/db/repositories/activity-logs.ts`
-- `src/app/api/admin/activity-logs/route.ts`
-- `src/components/admin/ActivityLogsManager.tsx`
+### Created (Phase 9)
+- `src/lib/seo.ts`
+- `src/components/ServicesPageClient.tsx`
+- `src/components/DownloadsPageClient.tsx`
 
-### Modified (Phase 8)
-- `src/components/admin/AdminDashboardClient.tsx`
+### Modified (Phase 9)
+- `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/page.tsx`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/open-account/page.tsx`, `src/app/regulatory/page.tsx`, `src/app/faqs/page.tsx`, `src/app/ipo-centre/page.tsx`, `src/app/services/page.tsx`, `src/app/services/[slug]/page.tsx`, `src/app/downloads/page.tsx`
 - `PROJECT_PROGRESS.md`
 
 ---
@@ -86,7 +86,7 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 | Baseline TypeScript check | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
 | Phase 2 Dialect DDL & Config Verification | `npm run db:verify-dialects` | Passed (18 UP / 8 DOWN DDL compiled for PG & MySQL) | 2026-12-18 |
 | Phase 3 Security & Auth Unit Suite | `npm run test:security` | Passed (exit code `0`) | 2026-12-18 |
-| Phase 4–8 TypeScript Verification | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
+| Phase 4–9 TypeScript Verification | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
 | Phase 7 Mobile Validation Tests | `validateAndNormalizeMobile` script | Passed (exit code `0`) | 2026-12-18 |
 
 ---
@@ -97,9 +97,8 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 
 ---
 
-## 9. Exact Next Steps (Phase 9)
+## 9. Exact Next Steps (Phase 10)
 
-1. Implement Technical SEO across all routes: unique titles & meta descriptions, canonical URLs, Open Graph & Twitter tags, updated `robots.ts` (disallow `/admin/` and `/api/`), `sitemap.ts`, and JSON-LD structured data (`FinancialService`/`Organization`, `FAQPage`, `BreadcrumbList`).
-2. Audit heading hierarchy, image `alt` attributes, internal linking, and mobile/CWV optimizations.
-3. Enrich secondary pages (`/about`, `/services`, `/services/[slug]`, `/open-account`, `/downloads`, `/regulatory`, `/contact`) with original, authoritative financial-advisory content preserving existing design and branding.
-4. Verify TypeScript & production build and commit Phase 9.
+1. Run full Next.js production build (`npm run build`), `npx tsc --noEmit`, `npm run db:verify-dialects`, `npm run test:security`, and HTTP/API route smoke tests.
+2. Update `README.md` with setup, admin access, environment variables, and database migration/backup references.
+3. Finalize `PROJECT_PROGRESS.md` and commit Phase 10.

@@ -206,6 +206,55 @@ export function ServicesPageClient() {
         </AnimatePresence>
       </section>
 
+      {/* Advisory Framework Band */}
+      <section className="py-10">
+        <Reveal className="craft-shell">
+          <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-9 shadow-[var(--shadow-xl)]">
+            <span className="inline-block rounded-full bg-[#b8caf5]/60 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+              Portfolio Architecture Guide
+            </span>
+            <h2 className="mt-3 craft-heading-sm text-[#030302]">
+              Matching financial instruments to time horizons
+            </h2>
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+              {[
+                {
+                  horizon: "0–3 Years",
+                  title: "Liquidity & Stability",
+                  detail: "Corporate Fixed Deposits, liquid/debt funds, and high-grade short-duration bonds.",
+                },
+                {
+                  horizon: "3–7 Years",
+                  title: "Balanced Growth",
+                  detail: "Hybrid mutual funds, staggered SIPs, and primary IPO allocations.",
+                },
+                {
+                  horizon: "7+ Years",
+                  title: "Core Compounding",
+                  detail: "Direct NSE/BSE equities, diversified equity SIPs, and PMS/AIF mandates.",
+                },
+                {
+                  horizon: "Ongoing",
+                  title: "Family Protection",
+                  detail: "Term life insurance, health super top-ups, and retirement annuity planning.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-[16px] border border-[#efefef] bg-[#fff3e7]/60 p-4"
+                >
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0087ff]">
+                    {item.horizon}
+                  </span>
+                  <h3 className="mt-1.5 text-base font-bold text-[#030302]">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-[#41413f]">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* Bottom CTA */}
       <section className="py-10 md:py-16">
         <Reveal className="craft-shell">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Clock, ExternalLink, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
+import Link from "next/link";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { HeroEntrance } from "@/components/MotionPrimitives";
@@ -210,6 +211,25 @@ export default function ContactPage() {
               <p className="text-xs text-[#bebbba] pt-3 border-t border-[#ffffff]/15">
                 {siteConfig.brand.partnerAssociation}
               </p>
+            </div>
+
+            <div className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)] space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#41413f]">
+                What Happens Next
+              </p>
+              <ul className="space-y-2 text-sm text-[#41413f]">
+                <li>1. Your enquiry is logged securely with a unique reference ID.</li>
+                <li>2. A relationship advisor responds within 1 business day during market hours.</li>
+                <li>3. Zero unsolicited spam—discussions stay strictly aligned to your stated goals.</li>
+              </ul>
+              <div className="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-[#0087ff]">
+                <Link href="/open-account" className="hover:underline">
+                  Account Opening Checklist →
+                </Link>
+                <Link href="/faqs" className="hover:underline">
+                  Browse Investor FAQs →
+                </Link>
+              </div>
             </div>
           </Reveal>
 

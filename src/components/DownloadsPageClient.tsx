@@ -165,6 +165,29 @@ export function DownloadsPageClient() {
               ))}
             </motion.div>
           </AnimatePresence>
+
+          <Reveal>
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-9 shadow-[var(--shadow-xl)] grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <h2 className="text-lg font-bold text-[#030302]">CKYC &amp; KRA Verification</h2>
+                <p className="mt-2 text-sm leading-6 text-[#41413f]">
+                  Ensure your name, date of birth, and address match across PAN, Aadhaar, and bank proof before submitting KRA/CKYC modification requests.
+                </p>
+              </div>
+              <div>
+                <h2 className="text-lg font-bold text-[#030302]">Nomination Best Practices</h2>
+                <p className="mt-2 text-sm leading-6 text-[#41413f]">
+                  SEBI encourages registering up to three nominees with clear percentage allocations to simplify future transmission for families.
+                </p>
+              </div>
+              <div>
+                <h2 className="text-lg font-bold text-[#030302]">Non-Individual Accounts</h2>
+                <p className="mt-2 text-sm leading-6 text-[#41413f]">
+                  HUF, Partnership, and Corporate mandates require Karta/Partner/Board resolution annexures—our onboarding desk prepares tailored checklists on request.
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

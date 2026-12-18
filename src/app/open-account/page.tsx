@@ -315,6 +315,44 @@ export default async function OpenAccountPage() {
           <div className="rounded-[24px] bg-[#ffffff] border border-[#e1e1e1] p-6 md:p-8 shadow-[var(--shadow-xl)]">
             <FaqAccordion items={accountFaqs} defaultOpenFirst />
           </div>
+
+          <div className="mt-8 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)] grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <span className="inline-block rounded-full bg-[#fde99b] px-3 py-1 text-xs font-semibold text-[#030302]">
+                Onboarding Tips
+              </span>
+              <h3 className="mt-3 text-lg font-bold text-[#030302]">Aadhaar &amp; e-Sign Readiness</h3>
+              <p className="mt-2 text-sm leading-6 text-[#41413f]">
+                Keep your Aadhaar-linked mobile number active for instant DigiLocker retrieval and NSDL/CDSL e-Sign completion.
+              </p>
+            </div>
+            <div>
+              <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3 py-1 text-xs font-semibold text-[#030302]">
+                Security Standard
+              </span>
+              <h3 className="mt-3 text-lg font-bold text-[#030302]">DDPI vs e-DIS Choice</h3>
+              <p className="mt-2 text-sm leading-6 text-[#41413f]">
+                Execution of DDPI is completely optional—investors may authorise every sell instruction individually via TPIN + OTP e-DIS.
+              </p>
+            </div>
+            <div>
+              <span className="inline-block rounded-full bg-[#b8caf5]/60 px-3 py-1 text-xs font-semibold text-[#030302]">
+                Explore Next
+              </span>
+              <h3 className="mt-3 text-lg font-bold text-[#030302]">Related Investor Resources</h3>
+              <div className="mt-2 flex flex-col gap-2 text-sm font-semibold text-[#0087ff]">
+                <Link href="/ipo-centre" className="hover:underline">
+                  Explore Live &amp; Upcoming IPOs →
+                </Link>
+                <Link href="/regulatory" className="hover:underline">
+                  Review Investor Charter &amp; Rights →
+                </Link>
+                <Link href="/faqs" className="hover:underline">
+                  Browse All Investor FAQs →
+                </Link>
+              </div>
+            </div>
+          </div>
         </Reveal>
       </section>
     </div>

@@ -371,6 +371,60 @@ export default function AboutPage() {
               </div>
             </div>
           )}
+
+          {/* Governance Principles & Internal Navigation */}
+          <Reveal className="mt-12">
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-10 shadow-[var(--shadow-xl)]">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#efefef]">
+                <div>
+                  <span className="inline-block rounded-full bg-[#b8caf5]/60 px-3 py-1 text-xs font-semibold text-[#030302]">
+                    06 / Investor Charter &amp; Stewardship
+                  </span>
+                  <h2 className="mt-2.5 craft-heading-sm text-[#030302]">
+                    How we protect client trust across market cycles
+                  </h2>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/services"
+                    className="rounded-full bg-[#030302] text-[#ffffff] px-5 py-2.5 text-xs font-semibold hover:bg-[#41413f] craft-transition"
+                  >
+                    Explore 18 Capabilities →
+                  </Link>
+                  <Link
+                    href="/regulatory"
+                    className="rounded-full border border-[#e1e1e1] bg-[#f7f7f7] text-[#030302] px-5 py-2.5 text-xs font-semibold hover:bg-[#efefef] craft-transition"
+                  >
+                    View Regulatory Disclosures
+                  </Link>
+                </div>
+              </div>
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+                {[
+                  {
+                    title: "Suitability Before Product",
+                    copy: "Recommendations are mapped to liquidity windows, tax brackets, and drawdown tolerance rather than short-term market trends.",
+                  },
+                  {
+                    title: "Direct Regulated Custody",
+                    copy: "Client funds and securities remain strictly within SEBI-regulated clearing, depository (CDSL/NSDL), and AMC/issuer rails.",
+                  },
+                  {
+                    title: "Structured Periodic Reviews",
+                    copy: "Dedicated review cadences evaluate asset drift, fixed-income maturity ladders, and evolving family milestones.",
+                  },
+                ].map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    className="rounded-[16px] border border-[#efefef] bg-[#fff3e7]/55 p-5"
+                  >
+                    <h3 className="text-base font-bold text-[#030302]">{pillar.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[#41413f]">{pillar.copy}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

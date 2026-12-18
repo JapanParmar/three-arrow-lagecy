@@ -176,21 +176,26 @@ export default function RegulatoryPage() {
               </Reveal>
             ))}
 
-            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 shadow-[var(--shadow-xl)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p className="font-bold text-[#030302]">
-                  Need approved Investor Charter or Risk Disclosure PDFs?
-                </p>
-                <p className="text-sm text-[#41413f]">
-                  Visit the Downloads hub or reach our compliance contact desk.
-                </p>
+            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 shadow-[var(--shadow-xl)] space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="font-bold text-[#030302]">
+                    Need approved Investor Charter or Risk Disclosure PDFs?
+                  </p>
+                  <p className="text-sm text-[#41413f]">
+                    Visit the Downloads hub or reach our compliance contact desk.
+                  </p>
+                </div>
+                <Link
+                  href="/downloads"
+                  className="rounded-full bg-[#030302] text-[#ffffff] px-5 py-3 text-xs font-semibold hover:bg-[#41413f] craft-transition shrink-0"
+                >
+                  Go to Downloads →
+                </Link>
               </div>
-              <Link
-                href="/downloads"
-                className="rounded-full bg-[#030302] text-[#ffffff] px-5 py-3 text-xs font-semibold hover:bg-[#41413f] craft-transition shrink-0"
-              >
-                Go to Downloads →
-              </Link>
+              <div className="pt-4 border-t border-[#efefef] text-xs leading-6 text-[#41413f]">
+                <strong className="text-[#030302]">Investor Anti-Fraud Reminder:</strong> Never share your Demat TPIN, OTP, or trading password with anyone—including relationship personnel. Always verify contract notes and fund transfers directly against official exchange and depository alerts.
+              </div>
             </div>
           </div>
         </div>
