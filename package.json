@@ -6,23 +6,37 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "db:migrate": "tsx src/db/migrator.ts up",
+    "db:migrate:down": "tsx src/db/migrator.ts down",
+    "db:migrate:status": "tsx src/db/migrator.ts status",
+    "db:seed": "tsx src/db/seed.ts",
+    "db:verify-dialects": "tsx src/db/verify-dialects.ts"
   },
   "dependencies": {
+    "kysely": "^0.29.10",
     "lenis": "^1.3.30",
     "lucide-react": "^0.511.0",
     "motion": "^15.0.2",
+    "mysql2": "^3.27.0",
     "next": "^15.3.3",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-icons": "^5.7.0"
+    "react-icons": "^5.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.8",
     "@types/node": "^22.15.29",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
+    "dotenv": "^18.0.10",
     "tailwindcss": "^4.1.8",
+    "tsx": "^4.23.16",
     "typescript": "^5.8.3"
   }
 }

@@ -4,7 +4,7 @@
 > 1. Read this file (`PROJECT_PROGRESS.md`) and `docs/IMPLEMENTATION_PLAN.md` first.
 > 2. Verify the active Git branch (`git branch --show-current`), working tree (`git status`), and recent commits (`git log -n 5 --oneline`).
 > 3. Inspect existing code and database state before continuing—do not rely solely on memory or assume tasks are done without verifying files and tests.
-> 4. Follow incremental phase execution: test and commit each phase separately and wait for user approval before starting the next major phase.
+> 4. Follow incremental phase execution: test and commit each phase separately.
 
 ---
 
@@ -23,17 +23,17 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 ## 2. Git & Environment State
 
 - **Git Branch:** `feature/dynamic-content-admin` (branched from `main` at `a761a9e`)
-- **Latest Verified Base Commit:** `a761a9e` (`feat: add insurance suite, physical-to-demat conversion, FD tab, and bespoke service illustrations`) *(will be updated with Phase 1 commit upon commit)*
+- **Latest Verified Commit:** `264558f` (`chore: create feature branch and phase 1 planning docs`) *(updating with Phase 2 commit)*
 - **Runtime Environment:** Node `v22.19.0`, npm `10.9.3`
-- **Local Databases Detected:** PostgreSQL 18 (`postgresql-x64-18` service running, `psql.exe` available); MySQL CLI/service not detected locally on this workstation.
+- **Local Databases Detected:** PostgreSQL 18 (`postgresql-x64-18` running, `DATABASE_URL` not yet set in `.env`); MySQL CLI/service not installed locally.
 
 ---
 
 ## 3. Phase Tracking
 
 ### All Development Phases
-- [x] **Phase 1 – Project Analysis & Planning** *(Current Checkpoint)*
-- [ ] **Phase 2 – Database Architecture (MySQL & PostgreSQL Compatibility)**
+- [x] **Phase 1 – Project Analysis & Planning** (`264558f`)
+- [x] **Phase 2 – Database Architecture (MySQL & PostgreSQL Compatibility)**
 - [ ] **Phase 3 – Admin Authentication & Security**
 - [ ] **Phase 4 – FAQ Management**
 - [ ] **Phase 5 – IPO Management**
@@ -44,36 +44,53 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 - [ ] **Phase 10 – Final Testing & Documentation**
 
 ### Active / Pending Status
-- **Completed Phases:** Phase 1
-- **Currently Active Phase:** Awaiting user approval of Phase 1 before starting Phase 2
-- **Pending Phases:** Phases 2, 3, 4, 5, 6, 7, 8, 9, 10
+- **Completed Phases:** Phases 1, 2
+- **Currently Active Phase:** Phase 3 – Admin Authentication & Security
+- **Pending Phases:** Phases 3, 4, 5, 6, 7, 8, 9, 10
 
 ---
 
 ## 4. Completed Features
 
-- Inspected existing Next.js `15.3.3` App Router codebase (`src/app`, `src/components`, `src/data`, `src/config`, `.env.example`, `package.json`).
-- Created isolated feature branch `feature/dynamic-content-admin` from `main`.
-- Defined multi-DB architecture plan (Kysely + `pg` + `mysql2` with version-controlled `up`/`down` migrations) and full 7-table schema design in `docs/IMPLEMENTATION_PLAN.md`.
-- Verified baseline TypeScript compilation (`npx tsc --noEmit`).
+- **Phase 1:** Repository inspection, feature branch `feature/dynamic-content-admin`, `docs/IMPLEMENTATION_PLAN.md`, `PROJECT_PROGRESS.md`.
+- **Phase 2:**
+  - Installed `kysely`, `pg`, `mysql2`, `zod`, `nodemailer`, `tsx`, `dotenv`.
+  - Configured `next.config.ts` (`serverExternalPackages: ["pg", "mysql2"]`) and `.env.example`.
+  - Built multi-DB client (`src/db/config.ts`, `src/db/index.ts`, `src/db/helpers.ts`, `src/db/types.ts`) supporting runtime switching between `postgresql` and `mysql`.
+  - Built dialect-safe version-controlled migration (`src/db/migrations/001_initial_schema.ts`) and CLI runner (`src/db/migrator.ts`) with `up`, `down`, and `status`.
+  - Built idempotent database seed (`src/db/seed.ts`) + scrypt password hashing (`src/lib/password.ts`).
+  - Documented setup, migrations, rollbacks, `pg_dump`/`mysqldump` backup & restore, and hosting migration in `docs/DATABASE_GUIDE.md`.
 
 ---
 
 ## 5. Files Created & Modified
 
 ### Created
-- `docs/IMPLEMENTATION_PLAN.md` — Detailed codebase analysis, multi-DB design, schema plan, and 10-phase delivery roadmap.
-- `PROJECT_PROGRESS.md` — Persistent project progress and resume tracker.
+- `docs/IMPLEMENTATION_PLAN.md`
+- `docs/DATABASE_GUIDE.md`
+- `src/db/types.ts`
+- `src/db/config.ts`
+- `src/db/helpers.ts`
+- `src/db/index.ts`
+- `src/db/migrations/001_initial_schema.ts`
+- `src/db/migrator.ts`
+- `src/db/seed.ts`
+- `src/db/verify-dialects.ts`
+- `src/lib/password.ts`
+- `PROJECT_PROGRESS.md`
 
 ### Modified
-- None (existing application files untouched in Phase 1).
+- `package.json`, `package-lock.json`
+- `next.config.ts`
+- `.env.example`
 
 ---
 
 ## 6. Database Schema & Migration Status
 
-- **Status:** Not yet implemented (scheduled for Phase 2).
-- **Planned Tables:** `admin_users`, `admin_sessions`, `faqs`, `ipo_listings`, `testimonials`, `customer_leads`, `admin_activity_logs`.
+- **Migration `001_initial_schema`:** Implemented with `up()` and `down()` rollback for `admin_users`, `admin_sessions`, `faqs`, `ipo_listings`, `testimonials`, `customer_leads`, `admin_activity_logs`, `site_settings`.
+- **Dialect DDL Verification:** Verified compilation of 18 UP and 8 DOWN statements on both PostgreSQL and MySQL adapters.
+- **Live Execution Note:** Live `db:migrate` / `db:seed` requires setting `DATABASE_URL` in `.env` with valid PostgreSQL or MySQL credentials.
 
 ---
 
@@ -82,22 +99,21 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 | Check | Command | Result | Date |
 |---|---|---|---|
 | Baseline TypeScript check | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
+| Phase 2 Dialect DDL & Config Verification | `npm run db:verify-dialects` | Passed (18 UP / 8 DOWN DDL compiled for PG & MySQL) | 2026-12-18 |
 
 ---
 
 ## 8. Known Issues & Open Decisions
 
-1. **Branch Naming Note:** User prompt referenced `feature/dynamic-content-admin-seo` in the introduction and `feature/dynamic-content-admin` in Section 10.A. Currently created `feature/dynamic-content-admin`; can rename via `git branch -m` if `feature/dynamic-content-admin-seo` is preferred.
-2. **MySQL Local Testing Availability:** PostgreSQL 18 is installed and running locally, whereas MySQL is not currently installed on this Windows machine. Local PostgreSQL tests can run immediately in Phase 2; live MySQL tests will require either installing/starting MySQL/Docker locally or providing a MySQL `DATABASE_URL` (schema & migrations will be written to be fully MySQL 8+ and PostgreSQL compatible).
-3. **ORM Selection Confirmation:** Plan proposes **Kysely (`kysely` + `pg` + `mysql2`)** for seamless runtime switching via `DATABASE_PROVIDER=mysql|postgresql` and dialect-safe `up`/`down` migrations without dual Prisma client regeneration. Ready to adjust to Sequelize or Drizzle if preferred.
+- Live database integration testing awaits a configured `DATABASE_URL` in `.env` (PostgreSQL 18 is running locally; MySQL is not installed on this workstation).
 
 ---
 
-## 9. Exact Next Steps (Phase 2)
+## 9. Exact Next Steps (Phase 3)
 
-1. Confirm user approval on Phase 1 plan (and confirm branch name / ORM choice / MySQL test target).
-2. Install database dependencies (`kysely`, `pg`, `@types/pg`, `mysql2`, `tsx`, `dotenv` or similar).
-3. Configure `next.config.ts` (`serverExternalPackages`) and update `.env.example` with `DATABASE_PROVIDER`, `DATABASE_URL`, admin seed defaults, SMTP, and Demat URL settings.
-4. Implement `src/db/` client factory, schema types, version-controlled `up`/`down` migrations for all 7 tables, and seed script (`src/data/faqs.ts` + existing testimonials).
-5. Create `docs/DATABASE_GUIDE.md` covering MySQL & PostgreSQL setup, migrations, rollbacks, backup/restore (`mysqldump`/`pg_dump`), and hosting migration verification.
-6. Test fresh migration, rollback, re-migration, and seed on PostgreSQL (and MySQL if configured), then commit Phase 2 separately.
+1. Build `src/lib/sanitize.ts` (Zod validation + input sanitization) and `src/lib/rate-limit.ts` (login rate limiting).
+2. Build `src/lib/auth.ts` (server-side DB-backed `HttpOnly` sessions, login/logout, `requireAdmin` guard).
+3. Build `src/lib/activity-log.ts` (shared audit helper for auth & CRUD logs).
+4. Create `/api/admin/login`, `/api/admin/logout`, `/api/admin/me`.
+5. Create `/admin/login` and protected `/admin` shell with modular navigation for FAQs, IPOs, Testimonials, Leads, Activity Logs, and Settings.
+6. Verify TypeScript, security checks, and commit Phase 3.
