@@ -4,7 +4,6 @@
 > 1. Read this file (`PROJECT_PROGRESS.md`) and `docs/IMPLEMENTATION_PLAN.md` first.
 > 2. Verify the active Git branch (`git branch --show-current`), working tree (`git status`), and recent commits (`git log -n 5 --oneline`).
 > 3. Inspect existing code and database state before continuing—do not rely solely on memory or assume tasks are done without verifying files and tests.
-> 4. Follow incremental phase execution: test and commit each phase separately.
 
 ---
 
@@ -22,10 +21,10 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 
 ## 2. Git & Environment State
 
-- **Git Branch:** `feature/dynamic-content-admin` (branched from `main` at `a761a9e`)
-- **Latest Verified Commit:** `f518e36` (`seo: optimize metadata and technical SEO`) *(updating with Phase 9B content commit)*
+- **Git Branch:** `feature/dynamic-content-admin` (branched from `main` at `a761a9e`; `main` untouched)
+- **Latest Verified Commit:** `f29c846` (`content: improve secondary website pages`) *(updating with Phase 10 commit)*
 - **Runtime Environment:** Node `v22.19.0`, npm `10.9.3`
-- **Local Databases Detected:** PostgreSQL 18 (`postgresql-x64-18` running, `DATABASE_URL` not yet set in `.env`); MySQL CLI/service not installed locally.
+- **Local Databases:** PostgreSQL 18 service running locally (no `DATABASE_URL` configured in `.env`); MySQL not installed locally.
 
 ---
 
@@ -40,42 +39,44 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 - [x] **Phase 6 – Testimonials Management** (`782fecc`)
 - [x] **Phase 7 – Lead Management & Email Notifications** (`56d6d23`)
 - [x] **Phase 8 – Admin Activity Logs** (`0110bc8`)
-- [x] **Phase 9 – SEO & Secondary Page Improvements** (`f518e36` + content commit)
-- [ ] **Phase 10 – Final Testing & Documentation**
+- [x] **Phase 9 – SEO & Secondary Page Improvements** (`f518e36`, `f29c846`)
+- [x] **Phase 10 – Final Testing & Documentation**
 
 ### Active / Pending Status
-- **Completed Phases:** Phases 1, 2, 3, 4, 5, 6, 7, 8, 9
-- **Currently Active Phase:** Phase 10 – Final Testing & Documentation
-- **Pending Phases:** Phase 10
+- **Completed Phases:** Phases 1 through 10 (All phases complete)
+- **Currently Active Phase:** Complete
+- **Pending Phases:** None (awaiting target `.env` `DATABASE_URL` & `SMTP_*` values for live DB/SMTP smoke run in your target environment)
 
 ---
 
 ## 4. Completed Features
 
-- **Phase 1–8:** Multi-DB layer + migrations + seed, secure admin auth, dynamic FAQs/IPOs/Testimonials, lead management + SMTP email alerts + Demat redirect, admin activity logs.
-- **Phase 9 (SEO & Secondary Pages):**
-  - `src/lib/seo.ts` with canonical metadata builder, Open Graph/Twitter cards, `FinancialService`, `FAQPage`, `Service`, and `BreadcrumbList` JSON-LD schemas.
-  - Updated `src/app/layout.tsx`, `src/app/robots.ts`, and all public pages with unique metadata, canonicals, and schema markup.
-  - Enriched secondary pages (`/about`, `/services`, `/open-account`, `/downloads`, `/contact`, `/regulatory`) with original governance, onboarding readiness, KYC/CKYC guidance, portfolio horizon mapping, and anti-fraud reminders with internal linking.
+- **Multi-DB Architecture:** Kysely (`pg` + `mysql2`), runtime provider switching (`DATABASE_PROVIDER`), dialect-safe up/down migrations (`001_initial_schema`), idempotent seeding, and `docs/DATABASE_GUIDE.md`.
+- **Admin Auth & Security:** Salted `scrypt` password hashing, DB-backed `HttpOnly` sessions, sliding-window login rate limiting, same-origin checks, Zod + HTML/URL sanitization, `/admin/login` and `/admin`.
+- **Dynamic Content Modules:** Full CRUD + publish/unpublish + ordering for **FAQs**, **IPO Listings** (with visibility toggle and live NSE fallback when DB has no admin IPO rows), and **Testimonials** (with avatar URL & photo upload).
+- **Lead Management & Email:** Mobile validation & normalization (`POST /api/leads`), DB storage (`customer_leads`), `nodemailer` SMTP alerts, configurable Demat URL redirect, admin Leads & Settings views.
+- **Admin Activity Logs:** Automatic audit logging for auth events and FAQ/IPO/Testimonial/Settings mutations with filterable admin dashboard view.
+- **SEO & Secondary Pages:** Canonical metadata, Open Graph/Twitter cards, `robots.txt` (blocking `/api/` and `/admin/`), `sitemap.xml`, JSON-LD (`FinancialService`, `FAQPage`, `Service`, `BreadcrumbList`), and enriched original content on secondary pages.
 
 ---
 
-## 5. Files Created & Modified
+## 5. Files Created & Modified (Phase 10)
 
-### Created (Phase 9)
-- `src/lib/seo.ts`
-- `src/components/ServicesPageClient.tsx`
-- `src/components/DownloadsPageClient.tsx`
+### Created
+- `src/lib/verify-integration.ts`
 
-### Modified (Phase 9)
-- `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/page.tsx`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/open-account/page.tsx`, `src/app/regulatory/page.tsx`, `src/app/faqs/page.tsx`, `src/app/ipo-centre/page.tsx`, `src/app/services/page.tsx`, `src/app/services/[slug]/page.tsx`, `src/app/downloads/page.tsx`
+### Modified
+- `next.config.ts` (`outputFileTracingRoot`)
+- `package.json` (`test:integration` script)
+- `README.md`
 - `PROJECT_PROGRESS.md`
 
 ---
 
 ## 6. Database Schema & Migration Status
 
-- **Migration `001_initial_schema`:** Implemented and DDL-verified for PostgreSQL & MySQL.
+- **Migration `001_initial_schema`:** Implemented and DDL-verified for PostgreSQL (`18 UP / 8 DOWN`) & MySQL (`18 UP / 8 DOWN`).
+- **Live DB Status:** Ready to execute `npm run db:migrate` and `npm run db:seed` once `DATABASE_URL` is configured in `.env`.
 
 ---
 
@@ -83,22 +84,22 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Baseline TypeScript check | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
-| Phase 2 Dialect DDL & Config Verification | `npm run db:verify-dialects` | Passed (18 UP / 8 DOWN DDL compiled for PG & MySQL) | 2026-12-18 |
-| Phase 3 Security & Auth Unit Suite | `npm run test:security` | Passed (exit code `0`) | 2026-12-18 |
-| Phase 4–9 TypeScript Verification | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
-| Phase 7 Mobile Validation Tests | `validateAndNormalizeMobile` script | Passed (exit code `0`) | 2026-12-18 |
+| TypeScript & Lint + Production Build | `npm run build` | Passed (exit code `0`, 43/43 static/SSG pages generated) | 2026-12-18 |
+| Multi-DB Dialect DDL & Config Check | `npm run db:verify-dialects` | Passed (18 UP / 8 DOWN DDL compiled for PG & MySQL) | 2026-12-18 |
+| Security & Auth Unit Suite | `npm run test:security` | Passed (password hash, sanitization, rate limit) | 2026-12-18 |
+| Lead Phone & SEO Schema Integration Suite | `npm run test:integration` | Passed (mobile validation + JSON-LD/canonical assertions) | 2026-12-18 |
+| Production HTTP Route & Auth Guard Smoke Test | `next start -p 3105` + `Invoke-WebRequest` | Passed (`200` on all public routes & public APIs, `307` on `/admin`, `401` on `/api/admin/faqs`, `/admin/` in `robots.txt`) | 2026-12-18 |
 
 ---
 
-## 8. Known Issues & Open Decisions
+## 8. Known Issues & Open Notes
 
-- Live database integration & SMTP tests await configured `DATABASE_URL` and `SMTP_*` values in `.env`.
+- Live end-to-end execution against a running PostgreSQL/MySQL database and SMTP server requires configuring `DATABASE_URL` and `SMTP_*` credentials in `.env` (kept out of Git).
 
 ---
 
-## 9. Exact Next Steps (Phase 10)
+## 9. Deployment / Next Steps for User
 
-1. Run full Next.js production build (`npm run build`), `npx tsc --noEmit`, `npm run db:verify-dialects`, `npm run test:security`, and HTTP/API route smoke tests.
-2. Update `README.md` with setup, admin access, environment variables, and database migration/backup references.
-3. Finalize `PROJECT_PROGRESS.md` and commit Phase 10.
+1. Configure `.env` from `.env.example` (`DATABASE_PROVIDER`, `DATABASE_URL`, `ADMIN_SESSION_SECRET`, `ADMIN_SEED_*`, `DEMAT_ACCOUNT_URL`, `SMTP_*`, `LEAD_NOTIFICATION_EMAIL`).
+2. Run `npm run db:migrate` and `npm run db:seed`.
+3. Sign in at `/admin/login` and verify FAQ, IPO, Testimonial CRUD, Lead capture, and Activity Logs against your live database.
