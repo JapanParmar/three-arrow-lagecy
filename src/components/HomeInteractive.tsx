@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { IpoRecord } from "@/app/api/ipo/route";
 import { siteConfig } from "@/config/siteConfig";
 import { financialServices, type ServiceCategory } from "@/data/services";
+import type { IpoRecord } from "@/lib/ipo-types";
 import { ServiceIcon } from "./ServiceIcon";
 
 interface FeaturedSolutionTab {
@@ -446,16 +446,18 @@ export function FeaturedSolutionsTabs() {
 export function IpoSpotlight() {
   const [ipos, setIpos] = useState<IpoRecord[]>([]);
   const [configured, setConfigured] = useState<boolean | null>(null);
+  const [source, setSource] = useState<string>("");
 
   useEffect(() => {
     let active = true;
-    fetch("/api/ipo")
+    fetch("/api/ipo", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (!active) return;
         const list = Array.isArray(data?.ipos) ? (data.ipos as IpoRecord[]) : [];
         const preferred = list.filter((i) => i.status === "open" || i.status === "upcoming");
         setConfigured(Boolean(data?.configured) && list.length > 0);
+        setSource(typeof data?.source === "string" ? data.source : "");
         setIpos((preferred.length > 0 ? preferred : list).slice(0, 3));
       })
       .catch(() => {
@@ -473,7 +475,7 @@ export function IpoSpotlight() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-[#9bd8a9]/45 px-3 py-1 text-xs font-semibold text-[#030302]">
             <span className="w-2 h-2 rounded-full bg-[#0b6e27] animate-pulse" aria-hidden="true" />
-            Primary Market Desk — Live NSE Schedule
+            Primary Market Desk — {source === "admin-database" ? "Curated Issue Schedule" : "Live NSE Schedule"}
           </span>
           <h2 className="mt-2.5 craft-heading-sm text-[#030302]">
             New &amp; Upcoming IPOs
