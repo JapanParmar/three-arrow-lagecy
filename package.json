@@ -11,7 +11,8 @@
     "db:migrate:down": "tsx src/db/migrator.ts down",
     "db:migrate:status": "tsx src/db/migrator.ts status",
     "db:seed": "tsx src/db/seed.ts",
-    "db:verify-dialects": "tsx src/db/verify-dialects.ts"
+    "db:verify-dialects": "tsx src/db/verify-dialects.ts",
+    "test:security": "tsx src/lib/verify-security.ts"
   },
   "dependencies": {
     "kysely": "^0.29.10",

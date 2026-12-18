@@ -1,4 +1,4 @@
-import type { InsertResult, Kysely } from "kysely";
+import type { Insertable, InsertResult, Kysely } from "kysely";
 import type { Database, DatabaseProvider } from "./types";
 
 /**
@@ -29,7 +29,7 @@ export async function insertAndGetId<T extends keyof Database>(
   db: Kysely<Database>,
   provider: DatabaseProvider,
   table: T,
-  values: Parameters<ReturnType<Kysely<Database>["insertInto"]>["values"]>[0]
+  values: Insertable<Database[T]>
 ): Promise<number> {
   if (provider === "postgresql") {
     const inserted = await db

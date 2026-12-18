@@ -1,8 +1,10 @@
 import { Kysely, MysqlDialect, PostgresDialect } from "kysely";
 import { createPool as createMysqlPool, type Pool as MysqlPool } from "mysql2";
 import { Pool as PgPool } from "pg";
-import { resolveDatabaseConfig } from "./config";
+import { isDatabaseConfigured, resolveDatabaseConfig } from "./config";
 import type { Database, DatabaseProvider } from "./types";
+
+export { isDatabaseConfigured, resolveDatabaseConfig };
 
 interface DbRuntimeState {
   db: Kysely<Database>;

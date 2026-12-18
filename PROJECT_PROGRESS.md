@@ -23,7 +23,7 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 ## 2. Git & Environment State
 
 - **Git Branch:** `feature/dynamic-content-admin` (branched from `main` at `a761a9e`)
-- **Latest Verified Commit:** `264558f` (`chore: create feature branch and phase 1 planning docs`) *(updating with Phase 2 commit)*
+- **Latest Verified Commit:** `62acd74` (`feat: implement multi-database architecture`) *(updating with Phase 3 commit)*
 - **Runtime Environment:** Node `v22.19.0`, npm `10.9.3`
 - **Local Databases Detected:** PostgreSQL 18 (`postgresql-x64-18` running, `DATABASE_URL` not yet set in `.env`); MySQL CLI/service not installed locally.
 
@@ -33,8 +33,8 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 
 ### All Development Phases
 - [x] **Phase 1 – Project Analysis & Planning** (`264558f`)
-- [x] **Phase 2 – Database Architecture (MySQL & PostgreSQL Compatibility)**
-- [ ] **Phase 3 – Admin Authentication & Security**
+- [x] **Phase 2 – Database Architecture (MySQL & PostgreSQL Compatibility)** (`62acd74`)
+- [x] **Phase 3 – Admin Authentication & Security**
 - [ ] **Phase 4 – FAQ Management**
 - [ ] **Phase 5 – IPO Management**
 - [ ] **Phase 6 – Testimonials Management**
@@ -44,53 +44,53 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 - [ ] **Phase 10 – Final Testing & Documentation**
 
 ### Active / Pending Status
-- **Completed Phases:** Phases 1, 2
-- **Currently Active Phase:** Phase 3 – Admin Authentication & Security
-- **Pending Phases:** Phases 3, 4, 5, 6, 7, 8, 9, 10
+- **Completed Phases:** Phases 1, 2, 3
+- **Currently Active Phase:** Phase 4 – FAQ Management
+- **Pending Phases:** Phases 4, 5, 6, 7, 8, 9, 10
 
 ---
 
 ## 4. Completed Features
 
 - **Phase 1:** Repository inspection, feature branch `feature/dynamic-content-admin`, `docs/IMPLEMENTATION_PLAN.md`, `PROJECT_PROGRESS.md`.
-- **Phase 2:**
-  - Installed `kysely`, `pg`, `mysql2`, `zod`, `nodemailer`, `tsx`, `dotenv`.
-  - Configured `next.config.ts` (`serverExternalPackages: ["pg", "mysql2"]`) and `.env.example`.
-  - Built multi-DB client (`src/db/config.ts`, `src/db/index.ts`, `src/db/helpers.ts`, `src/db/types.ts`) supporting runtime switching between `postgresql` and `mysql`.
-  - Built dialect-safe version-controlled migration (`src/db/migrations/001_initial_schema.ts`) and CLI runner (`src/db/migrator.ts`) with `up`, `down`, and `status`.
-  - Built idempotent database seed (`src/db/seed.ts`) + scrypt password hashing (`src/lib/password.ts`).
-  - Documented setup, migrations, rollbacks, `pg_dump`/`mysqldump` backup & restore, and hosting migration in `docs/DATABASE_GUIDE.md`.
+- **Phase 2:** Multi-DB Kysely layer (`pg` + `mysql2`), dialect-safe up/down migrations, seed script, `.env.example`, `docs/DATABASE_GUIDE.md`.
+- **Phase 3:**
+  - Input sanitization & same-origin checks (`src/lib/sanitize.ts`).
+  - Sliding-window login rate limiting (`src/lib/rate-limit.ts`).
+  - Admin activity logging helper (`src/lib/activity-log.ts`).
+  - DB-backed `HttpOnly` session auth + `scrypt` verification (`src/lib/auth.ts`).
+  - Auth endpoints (`/api/admin/login`, `/api/admin/logout`, `/api/admin/me`).
+  - Protected `/admin` shell (`src/app/admin/page.tsx`, `src/app/admin/layout.tsx`) and `/admin/login` (`src/app/admin/login/page.tsx`).
 
 ---
 
 ## 5. Files Created & Modified
 
-### Created
-- `docs/IMPLEMENTATION_PLAN.md`
-- `docs/DATABASE_GUIDE.md`
-- `src/db/types.ts`
-- `src/db/config.ts`
-- `src/db/helpers.ts`
-- `src/db/index.ts`
-- `src/db/migrations/001_initial_schema.ts`
-- `src/db/migrator.ts`
-- `src/db/seed.ts`
-- `src/db/verify-dialects.ts`
-- `src/lib/password.ts`
-- `PROJECT_PROGRESS.md`
+### Created (Phase 3)
+- `src/lib/sanitize.ts`
+- `src/lib/rate-limit.ts`
+- `src/lib/activity-log.ts`
+- `src/lib/auth.ts`
+- `src/lib/verify-security.ts`
+- `src/app/api/admin/login/route.ts`
+- `src/app/api/admin/logout/route.ts`
+- `src/app/api/admin/me/route.ts`
+- `src/app/admin/layout.tsx`
+- `src/app/admin/login/page.tsx`
+- `src/app/admin/page.tsx`
+- `src/components/admin/AdminLoginForm.tsx`
+- `src/components/admin/AdminDashboardClient.tsx`
 
-### Modified
-- `package.json`, `package-lock.json`
-- `next.config.ts`
-- `.env.example`
+### Modified (Phase 3)
+- `src/db/index.ts`, `src/db/helpers.ts` (exported `isDatabaseConfigured` and narrowed `insertAndGetId` generic typing)
+- `package.json` (`test:security` script)
+- `PROJECT_PROGRESS.md`
 
 ---
 
 ## 6. Database Schema & Migration Status
 
-- **Migration `001_initial_schema`:** Implemented with `up()` and `down()` rollback for `admin_users`, `admin_sessions`, `faqs`, `ipo_listings`, `testimonials`, `customer_leads`, `admin_activity_logs`, `site_settings`.
-- **Dialect DDL Verification:** Verified compilation of 18 UP and 8 DOWN statements on both PostgreSQL and MySQL adapters.
-- **Live Execution Note:** Live `db:migrate` / `db:seed` requires setting `DATABASE_URL` in `.env` with valid PostgreSQL or MySQL credentials.
+- **Migration `001_initial_schema`:** Implemented and DDL-verified for PostgreSQL & MySQL.
 
 ---
 
@@ -100,6 +100,7 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 |---|---|---|---|
 | Baseline TypeScript check | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
 | Phase 2 Dialect DDL & Config Verification | `npm run db:verify-dialects` | Passed (18 UP / 8 DOWN DDL compiled for PG & MySQL) | 2026-12-18 |
+| Phase 3 TypeScript & Security Unit Suite | `npx tsc --noEmit` + `npm run test:security` | Passed (exit code `0`) | 2026-12-18 |
 
 ---
 
@@ -109,11 +110,10 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 
 ---
 
-## 9. Exact Next Steps (Phase 3)
+## 9. Exact Next Steps (Phase 4)
 
-1. Build `src/lib/sanitize.ts` (Zod validation + input sanitization) and `src/lib/rate-limit.ts` (login rate limiting).
-2. Build `src/lib/auth.ts` (server-side DB-backed `HttpOnly` sessions, login/logout, `requireAdmin` guard).
-3. Build `src/lib/activity-log.ts` (shared audit helper for auth & CRUD logs).
-4. Create `/api/admin/login`, `/api/admin/logout`, `/api/admin/me`.
-5. Create `/admin/login` and protected `/admin` shell with modular navigation for FAQs, IPOs, Testimonials, Leads, Activity Logs, and Settings.
-6. Verify TypeScript, security checks, and commit Phase 3.
+1. Build FAQ repository (`src/db/repositories/faqs.ts`) with public + admin queries, ordering, publish toggle, and clean fallback if DB is not yet configured.
+2. Build public `GET /api/faqs` and protected admin CRUD `/api/admin/faqs` (`GET`, `POST`, `PATCH`, `DELETE`, reorder) with Zod validation, sanitization, and activity logging.
+3. Build `FaqManager` component inside `AdminDashboardClient`.
+4. Connect `/`, `/faqs`, and `/open-account` to real dynamic FAQs so admin edits immediately reflect on the frontend.
+5. Run TypeScript & FAQ verification tests, update `PROJECT_PROGRESS.md`, and commit Phase 4.
