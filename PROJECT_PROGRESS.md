@@ -23,7 +23,7 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 ## 2. Git & Environment State
 
 - **Git Branch:** `feature/dynamic-content-admin` (branched from `main` at `a761a9e`)
-- **Latest Verified Commit:** `62acd74` (`feat: implement multi-database architecture`) *(updating with Phase 3 commit)*
+- **Latest Verified Commit:** `de60f11` (`feat: add secure admin authentication`) *(updating with Phase 4 commit)*
 - **Runtime Environment:** Node `v22.19.0`, npm `10.9.3`
 - **Local Databases Detected:** PostgreSQL 18 (`postgresql-x64-18` running, `DATABASE_URL` not yet set in `.env`); MySQL CLI/service not installed locally.
 
@@ -34,8 +34,8 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 ### All Development Phases
 - [x] **Phase 1 – Project Analysis & Planning** (`264558f`)
 - [x] **Phase 2 – Database Architecture (MySQL & PostgreSQL Compatibility)** (`62acd74`)
-- [x] **Phase 3 – Admin Authentication & Security**
-- [ ] **Phase 4 – FAQ Management**
+- [x] **Phase 3 – Admin Authentication & Security** (`de60f11`)
+- [x] **Phase 4 – FAQ Management**
 - [ ] **Phase 5 – IPO Management**
 - [ ] **Phase 6 – Testimonials Management**
 - [ ] **Phase 7 – Lead Management & Email Notifications**
@@ -44,46 +44,38 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 - [ ] **Phase 10 – Final Testing & Documentation**
 
 ### Active / Pending Status
-- **Completed Phases:** Phases 1, 2, 3
-- **Currently Active Phase:** Phase 4 – FAQ Management
-- **Pending Phases:** Phases 4, 5, 6, 7, 8, 9, 10
+- **Completed Phases:** Phases 1, 2, 3, 4
+- **Currently Active Phase:** Phase 5 – IPO Management
+- **Pending Phases:** Phases 5, 6, 7, 8, 9, 10
 
 ---
 
 ## 4. Completed Features
 
-- **Phase 1:** Repository inspection, feature branch `feature/dynamic-content-admin`, `docs/IMPLEMENTATION_PLAN.md`, `PROJECT_PROGRESS.md`.
-- **Phase 2:** Multi-DB Kysely layer (`pg` + `mysql2`), dialect-safe up/down migrations, seed script, `.env.example`, `docs/DATABASE_GUIDE.md`.
-- **Phase 3:**
-  - Input sanitization & same-origin checks (`src/lib/sanitize.ts`).
-  - Sliding-window login rate limiting (`src/lib/rate-limit.ts`).
-  - Admin activity logging helper (`src/lib/activity-log.ts`).
-  - DB-backed `HttpOnly` session auth + `scrypt` verification (`src/lib/auth.ts`).
-  - Auth endpoints (`/api/admin/login`, `/api/admin/logout`, `/api/admin/me`).
-  - Protected `/admin` shell (`src/app/admin/page.tsx`, `src/app/admin/layout.tsx`) and `/admin/login` (`src/app/admin/login/page.tsx`).
+- **Phase 1–3:** Branch setup, multi-DB Kysely layer + migrations + seed, secure admin authentication (`scrypt`, DB sessions, rate limiting, activity logging, `/admin/login`, `/admin`).
+- **Phase 4 (FAQ Management):**
+  - FAQ repository (`src/db/repositories/faqs.ts`) with published/admin queries, display ordering, and fallback when DB is unconfigured.
+  - Public `GET /api/faqs` and protected admin CRUD `/api/admin/faqs` & `/api/admin/faqs/[id]` with Zod validation, sanitization, path revalidation, and activity logging.
+  - Admin `FaqManager` component (`src/components/admin/FaqManager.tsx`) with create, edit, delete, publish/unpublish, category filter, and reorder controls.
+  - Connected `/`, `/faqs`, and `/open-account` to real dynamic FAQs.
 
 ---
 
 ## 5. Files Created & Modified
 
-### Created (Phase 3)
-- `src/lib/sanitize.ts`
-- `src/lib/rate-limit.ts`
-- `src/lib/activity-log.ts`
-- `src/lib/auth.ts`
-- `src/lib/verify-security.ts`
-- `src/app/api/admin/login/route.ts`
-- `src/app/api/admin/logout/route.ts`
-- `src/app/api/admin/me/route.ts`
-- `src/app/admin/layout.tsx`
-- `src/app/admin/login/page.tsx`
-- `src/app/admin/page.tsx`
-- `src/components/admin/AdminLoginForm.tsx`
-- `src/components/admin/AdminDashboardClient.tsx`
+### Created (Phase 4)
+- `src/db/repositories/faqs.ts`
+- `src/app/api/faqs/route.ts`
+- `src/app/api/admin/faqs/route.ts`
+- `src/app/api/admin/faqs/[id]/route.ts`
+- `src/components/admin/FaqManager.tsx`
+- `src/components/FaqsPageClient.tsx`
 
-### Modified (Phase 3)
-- `src/db/index.ts`, `src/db/helpers.ts` (exported `isDatabaseConfigured` and narrowed `insertAndGetId` generic typing)
-- `package.json` (`test:security` script)
+### Modified (Phase 4)
+- `src/components/admin/AdminDashboardClient.tsx`
+- `src/app/faqs/page.tsx`
+- `src/app/page.tsx`
+- `src/app/open-account/page.tsx`
 - `PROJECT_PROGRESS.md`
 
 ---
@@ -100,20 +92,21 @@ Enhance the existing Three Arrows Legacy Next.js website without altering unrela
 |---|---|---|---|
 | Baseline TypeScript check | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
 | Phase 2 Dialect DDL & Config Verification | `npm run db:verify-dialects` | Passed (18 UP / 8 DOWN DDL compiled for PG & MySQL) | 2026-12-18 |
-| Phase 3 TypeScript & Security Unit Suite | `npx tsc --noEmit` + `npm run test:security` | Passed (exit code `0`) | 2026-12-18 |
+| Phase 3 Security & Auth Unit Suite | `npm run test:security` | Passed (exit code `0`) | 2026-12-18 |
+| Phase 4 TypeScript Verification | `npx tsc --noEmit` | Passed (exit code `0`) | 2026-12-18 |
 
 ---
 
 ## 8. Known Issues & Open Decisions
 
-- Live database integration testing awaits a configured `DATABASE_URL` in `.env` (PostgreSQL 18 is running locally; MySQL is not installed on this workstation).
+- Live database integration testing awaits a configured `DATABASE_URL` in `.env`.
 
 ---
 
-## 9. Exact Next Steps (Phase 4)
+## 9. Exact Next Steps (Phase 5)
 
-1. Build FAQ repository (`src/db/repositories/faqs.ts`) with public + admin queries, ordering, publish toggle, and clean fallback if DB is not yet configured.
-2. Build public `GET /api/faqs` and protected admin CRUD `/api/admin/faqs` (`GET`, `POST`, `PATCH`, `DELETE`, reorder) with Zod validation, sanitization, and activity logging.
-3. Build `FaqManager` component inside `AdminDashboardClient`.
-4. Connect `/`, `/faqs`, and `/open-account` to real dynamic FAQs so admin edits immediately reflect on the frontend.
-5. Run TypeScript & FAQ verification tests, update `PROJECT_PROGRESS.md`, and commit Phase 4.
+1. Build IPO repository (`src/db/repositories/ipos.ts`) with slug generation, published + visible filtering, status (`open`/`upcoming`/`closed`), ordering, and optional NSE feed augmentation.
+2. Build protected admin CRUD `/api/admin/ipos` and `/api/admin/ipos/[id]`, and integrate DB listings as primary source in `/api/ipo`.
+3. Build `IpoManager` component inside `AdminDashboardClient` with full add/edit/delete/publish/visibility/reorder controls.
+4. Connect `/` (`IpoSpotlight`) and `/ipo-centre` cleanly to synchronized DB IPOs.
+5. Verify TypeScript and commit Phase 5.

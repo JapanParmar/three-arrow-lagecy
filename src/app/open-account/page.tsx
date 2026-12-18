@@ -6,7 +6,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
 import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
-import { faqs } from "@/data/faqs";
+import { listPublishedFaqs } from "@/db/repositories/faqs";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Open Account",
@@ -14,8 +16,9 @@ export const metadata: Metadata = {
     "Open a Demat & Trading account with Three Arrow Legacy (Nuvama Wealth – Franchise Partner). View account types, KYC document checklist, and onboarding steps.",
 };
 
-export default function OpenAccountPage() {
-  const accountFaqs = faqs.filter((f) => f.category === "Account Opening & KYC");
+export default async function OpenAccountPage() {
+  const allFaqs = await listPublishedFaqs();
+  const accountFaqs = allFaqs.filter((f) => f.category === "Account Opening & KYC");
 
   return (
     <div className="bg-[#fff3e7]">

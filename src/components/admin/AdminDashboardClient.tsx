@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { FaqManager } from "./FaqManager";
 
 export type AdminTab = "faqs" | "ipos" | "testimonials" | "leads" | "logs" | "settings";
 
@@ -117,9 +118,13 @@ export function AdminDashboardClient({
 
       {/* Active Module Container */}
       <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 sm:p-8 shadow-[var(--shadow-xl)]">
-        <p className="text-sm text-[#41413f]">
-          Selected module: <strong className="text-[#030302]">{activeTab}</strong>
-        </p>
+        {activeTab === "faqs" ? (
+          <FaqManager />
+        ) : (
+          <p className="text-sm text-[#41413f]">
+            Selected module: <strong className="text-[#030302]">{activeTab}</strong>
+          </p>
+        )}
       </div>
     </div>
   );

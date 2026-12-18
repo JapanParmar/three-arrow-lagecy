@@ -38,10 +38,13 @@ import {
 } from "@/components/ScrapbookElements";
 import ClientFeedback from "@/components/ui/testimonial";
 import { siteConfig } from "@/config/siteConfig";
-import { faqs } from "@/data/faqs";
+import { listPublishedFaqs } from "@/db/repositories/faqs";
 
-export default function HomePage() {
-  const homeFaqs = faqs.slice(0, 5);
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const allFaqs = await listPublishedFaqs();
+  const homeFaqs = allFaqs.slice(0, 5);
 
   return (
     <div className="bg-[#fff3e7]">
