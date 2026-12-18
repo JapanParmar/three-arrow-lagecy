@@ -39,11 +39,15 @@ import {
 import ClientFeedback from "@/components/ui/testimonial";
 import { siteConfig } from "@/config/siteConfig";
 import { listPublishedFaqs } from "@/db/repositories/faqs";
+import { listPublishedTestimonials } from "@/db/repositories/testimonials";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const allFaqs = await listPublishedFaqs();
+  const [allFaqs, testimonials] = await Promise.all([
+    listPublishedFaqs(),
+    listPublishedTestimonials(),
+  ]);
   const homeFaqs = allFaqs.slice(0, 5);
 
   return (
@@ -549,7 +553,7 @@ export default async function HomePage() {
       </section>
 
       {/* 8B. CLIENT TESTIMONIALS BENTO GRID (TIMELINE BLUR REVEAL) */}
-      <ClientFeedback />
+      <ClientFeedback items={testimonials} />
 
       {/* 9. OUR ASSOCIATION WITH NUVAMA WEALTH */}
       <section className="py-12 md:py-24">

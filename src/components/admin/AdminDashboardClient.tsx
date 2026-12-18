@@ -15,6 +15,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FaqManager } from "./FaqManager";
 import { IpoManager } from "./IpoManager";
+import { TestimonialManager } from "./TestimonialManager";
 
 export type AdminTab = "faqs" | "ipos" | "testimonials" | "leads" | "logs" | "settings";
 
@@ -123,6 +124,8 @@ export function AdminDashboardClient({
           <FaqManager />
         ) : activeTab === "ipos" ? (
           <IpoManager />
+        ) : activeTab === "testimonials" ? (
+          <TestimonialManager />
         ) : (
           <p className="text-sm text-[#41413f]">
             Selected module: <strong className="text-[#030302]">{activeTab}</strong>
