@@ -6,6 +6,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { IpoRecord } from "@/app/api/ipo/route";
+import { ClipReveal } from "@/components/motion/ClipReveal";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { siteConfig } from "@/config/siteConfig";
 import { financialServices, type ServiceCategory } from "@/data/services";
 import { ServiceIcon } from "./ServiceIcon";
@@ -255,41 +258,42 @@ export function ServicesExplorerStage() {
           {filteredServices.map((service, idx) => (
             <motion.div
               key={service.slug}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -4 }}
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.38, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="h-full"
             >
-              <Link
-                href={`/services/${service.slug}`}
-                className="group h-full rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 flex flex-col justify-between shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] craft-transition"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div
-                      className={`w-11 h-11 rounded-[14px] ${categoryTint[service.category]} flex items-center justify-center text-[#030302]`}
-                    >
-                      <ServiceIcon name={service.iconName} className="w-5 h-5" />
+              <TiltCard maxTilt={5} cursorLabel="Explore ↗" className="rounded-[20px]">
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="group relative z-10 h-full rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 flex flex-col justify-between shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] craft-transition"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div
+                        className={`w-11 h-11 rounded-[14px] ${categoryTint[service.category]} flex items-center justify-center text-[#030302] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3`}
+                      >
+                        <ServiceIcon name={service.iconName} className="w-5 h-5" />
+                      </div>
+                      <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-[11px] font-medium text-[#41413f]">
+                        {service.shortTitle}
+                      </span>
                     </div>
-                    <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-[11px] font-medium text-[#41413f]">
-                      {service.shortTitle}
-                    </span>
+
+                    <h3 className="mt-5 text-[20px] font-bold text-[#030302] leading-snug">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#41413f]">
+                      {service.overview}
+                    </p>
                   </div>
 
-                  <h3 className="mt-5 text-[20px] font-bold text-[#030302] leading-snug">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#41413f]">
-                    {service.overview}
-                  </p>
-                </div>
-
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0087ff] group-hover:underline underline-offset-4">
-                  <span>Explore capability</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0087ff] group-hover:underline underline-offset-4">
+                    <span>Explore capability</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </TiltCard>
             </motion.div>
           ))}
         </motion.div>
@@ -379,13 +383,15 @@ export function FeaturedSolutionsTabs() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link
-                href={current.primaryHref}
-                className="inline-flex items-center gap-2 rounded-full bg-[#030302] text-[#ffffff] px-6 py-3.5 text-[15px] font-medium hover:bg-[#41413f] hover:shadow-[var(--shadow-md)] craft-transition"
-              >
-                <span>{current.primaryLabel}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <Magnetic strength={0.22}>
+                <Link
+                  href={current.primaryHref}
+                  className="tal-magnetic-btn group inline-flex items-center gap-2 rounded-full bg-[#030302] text-[#ffffff] px-6 py-3.5 text-[15px] font-medium hover:bg-[#41413f] hover:shadow-[var(--shadow-md)] craft-transition"
+                >
+                  <span className="relative z-10">{current.primaryLabel}</span>
+                  <ArrowRight className="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Magnetic>
               <Link
                 href={current.secondaryHref}
                 className="text-[15px] font-semibold text-[#0087ff] hover:underline underline-offset-4 craft-transition"
@@ -401,41 +407,50 @@ export function FeaturedSolutionsTabs() {
               aria-hidden="true"
               className={`hidden sm:block absolute -inset-2 rounded-[26px] ${current.swatch} bg-paper-dots rotate-1 transition-colors duration-300`}
             />
-            <div className="relative h-full rounded-[20px] bg-[#030302] text-[#ffffff] p-7 md:p-8 flex flex-col justify-between shadow-[var(--shadow-md)]">
-              <div>
+            <TiltCard
+              dark
+              maxTilt={4}
+              className="relative h-full rounded-[20px] bg-[#030302] text-[#ffffff] p-7 md:p-8 flex flex-col justify-between shadow-[var(--shadow-md)]"
+            >
+              <div className="relative z-10">
                 {current.image && (
-                  <div className="mb-5 overflow-hidden rounded-[14px] border border-[#ffffff]/15 bg-[#fff3e7]">
-                    <Image
-                      src={current.image.src}
-                      alt={current.image.alt}
-                      width={520}
-                      height={320}
-                      className="h-40 w-full object-cover"
-                    />
-                  </div>
+                  <ClipReveal variant="curtain-up" trigger="mount" className="mb-5 rounded-[14px]">
+                    <div className="overflow-hidden rounded-[14px] border border-[#ffffff]/15 bg-[#fff3e7]">
+                      <Image
+                        src={current.image.src}
+                        alt={current.image.alt}
+                        width={520}
+                        height={320}
+                        className="h-40 w-full object-cover"
+                      />
+                    </div>
+                  </ClipReveal>
                 )}
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#fde99b]">
                   Mandate Snapshot
                 </p>
 
                 <div className="mt-6 space-y-3">
-                  {current.metrics.map((m) => (
-                    <div
+                  {current.metrics.map((m, mIdx) => (
+                    <motion.div
                       key={m.label}
+                      initial={{ opacity: 0, x: 12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.32, delay: mIdx * 0.07, ease: [0.22, 1, 0.36, 1] }}
                       className="rounded-[14px] bg-[#ffffff] px-4 py-3.5 flex items-center justify-between gap-4"
                     >
                       <span className="text-sm text-[#41413f]">{m.label}</span>
                       <span className="text-sm font-bold text-[#030302]">{m.value}</span>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </div>
 
-              <p className="mt-8 text-xs leading-5 text-[#bebbba] pt-4 border-t border-[#ffffff]/15">
+              <p className="relative z-10 mt-8 text-xs leading-5 text-[#bebbba] pt-4 border-t border-[#ffffff]/15">
                 Facilitated through Three Arrows Legacy in association with Nuvama Wealth. Product
                 suitability depends on investor profile and regulatory eligibility.
               </p>
-            </div>
+            </TiltCard>
           </div>
         </motion.div>
       </AnimatePresence>
@@ -510,60 +525,66 @@ export function IpoSpotlight() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="p-6 md:p-7 flex flex-col justify-between hover:bg-[#fff3e7]/35 transition-colors"
+              className="h-full"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#41413f]">
-                    {ipo.category} • {ipo.exchange}
-                  </span>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase ${
-                      ipo.status === "open"
-                        ? "bg-[#9bd8a9]/55 text-[#030302]"
-                        : ipo.status === "upcoming"
-                        ? "bg-[#fde99b]/70 text-[#030302]"
-                        : "bg-[#efefef] text-[#41413f]"
-                    }`}
-                  >
-                    {ipo.status}
-                  </span>
+              <TiltCard
+                maxTilt={3.5}
+                cursorLabel="IPO ↗"
+                className="p-6 md:p-7 flex flex-col justify-between hover:bg-[#fff3e7]/35 transition-colors h-full"
+              >
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#41413f]">
+                      {ipo.category} • {ipo.exchange}
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase ${
+                        ipo.status === "open"
+                          ? "bg-[#9bd8a9]/55 text-[#030302]"
+                          : ipo.status === "upcoming"
+                          ? "bg-[#fde99b]/70 text-[#030302]"
+                          : "bg-[#efefef] text-[#41413f]"
+                      }`}
+                    >
+                      {ipo.status}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-lg font-bold text-[#030302]">{ipo.companyName}</h3>
+                  {ipo.summary && (
+                    <p className="mt-1 text-xs font-medium text-[#0087ff]">{ipo.summary}</p>
+                  )}
+                  <dl className="mt-4 space-y-2 text-sm">
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[#41413f]">Dates</dt>
+                      <dd className="font-semibold text-[#030302] text-right">
+                        {ipo.openDate} – {ipo.closeDate}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[#41413f]">Price Band</dt>
+                      <dd className="font-semibold text-[#030302] text-right">{ipo.priceBand}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[#41413f]">Issue Size</dt>
+                      <dd className="font-semibold text-[#030302] text-right">{ipo.issueSize}</dd>
+                    </div>
+                  </dl>
                 </div>
-                <h3 className="mt-3 text-lg font-bold text-[#030302]">{ipo.companyName}</h3>
-                {ipo.summary && (
-                  <p className="mt-1 text-xs font-medium text-[#0087ff]">{ipo.summary}</p>
-                )}
-                <dl className="mt-4 space-y-2 text-sm">
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[#41413f]">Dates</dt>
-                    <dd className="font-semibold text-[#030302] text-right">
-                      {ipo.openDate} – {ipo.closeDate}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[#41413f]">Price Band</dt>
-                    <dd className="font-semibold text-[#030302] text-right">{ipo.priceBand}</dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[#41413f]">Issue Size</dt>
-                    <dd className="font-semibold text-[#030302] text-right">{ipo.issueSize}</dd>
-                  </div>
-                </dl>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#efefef] flex items-center justify-between">
-                <Link
-                  href="/ipo-centre"
-                  className="text-sm font-semibold text-[#0087ff] hover:underline underline-offset-4"
-                >
-                  Details
-                </Link>
-                <Link
-                  href={`/contact?service=${encodeURIComponent(`IPO: ${ipo.companyName}`)}`}
-                  className="rounded-full bg-[#fde99b] px-4 py-1.5 text-xs font-semibold text-[#030302] hover:bg-[#9bd8a9] craft-transition"
-                >
-                  Apply / Enquire
-                </Link>
-              </div>
+                <div className="relative z-10 mt-6 pt-4 border-t border-[#efefef] flex items-center justify-between">
+                  <Link
+                    href="/ipo-centre"
+                    className="text-sm font-semibold text-[#0087ff] hover:underline underline-offset-4"
+                  >
+                    Details
+                  </Link>
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(`IPO: ${ipo.companyName}`)}`}
+                    className="rounded-full bg-[#fde99b] px-4 py-1.5 text-xs font-semibold text-[#030302] hover:bg-[#9bd8a9] craft-transition"
+                  >
+                    Apply / Enquire
+                  </Link>
+                </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

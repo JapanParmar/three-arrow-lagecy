@@ -10,6 +10,9 @@ import { HeroEntrance } from "@/components/MotionPrimitives";
 import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { HeroCanvasField } from "@/components/motion/HeroCanvasField";
+import { SplitText } from "@/components/motion/SplitText";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { financialServices, type ServiceCategory } from "@/data/services";
 
 const filterOptions: Array<"All" | ServiceCategory> = [
@@ -40,18 +43,22 @@ export default function ServicesPage() {
   return (
     <div className="bg-[#fff3e7]">
       {/* Header */}
-      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
-        <div className="craft-shell pb-14 md:pb-20">
+      <section className="relative bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <HeroCanvasField variant="sky" />
+        <div className="craft-shell pb-14 md:pb-20 relative z-10">
           <HeroEntrance delay={0}>
             <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
               Authorised Financial Services
             </span>
           </HeroEntrance>
-          <HeroEntrance delay={0.08}>
-            <h1 className="mt-4 craft-heading-lg text-[#030302] max-w-4xl">
-              {financialServices.length} integrated investment, protection &amp; wealth capabilities.
-            </h1>
-          </HeroEntrance>
+          <SplitText
+            as="h1"
+            text={`${financialServices.length} integrated investment, protection & wealth capabilities.`}
+            highlightWords={["investment,", "wealth"]}
+            trigger="mount"
+            delay={0.1}
+            className="mt-4 craft-heading-lg text-[#030302] max-w-4xl"
+          />
           <HeroEntrance delay={0.16}>
             <p className="mt-4 text-[18px] leading-relaxed text-[#41413f] max-w-2xl">
               Facilitated through Three Arrows Legacy in association with Nuvama Wealth—spanning
@@ -110,15 +117,22 @@ export default function ServicesPage() {
             className="craft-shell grid grid-cols-1 md:grid-cols-2 gap-6"
           >
             {visibleServices.map((service, idx) => (
-              <motion.article
+              <motion.div
                 key={service.slug}
-                id={service.id}
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -4 }}
-                className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-8 flex flex-col justify-between shadow-[var(--shadow-xl)] craft-transition"
+                className="h-full"
               >
+                <TiltCard
+                  maxTilt={3.5}
+                  cursorLabel="Explore ↗"
+                  className="h-full rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] shadow-[var(--shadow-xl)] craft-transition"
+                >
+                  <article
+                    id={service.id}
+                    className="relative z-10 h-full p-7 md:p-8 flex flex-col justify-between"
+                  >
               <div>
                 <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#efefef]">
                   <div className="flex items-center gap-3.5">
@@ -200,7 +214,9 @@ export default function ServicesPage() {
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </motion.article>
+                  </article>
+                </TiltCard>
+              </motion.div>
           ))}
           </motion.div>
         </AnimatePresence>

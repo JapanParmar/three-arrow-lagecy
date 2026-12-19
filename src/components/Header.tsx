@@ -3,6 +3,7 @@
 import { MessageSquare } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Magnetic } from "@/components/motion/Magnetic";
 import Navbar2, { type MegaMenu, type NavbarItem } from "@/components/ui/navbar2";
 import { AdvisorDrawer } from "./AdvisorDrawer";
 import { BrandMark } from "./BrandMark";
@@ -145,14 +146,16 @@ export function Header() {
         activePath={pathname}
         showLanguageSwitcher={false}
         secondaryActionSlot={
-          <button
-            type="button"
-            onClick={() => setAdvisorOpen(true)}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#e1e1e1] bg-[#f7f7f7] px-3.5 py-2 text-[13px] font-semibold text-[#030302] craft-transition hover:bg-[#efefef] cursor-pointer whitespace-nowrap"
-          >
-            <MessageSquare className="w-3.5 h-3.5 text-[#0087ff]" aria-hidden="true" />
-            <span>Advisor Desk</span>
-          </button>
+          <Magnetic strength={0.18}>
+            <button
+              type="button"
+              onClick={() => setAdvisorOpen(true)}
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#e1e1e1] bg-[#f7f7f7] px-3.5 py-2 text-[13px] font-semibold text-[#030302] craft-transition hover:bg-[#fde99b]/55 cursor-pointer whitespace-nowrap"
+            >
+              <MessageSquare className="w-3.5 h-3.5 text-[#0087ff]" aria-hidden="true" />
+              <span>Advisor Desk</span>
+            </button>
+          </Magnetic>
         }
         mobileExtraActionSlot={
           <button

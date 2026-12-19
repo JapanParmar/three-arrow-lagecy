@@ -1,10 +1,14 @@
 "use client";
 
+import confetti from "canvas-confetti";
 import { CheckCircle2, Loader2 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { financialServices } from "@/data/services";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -88,6 +92,15 @@ export function ContactForm() {
       setEmail("");
       setMessage("");
       setConsent(false);
+      if (!prefersReducedMotion() && typeof window !== "undefined") {
+        confetti({
+          particleCount: 42,
+          spread: 65,
+          origin: { y: 0.65 },
+          colors: ["#9bd8a9", "#fde99b", "#0087ff", "#9ed4ef"],
+          disableForReducedMotion: true,
+        });
+      }
     } catch {
       setServerError("Network error submitting your enquiry. Please try again.");
     } finally {
@@ -96,31 +109,42 @@ export function ContactForm() {
   }
 
   const inputClass =
-    "w-full rounded-[14px] px-4 py-3 bg-[#f7f7f7] border border-[#e1e1e1] text-[#030302] text-base placeholder:text-[#bebbba] focus:bg-[#ffffff] focus:border-[#030302] focus:outline-none craft-transition";
+    "w-full rounded-[14px] px-4 py-3 bg-[#f7f7f7] border border-[#e1e1e1] text-[#030302] text-base placeholder:text-[#bebbba] focus:bg-[#ffffff] focus:border-[#030302] focus:shadow-[0_0_0_4px_rgba(253,233,155,0.45)] focus:outline-none craft-transition";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      {successMessage && (
-        <div
-          role="status"
-          className="rounded-[16px] bg-[#9bd8a9]/35 border border-[#9bd8a9] p-4 text-sm text-[#030302] flex items-start gap-3"
-        >
-          <CheckCircle2 className="w-5 h-5 text-[#030302] shrink-0 mt-0.5" />
-          <div>
-            <p className="font-bold">Enquiry Submitted</p>
-            <p className="mt-1 text-[#41413f]">{successMessage}</p>
-          </div>
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        {successMessage && (
+          <motion.div
+            key="success"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6 }}
+            role="status"
+            className="rounded-[16px] bg-[#9bd8a9]/35 border border-[#9bd8a9] p-4 text-sm text-[#030302] flex items-start gap-3"
+          >
+            <CheckCircle2 className="w-5 h-5 text-[#030302] shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold">Enquiry Submitted</p>
+              <p className="mt-1 text-[#41413f]">{successMessage}</p>
+            </div>
+          </motion.div>
+        )}
 
-      {serverError && (
-        <div
-          role="alert"
-          className="rounded-[14px] border border-[#ff4500]/50 bg-[#ff4500]/10 p-3.5 text-sm text-[#ff4500] font-medium"
-        >
-          {serverError}
-        </div>
-      )}
+        {serverError && (
+          <motion.div
+            key="error"
+            initial={{ opacity: 0, x: -6 }}
+            animate={{ opacity: 1, x: [0, -5, 5, -3, 3, 0] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            role="alert"
+            className="rounded-[14px] border border-[#ff4500]/50 bg-[#ff4500]/10 p-3.5 text-sm text-[#ff4500] font-medium"
+          >
+            {serverError}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div>
         <label htmlFor="contact-name" className="block text-sm font-medium text-[#030302] mb-1.5">
@@ -255,20 +279,22 @@ export function ContactForm() {
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="w-full rounded-full py-3.5 px-6 bg-[#030302] text-[#ffffff] font-medium text-base hover:bg-[#41413f] hover:shadow-[var(--shadow-md)] craft-transition cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2"
-      >
-        {submitting ? (
-          <>
-            <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Submitting Enquiry...</span>
-          </>
-        ) : (
-          <span>Send Advisory Enquiry →</span>
-        )}
-      </button>
+      <Magnetic strength={0.14} className="w-full" cursorLabel="Send →">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="tal-magnetic-btn w-full rounded-full py-3.5 px-6 bg-[#030302] text-[#ffffff] font-medium text-base hover:bg-[#41413f] hover:shadow-[var(--shadow-md)] active:scale-[0.99] craft-transition cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin relative z-10" />
+              <span className="relative z-10">Submitting Enquiry...</span>
+            </>
+          ) : (
+            <span className="relative z-10">Send Advisory Enquiry →</span>
+          )}
+        </button>
+      </Magnetic>
     </form>
   );
 }

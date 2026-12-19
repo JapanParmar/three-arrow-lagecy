@@ -1,13 +1,18 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
+import { prefersReducedMotion, registerGsap } from "@/lib/motion";
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    registerGsap();
+
+    if (prefersReducedMotion()) return;
 
     const lenis = new Lenis({
       lerp: 0.085,
@@ -17,15 +22,17 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       anchors: true,
     });
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
     };
-    rafId = window.requestAnimationFrame(raf);
+
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);

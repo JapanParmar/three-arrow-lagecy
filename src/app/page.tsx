@@ -26,7 +26,6 @@ import {
   FloatingAmbient,
   HeroEntrance,
   HeroParallaxStage,
-  ParallaxLayer,
   StaggerGroup,
   StaggerItem,
 } from "@/components/MotionPrimitives";
@@ -36,6 +35,16 @@ import {
   PaperTape,
   TornPaperEdge,
 } from "@/components/ScrapbookElements";
+import { ClipReveal } from "@/components/motion/ClipReveal";
+import { HeroCanvasField } from "@/components/motion/HeroCanvasField";
+import { Magnetic } from "@/components/motion/Magnetic";
+import {
+  MethodologyTrack,
+  PillarParallaxDeck,
+  ScrubbedQuote,
+} from "@/components/motion/ScrollNarrative";
+import { SplitText } from "@/components/motion/SplitText";
+import { TiltCard } from "@/components/motion/TiltCard";
 import ClientFeedback from "@/components/ui/testimonial";
 import { siteConfig } from "@/config/siteConfig";
 import { faqs } from "@/data/faqs";
@@ -45,13 +54,14 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#fff3e7]">
-      {/* 1. FULL-BLEED SKY HERO WITH SCRAPBOOK COLLAGE */}
+      {/* 1. FULL-BLEED SKY HERO WITH INTERACTIVE VECTOR FIELD & SCRAPBOOK COLLAGE */}
       <section className="relative bg-craft-hero pt-24 sm:pt-28 md:pt-32 overflow-hidden">
+        <HeroCanvasField variant="sky" />
         <AmbientHeroOrbs />
         <div className="craft-shell pb-12 sm:pb-16 md:pb-24 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             {/* Soft Paper Badge + Three Arrows Logo Crest */}
-            <HeroEntrance delay={0}>
+            <HeroEntrance delay={0.05}>
               <div className="inline-flex items-center gap-2.5 rounded-full bg-[#ffffff]/90 backdrop-blur-xs border border-[#e1e1e1] px-4 py-1.5 shadow-[var(--shadow-subtle)]">
                 <Image
                   src="/images/three-arrows-mark.png"
@@ -66,61 +76,75 @@ export default function HomePage() {
               </div>
             </HeroEntrance>
 
-            {/* Required Hero Headline in UntitledSerifFont (Lora) */}
-            <HeroEntrance delay={0.08}>
-              <h1 className="mt-7 craft-display text-[#030302]">
-                {siteConfig.brand.heroHeadline}
-              </h1>
-            </HeroEntrance>
+            {/* Kinetic Split-Text Hero Headline in UntitledSerifFont (Lora) */}
+            <SplitText
+              as="h1"
+              text={siteConfig.brand.heroHeadline}
+              mode="words"
+              trigger="mount"
+              delay={0.14}
+              stagger={0.065}
+              highlightWords={["Wealth.", "Legacy."]}
+              highlightClassName="italic text-[#030302]"
+              className="mt-7 craft-display text-[#030302]"
+            />
 
-            {/* Required Supporting Text */}
-            <HeroEntrance delay={0.16}>
+            {/* Supporting Copy */}
+            <HeroEntrance delay={0.28}>
               <p className="mt-6 max-w-2xl mx-auto text-[17px] sm:text-[19px] leading-relaxed text-[#41413f]">
                 {siteConfig.brand.heroSupportingText}
               </p>
             </HeroEntrance>
 
-            {/* Primary Pill + Ghost Rounded Button */}
-            <HeroEntrance delay={0.24}>
+            {/* Magnetic Primary Pill + Ghost Rounded Button */}
+            <HeroEntrance delay={0.36}>
               <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
                 <DematActionButton
                   label="Open Demat Account"
                   variant="pill"
+                  celebrate
                   className="px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base w-full sm:w-auto"
                 />
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#ffffff]/80 backdrop-blur-xs px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base font-medium text-[#030302] hover:bg-[#ffffff] hover:shadow-[var(--shadow-md)] craft-transition w-full sm:w-auto"
-                >
-                  <span>Talk to an Advisor</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
+                <Magnetic strength={0.22} cursorLabel="Chat →">
+                  <Link
+                    href="/contact"
+                    className="tal-magnetic-btn group inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#ffffff]/85 backdrop-blur-xs px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base font-medium text-[#030302] hover:bg-[#ffffff] hover:shadow-[var(--shadow-md)] craft-transition w-full sm:w-auto"
+                  >
+                    <span className="relative z-10">Talk to an Advisor</span>
+                    <ArrowRight
+                      className="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </Magnetic>
               </div>
             </HeroEntrance>
 
             {/* Quick Phone Callback Bar */}
-            <HeroEntrance delay={0.3}>
+            <HeroEntrance delay={0.42}>
               <HeroPhoneCallback />
             </HeroEntrance>
 
             {/* Utility Notes */}
-            <HeroEntrance delay={0.35}>
+            <HeroEntrance delay={0.48}>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <span className="rounded-full bg-[#fde99b] px-4 py-1.5 text-xs font-semibold text-[#030302] shadow-[var(--shadow-subtle)]">
                   {siteConfig.brand.tagline}
                 </span>
-                <Link
-                  href="/ipo-centre"
-                  className="rounded-full bg-[#ffffff]/80 border border-[#e1e1e1] px-4 py-1.5 text-xs font-semibold text-[#0087ff] hover:bg-[#ffffff] craft-transition"
-                >
-                  Explore IPO Centre →
-                </Link>
+                <Magnetic strength={0.18}>
+                  <Link
+                    href="/ipo-centre"
+                    className="rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-4 py-1.5 text-xs font-semibold text-[#0087ff] hover:bg-[#ffffff] hover:shadow-[var(--shadow-subtle)] craft-transition"
+                  >
+                    Explore IPO Centre →
+                  </Link>
+                </Magnetic>
               </div>
             </HeroEntrance>
           </div>
 
-          {/* Floating Scrapbook Journal Collage Card */}
-          <HeroEntrance delay={0.36} y={32}>
+          {/* Floating 3D Perspective Scrapbook Journal Collage Card */}
+          <HeroEntrance delay={0.5} y={34}>
             <HeroParallaxStage className="mt-14 md:mt-16 relative max-w-5xl mx-auto">
               <FloatingAmbient
                 duration={6}
@@ -137,8 +161,12 @@ export default function HomePage() {
                 <CollageSwatch color="marigold" className="w-full h-full" />
               </FloatingAmbient>
 
-              <div className="relative rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] shadow-[var(--shadow-xl)] overflow-hidden">
-                <div className="flex items-center justify-between px-6 py-3.5 border-b border-[#efefef] bg-[#f7f7f7]/80">
+              <TiltCard
+                maxTilt={2.5}
+                glare
+                className="relative rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] shadow-[var(--shadow-xl)] overflow-hidden"
+              >
+                <div className="relative z-10 flex items-center justify-between px-6 py-3.5 border-b border-[#efefef] bg-[#f7f7f7]/80">
                   <div className="flex items-center gap-2.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#ff4500]/75" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#fde99b]" />
@@ -152,7 +180,7 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#efefef]">
+                <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#efefef]">
                   {[
                     {
                       badge: "01 / Primary Identity",
@@ -173,7 +201,10 @@ export default function HomePage() {
                       copy: "Transparent fee schedules, strict SEBI compliance alignment, and documented investor rights.",
                     },
                   ].map((item) => (
-                    <div key={item.badge} className="p-6 md:p-7">
+                    <div
+                      key={item.badge}
+                      className="p-6 md:p-7 hover:bg-[#fff3e7]/40 transition-colors duration-300"
+                    >
                       <span
                         className={`inline-block rounded-full ${item.tint} px-3 py-1 text-[11px] font-semibold text-[#030302]`}
                       >
@@ -186,7 +217,7 @@ export default function HomePage() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </TiltCard>
             </HeroParallaxStage>
           </HeroEntrance>
         </div>
@@ -232,19 +263,19 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 3. LIVE MARKET OVERVIEW */}
+      {/* 3. LIVE MARKET OVERVIEW (Paper-Unfold Clip Reveal) */}
       <section className="py-16 md:py-24">
-        <Reveal>
+        <ClipReveal variant="paper-unfold">
           <MarketTicker />
-        </Reveal>
+        </ClipReveal>
       </section>
 
-      {/* 4. BRAND STORY + 5-COLUMN FEATURE STRIP + 3 COLLAGE PILLARS */}
+      {/* 4. BRAND STORY + 6-COLUMN FEATURE STRIP + 3 COLLAGE PILLARS */}
       <section className="py-16 md:py-24">
         <div className="craft-shell">
-          <Reveal blur>
-            <div className="max-w-3xl mx-auto text-center">
-              <div className="mx-auto mb-5 w-28 h-28 rounded-[24px] bg-[#ffffff] border border-[#e1e1e1] p-3 shadow-[var(--shadow-md)] flex items-center justify-center">
+          <div className="max-w-3xl mx-auto text-center">
+            <ClipReveal variant="iris" className="mx-auto mb-5 w-28 h-28 rounded-[24px]">
+              <div className="w-28 h-28 rounded-[24px] bg-[#ffffff] border border-[#e1e1e1] p-3 shadow-[var(--shadow-md)] flex items-center justify-center">
                 <Image
                   src="/images/three-arrows-logo.png"
                   alt="Three Arrows Legacy — Three Directions. One Vision."
@@ -253,12 +284,19 @@ export default function HomePage() {
                   className="w-full h-full object-contain"
                 />
               </div>
+            </ClipReveal>
+            <Reveal>
               <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 About Three Arrows Legacy
               </span>
-              <h2 className="mt-4 craft-heading text-[#030302]">
-                Personalised wealth discipline, built for generational continuity.
-              </h2>
+            </Reveal>
+            <SplitText
+              as="h2"
+              text="Personalised wealth discipline, built for generational continuity."
+              highlightWords={["generational", "continuity."]}
+              className="mt-4 craft-heading text-[#030302]"
+            />
+            <Reveal delayMs={100}>
               <p className="mt-5 text-[17px] leading-relaxed text-[#41413f]">
                 As an independent franchise partner associated with Nuvama Wealth, Three Arrows
                 Legacy bridges institutional-grade capital market access with patient,
@@ -270,8 +308,8 @@ export default function HomePage() {
               >
                 Read our story →
               </Link>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {/* 6-Column Clean Icon & Label Grid */}
           <StaggerGroup className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -316,26 +354,28 @@ export default function HomePage() {
               const Icon = item.icon;
               return (
                 <StaggerItem key={item.label} hoverLift>
-                  <Link
-                    href={item.href}
-                    className="group rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-5 flex flex-col items-center text-center shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] craft-transition h-full"
-                  >
-                    <div
-                      className={`w-12 h-12 rounded-[14px] ${item.bg} flex items-center justify-center text-[#030302] transition-transform duration-300 group-hover:scale-110`}
+                  <TiltCard maxTilt={6} cursorLabel="View" className="rounded-[20px]">
+                    <Link
+                      href={item.href}
+                      className="group relative z-10 rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-5 flex flex-col items-center text-center shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] craft-transition h-full"
                     >
-                      <Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
-                    </div>
-                    <span className="mt-3 text-[16px] font-medium text-[#030302] group-hover:text-[#0087ff] craft-transition">
-                      {item.label}
-                    </span>
-                  </Link>
+                      <div
+                        className={`w-12 h-12 rounded-[14px] ${item.bg} flex items-center justify-center text-[#030302] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
+                      >
+                        <Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
+                      </div>
+                      <span className="mt-3 text-[16px] font-medium text-[#030302] group-hover:text-[#0087ff] craft-transition">
+                        {item.label}
+                      </span>
+                    </Link>
+                  </TiltCard>
                 </StaggerItem>
               );
             })}
           </StaggerGroup>
 
-          {/* 3 Collage Jump Cards */}
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7">
+          {/* 3 Collage Jump Cards with GSAP Differential Scroll Parallax & Fanning Swatches */}
+          <PillarParallaxDeck className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7">
             {[
               {
                 tag: "Pillar 01",
@@ -367,23 +407,25 @@ export default function HomePage() {
                 href: "/services/corporate-fixed-deposits",
                 cta: "Explore Protection & FDs",
               },
-            ].map((card, i) => (
-              <Reveal key={card.tag} delayMs={i * 95}>
-                <ParallaxLayer offset={i === 1 ? 26 : 14} className="relative h-full pt-3">
-                  <CollageSwatch
-                    color={card.swatch}
-                    className="absolute inset-x-3 top-5 bottom-0 -rotate-1 opacity-75"
-                  />
+            ].map((card) => (
+              <div key={card.tag} data-pillar-card className="relative h-full pt-3">
+                <div
+                  data-pillar-swatch
+                  className="pointer-events-none absolute inset-x-3 top-5 bottom-0 opacity-75"
+                >
+                  <CollageSwatch color={card.swatch} className="w-full h-full" />
+                </div>
+                <TiltCard maxTilt={4.5} cursorLabel="Explore ↗" className="rounded-[24px]">
                   <Link
                     href={card.href}
-                    className="group relative flex flex-col justify-between h-full rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-xl)] hover:-translate-y-1.5 hover:shadow-2xl craft-transition"
+                    className="group relative z-10 flex flex-col justify-between h-full rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-xl)] hover:shadow-2xl craft-transition"
                   >
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="rounded-full bg-[#f7f7f7] border border-[#e1e1e1] px-3 py-1 text-xs font-semibold text-[#030302]">
                           {card.tag}
                         </span>
-                        <PaperTape color={card.tape} className="-rotate-3" />
+                        <PaperTape color={card.tape} className="-rotate-3 group-hover:rotate-0 transition-transform duration-300" />
                       </div>
                       <h3 className="mt-5 text-[21px] font-bold text-[#030302]">{card.title}</h3>
                       <p className="mt-2.5 text-[15px] leading-relaxed text-[#41413f]">
@@ -392,29 +434,32 @@ export default function HomePage() {
                     </div>
                     <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0087ff] group-hover:underline underline-offset-4">
                       <span>{card.cta}</span>
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1.5" />
                     </span>
                   </Link>
-                </ParallaxLayer>
-              </Reveal>
+                </TiltCard>
+              </div>
             ))}
-          </div>
+          </PillarParallaxDeck>
         </div>
       </section>
 
       {/* 5. FINANCIAL SERVICES OVERVIEW (18 Authorised Services Explorer) */}
       <section className="py-16 md:py-24">
         <div className="craft-shell">
-          <Reveal>
-            <div className="max-w-3xl mb-10">
+          <div className="max-w-3xl mb-10">
+            <Reveal>
               <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 Financial Services Overview
               </span>
-              <h2 className="mt-3 craft-heading text-[#030302]">
-                Every core wealth capability under one trusted roof.
-              </h2>
-            </div>
-          </Reveal>
+            </Reveal>
+            <SplitText
+              as="h2"
+              text="Every core wealth capability under one trusted roof."
+              highlightWords={["trusted", "roof."]}
+              className="mt-3 craft-heading text-[#030302]"
+            />
+          </div>
           <Reveal delayMs={80}>
             <ServicesExplorerStage />
           </Reveal>
@@ -424,26 +469,29 @@ export default function HomePage() {
       {/* 6. FEATURED INVESTMENT SOLUTIONS */}
       <section className="py-16 md:py-24">
         <div className="craft-shell">
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <Reveal>
                 <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
                   Featured Investment Solutions
                 </span>
-                <h2 className="mt-3 craft-heading text-[#030302]">
-                  Tailored strategies across market cycles.
-                </h2>
-              </div>
-              {false && (
-                <Link
-                  href="/pricing"
-                  className="text-sm font-semibold text-[#0087ff] hover:underline underline-offset-4 shrink-0"
-                >
-                  View Pricing &amp; Brokerage →
-                </Link>
-              )}
+              </Reveal>
+              <SplitText
+                as="h2"
+                text="Tailored strategies across market cycles."
+                highlightWords={["market", "cycles."]}
+                className="mt-3 craft-heading text-[#030302]"
+              />
             </div>
-          </Reveal>
+            {false && (
+              <Link
+                href="/pricing"
+                className="text-sm font-semibold text-[#0087ff] hover:underline underline-offset-4 shrink-0"
+              >
+                View Pricing &amp; Brokerage →
+              </Link>
+            )}
+          </div>
           <Reveal delayMs={80}>
             <FeaturedSolutionsTabs />
           </Reveal>
@@ -453,25 +501,28 @@ export default function HomePage() {
       {/* 7. IPO SPOTLIGHT */}
       <section className="py-16 md:py-24">
         <div className="craft-shell">
-          <Reveal>
+          <ClipReveal variant="curtain-up">
             <IpoSpotlight />
-          </Reveal>
+          </ClipReveal>
         </div>
       </section>
 
-      {/* 8. WHY CHOOSE THREE ARROWS LEGACY + EDITORIAL QUOTE */}
+      {/* 8. WHY CHOOSE THREE ARROWS LEGACY + SCROLL-SCRUBBED EDITORIAL QUOTE */}
       <section className="py-16 md:py-24">
         <div className="craft-shell">
-          <Reveal>
-            <div className="max-w-3xl mx-auto text-center mb-12">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <Reveal>
               <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 Why Three Arrows Legacy
               </span>
-              <h2 className="mt-3 craft-heading text-[#030302]">
-                Built on clarity, discipline, and enduring accountability.
-              </h2>
-            </div>
-          </Reveal>
+            </Reveal>
+            <SplitText
+              as="h2"
+              text="Built on clarity, discipline, and enduring accountability."
+              highlightWords={["clarity,", "discipline,"]}
+              className="mt-3 craft-heading text-[#030302]"
+            />
+          </div>
 
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
@@ -502,65 +553,72 @@ export default function HomePage() {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <StaggerItem
-                  key={item.title}
-                  hoverLift
-                  className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] craft-transition"
-                >
-                  <div
-                    className={`w-11 h-11 rounded-[14px] ${item.bg} flex items-center justify-center text-[#030302]`}
+                <StaggerItem key={item.title} className="h-full">
+                  <TiltCard
+                    maxTilt={5}
+                    className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] craft-transition h-full"
                   >
-                    <Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-[#030302]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#41413f]">{item.desc}</p>
+                    <div className="relative z-10">
+                      <div
+                        className={`w-11 h-11 rounded-[14px] ${item.bg} flex items-center justify-center text-[#030302]`}
+                      >
+                        <Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-5 text-lg font-bold text-[#030302]">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-[#41413f]">{item.desc}</p>
+                    </div>
+                  </TiltCard>
                 </StaggerItem>
               );
             })}
           </StaggerGroup>
 
-          {/* Literary Serif Editorial Statement */}
-          <Reveal delayMs={100}>
-            <div className="mt-12 sm:mt-14 max-w-4xl mx-auto rounded-[20px] sm:rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 sm:p-8 md:p-12 shadow-[var(--shadow-xl)] text-center relative">
-              <PaperTape color="marigold" className="mb-4" />
-              <blockquote className="font-serif-display italic text-[20px] sm:text-[28px] md:text-[30px] leading-[1.35] tracking-[-0.02em] text-[#030302]">
-                &ldquo;{siteConfig.brand.heroSupportingText}&rdquo;
-              </blockquote>
-              <div className="mt-6 inline-flex items-center gap-3">
-                <span className="w-9 h-9 rounded-full bg-[#ffffff] border border-[#e1e1e1] p-1 flex items-center justify-center shadow-xs">
-                  <Image
-                    src="/images/three-arrows-mark.png"
-                    alt="Three Arrows Legacy"
-                    width={28}
-                    height={28}
-                    className="w-full h-full object-contain"
-                  />
-                </span>
-                <span className="text-sm font-medium text-[#41413f]">
-                  Three Arrows Legacy • {siteConfig.brand.partnerAssociation}
-                </span>
-              </div>
+          {/* Scroll-Scrubbed Literary Serif Editorial Statement */}
+          <div className="mt-12 sm:mt-14 max-w-4xl mx-auto rounded-[20px] sm:rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 sm:p-8 md:p-12 shadow-[var(--shadow-xl)] text-center relative">
+            <PaperTape color="marigold" className="mb-4" />
+            <ScrubbedQuote
+              text={siteConfig.brand.heroSupportingText}
+              className="font-serif-display italic text-[20px] sm:text-[28px] md:text-[30px] leading-[1.35] tracking-[-0.02em] text-[#030302]"
+            />
+            <div className="mt-6 inline-flex items-center gap-3">
+              <span className="w-9 h-9 rounded-full bg-[#ffffff] border border-[#e1e1e1] p-1 flex items-center justify-center shadow-xs">
+                <Image
+                  src="/images/three-arrows-mark.png"
+                  alt="Three Arrows Legacy"
+                  width={28}
+                  height={28}
+                  className="w-full h-full object-contain"
+                />
+              </span>
+              <span className="text-sm font-medium text-[#41413f]">
+                Three Arrows Legacy • {siteConfig.brand.partnerAssociation}
+              </span>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 8B. CLIENT TESTIMONIALS BENTO GRID (TIMELINE BLUR REVEAL) */}
+      {/* 8B. CLIENT TESTIMONIALS BENTO GRID (3D TILT + BLUR REVEAL) */}
       <ClientFeedback />
 
-      {/* 9. OUR ASSOCIATION WITH NUVAMA WEALTH */}
+      {/* 9. OUR ASSOCIATION WITH NUVAMA WEALTH (DARK CANVAS WITH VECTOR TRAJECTORIES) */}
       <section className="py-12 md:py-24">
         <div className="craft-shell">
-          <Reveal>
+          <ClipReveal variant="curtain-up">
             <div className="relative rounded-[20px] sm:rounded-[24px] bg-[#030302] text-[#ffffff] p-5 sm:p-8 md:p-12 shadow-[var(--shadow-xl)] overflow-hidden">
+              <HeroCanvasField variant="dark" />
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center relative z-10">
                 <div className="lg:col-span-7">
                   <span className="inline-block rounded-full bg-[#9bd8a9]/20 border border-[#9bd8a9]/40 px-3.5 py-1 text-xs font-semibold text-[#9bd8a9]">
                     Strategic Franchise Association
                   </span>
-                  <h2 className="mt-4 craft-heading text-[#ffffff]">
-                    Our Association with Nuvama Wealth
-                  </h2>
+                  <SplitText
+                    as="h2"
+                    text="Our Association with Nuvama Wealth"
+                    highlightWords={["Nuvama", "Wealth"]}
+                    highlightClassName="italic text-[#fde99b]"
+                    className="mt-4 craft-heading text-[#ffffff]"
+                  />
                   <p className="mt-4 sm:mt-5 text-[15px] sm:text-[16px] leading-relaxed text-[#bebbba] max-w-2xl">
                     Three Arrows Legacy operates as an associated franchise partner of Nuvama
                     Wealth. This structure gives our clients the best of two worlds: Nuvama
@@ -569,13 +627,15 @@ export default function HomePage() {
                     advisory.
                   </p>
                   <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
-                    <Link
-                      href="/about"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fde99b] text-[#030302] px-6 py-3.5 text-sm font-semibold hover:bg-[#9bd8a9] craft-transition w-full sm:w-auto"
-                    >
-                      <span>Understand Our Partnership</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <Magnetic strength={0.22} cursorLabel="About ↗">
+                      <Link
+                        href="/about"
+                        className="tal-magnetic-btn group inline-flex items-center justify-center gap-2 rounded-full bg-[#fde99b] text-[#030302] px-6 py-3.5 text-sm font-semibold hover:bg-[#9bd8a9] craft-transition w-full sm:w-auto"
+                      >
+                        <span className="relative z-10">Understand Our Partnership</span>
+                        <ArrowRight className="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </Magnetic>
                     <Link
                       href="/regulatory"
                       className="inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#ffffff]/25 text-[#ffffff] px-6 py-3.5 text-sm font-medium hover:bg-[#ffffff]/10 craft-transition w-full sm:w-auto"
@@ -603,45 +663,55 @@ export default function HomePage() {
                       text: "Three Arrows Legacy is an independent franchise partner website and not the official corporate website of Nuvama Wealth.",
                     },
                   ].map((block) => (
-                    <StaggerItem
-                      key={block.role}
-                      className="rounded-[16px] border border-[#ffffff]/15 bg-[#41413f]/25 p-5 flex items-start gap-3.5"
-                    >
-                      <Building
-                        className={`w-4 h-4 ${block.badgeColor} shrink-0 mt-1`}
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className={`text-xs font-semibold uppercase tracking-wide ${block.badgeColor}`}>
-                          {block.role}
-                        </p>
-                        <p className="mt-1.5 text-sm leading-6 text-[#ffffff]/85">{block.text}</p>
-                      </div>
+                    <StaggerItem key={block.role}>
+                      <TiltCard
+                        dark
+                        maxTilt={4}
+                        className="rounded-[16px] border border-[#ffffff]/15 bg-[#41413f]/30 backdrop-blur-xs p-5 flex items-start gap-3.5"
+                      >
+                        <Building
+                          className={`w-4 h-4 ${block.badgeColor} shrink-0 mt-1 relative z-10`}
+                          aria-hidden="true"
+                        />
+                        <div className="relative z-10">
+                          <p
+                            className={`text-xs font-semibold uppercase tracking-wide ${block.badgeColor}`}
+                          >
+                            {block.role}
+                          </p>
+                          <p className="mt-1.5 text-sm leading-6 text-[#ffffff]/85">
+                            {block.text}
+                          </p>
+                        </div>
+                      </TiltCard>
                     </StaggerItem>
                   ))}
                 </StaggerGroup>
               </div>
             </div>
-          </Reveal>
+          </ClipReveal>
         </div>
       </section>
 
-      {/* 10. HOW IT WORKS */}
+      {/* 10. HOW IT WORKS (GSAP SCROLL-SCRUBBED PROGRESS RAIL) */}
       <section className="py-16 md:py-24">
         <div className="craft-shell">
-          <Reveal>
-            <div className="max-w-3xl mb-10">
+          <div className="max-w-3xl mb-10">
+            <Reveal>
               <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 How It Works
               </span>
-              <h2 className="mt-3 craft-heading text-[#030302]">
-                Four deliberate steps from discovery to compounding.
-              </h2>
-            </div>
-          </Reveal>
+            </Reveal>
+            <SplitText
+              as="h2"
+              text="Four deliberate steps from discovery to compounding."
+              highlightWords={["discovery", "compounding."]}
+              className="mt-3 craft-heading text-[#030302]"
+            />
+          </div>
 
-          <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
+          <MethodologyTrack
+            steps={[
               {
                 step: "Step 01",
                 tint: "bg-[#9bd8a9]/45",
@@ -666,24 +736,8 @@ export default function HomePage() {
                 title: "Ongoing Review & Rebalancing",
                 desc: "Track performance with consolidated reporting and disciplined quarterly portfolio recalibration.",
               },
-            ].map((item) => (
-              <StaggerItem
-                key={item.step}
-                hoverLift
-                className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)] hover:shadow-[var(--shadow-xl)] craft-transition flex flex-col justify-between"
-              >
-                <div>
-                  <span
-                    className={`rounded-full ${item.tint} px-3 py-1 text-xs font-semibold text-[#030302] inline-block`}
-                  >
-                    {item.step}
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-[#030302]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#41413f]">{item.desc}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+            ]}
+          />
         </div>
       </section>
 
@@ -691,26 +745,37 @@ export default function HomePage() {
       <section className="py-16 md:py-24">
         <div className="craft-shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <Reveal direction="right" className="lg:col-span-4">
-              <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
-                Frequently Asked Questions
-              </span>
-              <h2 className="mt-3 craft-heading-sm text-[#030302]">
-                Clear answers before you invest.
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#41413f]">
-                Have questions on Demat onboarding, brokerage clarity, IPOs, or regulatory safety?
-              </p>
-              <Link
-                href="/faqs"
-                className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#e1e1e1] bg-[#ffffff] px-5 py-2.5 text-sm font-medium text-[#030302] shadow-[var(--shadow-sm)] hover:bg-[#efefef] craft-transition"
-              >
-                View All FAQs →
-              </Link>
-            </Reveal>
-            <Reveal delayMs={90} className="lg:col-span-8 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)]">
+            <div className="lg:col-span-4">
+              <Reveal direction="right">
+                <span className="inline-block rounded-full bg-[#b8caf5]/65 px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                  Frequently Asked Questions
+                </span>
+              </Reveal>
+              <SplitText
+                as="h2"
+                text="Clear answers before you invest."
+                className="mt-3 craft-heading-sm text-[#030302]"
+              />
+              <Reveal delayMs={80}>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#41413f]">
+                  Have questions on Demat onboarding, brokerage clarity, IPOs, or regulatory safety?
+                </p>
+                <Magnetic strength={0.18} className="mt-6">
+                  <Link
+                    href="/faqs"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#e1e1e1] bg-[#ffffff] px-5 py-2.5 text-sm font-medium text-[#030302] shadow-[var(--shadow-sm)] hover:bg-[#fde99b]/45 craft-transition"
+                  >
+                    View All FAQs →
+                  </Link>
+                </Magnetic>
+              </Reveal>
+            </div>
+            <ClipReveal
+              variant="curtain-up"
+              className="lg:col-span-8 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)]"
+            >
               <FaqAccordion items={homeFaqs} defaultOpenFirst />
-            </Reveal>
+            </ClipReveal>
           </div>
         </div>
       </section>
@@ -727,28 +792,44 @@ export default function HomePage() {
               >
                 <CollageSwatch color="mint" className="w-full h-full" />
               </FloatingAmbient>
-              <div className="relative rounded-[20px] sm:rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 sm:p-8 md:p-14 text-center shadow-[var(--shadow-xl)]">
-                <span className="inline-block rounded-full bg-[#fde99b] px-4 py-1 text-xs font-semibold text-[#030302]">
-                  {siteConfig.brand.tagline}
-                </span>
-                <h2 className="mt-4 craft-heading-lg text-[#030302]">
-                  Ready to build a disciplined long-term portfolio?
-                </h2>
-                <p className="mt-4 sm:mt-5 text-[15px] sm:text-[17px] text-[#41413f] max-w-2xl mx-auto leading-relaxed">
-                  Open your Demat &amp; Trading account through our Nuvama Wealth franchise
-                  onboarding or speak directly with a Three Arrows Legacy advisor.
-                </p>
-                <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-                  <DematActionButton label="Open Demat Account" variant="pill" className="w-full sm:w-auto" />
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#f7f7f7] px-7 py-3.5 text-[15px] font-medium text-[#030302] hover:bg-[#efefef] hover:shadow-[var(--shadow-sm)] craft-transition w-full sm:w-auto"
-                  >
-                    <span>Talk to an Advisor</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+              <TiltCard
+                maxTilt={2.5}
+                glare
+                className="relative rounded-[20px] sm:rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 sm:p-8 md:p-14 text-center shadow-[var(--shadow-xl)]"
+              >
+                <div className="relative z-10">
+                  <span className="inline-block rounded-full bg-[#fde99b] px-4 py-1 text-xs font-semibold text-[#030302]">
+                    {siteConfig.brand.tagline}
+                  </span>
+                  <SplitText
+                    as="h2"
+                    text="Ready to build a disciplined long-term portfolio?"
+                    highlightWords={["long-term", "portfolio?"]}
+                    className="mt-4 craft-heading-lg text-[#030302]"
+                  />
+                  <p className="mt-4 sm:mt-5 text-[15px] sm:text-[17px] text-[#41413f] max-w-2xl mx-auto leading-relaxed">
+                    Open your Demat &amp; Trading account through our Nuvama Wealth franchise
+                    onboarding or speak directly with a Three Arrows Legacy advisor.
+                  </p>
+                  <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+                    <DematActionButton
+                      label="Open Demat Account"
+                      variant="pill"
+                      celebrate
+                      className="w-full sm:w-auto"
+                    />
+                    <Magnetic strength={0.22} cursorLabel="Advisor →">
+                      <Link
+                        href="/contact"
+                        className="tal-magnetic-btn group inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#f7f7f7] px-7 py-3.5 text-[15px] font-medium text-[#030302] hover:bg-[#efefef] hover:shadow-[var(--shadow-sm)] craft-transition w-full sm:w-auto"
+                      >
+                        <span className="relative z-10">Talk to an Advisor</span>
+                        <ArrowRight className="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </Magnetic>
+                  </div>
                 </div>
-              </div>
+              </TiltCard>
             </div>
           </Reveal>
         </div>

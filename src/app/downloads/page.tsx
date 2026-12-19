@@ -7,6 +7,9 @@ import { useState } from "react";
 import { HeroEntrance } from "@/components/MotionPrimitives";
 import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
+import { HeroCanvasField } from "@/components/motion/HeroCanvasField";
+import { SplitText } from "@/components/motion/SplitText";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { siteConfig, type DownloadResource } from "@/config/siteConfig";
 
 const categories: Array<"All" | DownloadResource["category"]> = [
@@ -27,16 +30,21 @@ export default function DownloadsPage() {
 
   return (
     <div className="bg-[#fff3e7]">
-      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
-        <div className="craft-shell pb-14 md:pb-20">
+      <section className="relative bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <HeroCanvasField variant="sky" />
+        <div className="craft-shell pb-14 md:pb-20 relative z-10">
           <HeroEntrance delay={0}>
             <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
               Investor Forms &amp; Documents
             </span>
           </HeroEntrance>
-          <HeroEntrance delay={0.08}>
-            <h1 className="mt-4 craft-heading-lg text-[#030302]">Downloads</h1>
-          </HeroEntrance>
+          <SplitText
+            as="h1"
+            text="Downloads"
+            trigger="mount"
+            delay={0.1}
+            className="mt-4 craft-heading-lg text-[#030302]"
+          />
           <HeroEntrance delay={0.16}>
             <p className="mt-4 text-[18px] leading-relaxed text-[#41413f] max-w-2xl">
               Access approved account opening booklets, CKYC/KRA modification forms, SEBI Investor
@@ -105,14 +113,18 @@ export default function DownloadsPage() {
               className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
               {items.map((doc, idx) => (
-                <motion.article
+                <motion.div
                   key={doc.id}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ y: -4 }}
-                  className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 flex flex-col justify-between shadow-[var(--shadow-xl)] craft-transition"
+                  className="h-full"
                 >
+                  <TiltCard
+                    maxTilt={3.5}
+                    className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] shadow-[var(--shadow-xl)] craft-transition h-full"
+                  >
+                    <article className="relative z-10 p-6 md:p-7 flex flex-col justify-between h-full">
                   <div>
                     <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#efefef]">
                       <span className="rounded-full bg-[#9bd8a9]/45 px-3 py-0.5 text-xs font-semibold text-[#030302]">
@@ -157,7 +169,9 @@ export default function DownloadsPage() {
                       </>
                     )}
                   </div>
-                </motion.article>
+                    </article>
+                  </TiltCard>
+                </motion.div>
               ))}
             </motion.div>
           </AnimatePresence>

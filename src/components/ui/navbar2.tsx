@@ -340,13 +340,20 @@ export default function Navbar2({
                         setOpenMenu(null);
                       }}
                       onClick={() => handleTriggerClick(item.label, false)}
-                      className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-all duration-200 whitespace-nowrap ${
+                      className={`relative inline-flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors duration-200 whitespace-nowrap ${
                         isActive
-                          ? "bg-[#fde99b] text-[#030302] shadow-[var(--shadow-subtle)]"
+                          ? "text-[#030302]"
                           : "text-[#41413f] hover:bg-[#fff3e7] hover:text-[#030302]"
                       }`}
                     >
-                      {item.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="navbarActivePill"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                          className="absolute inset-0 rounded-full bg-[#fde99b] shadow-[var(--shadow-subtle)]"
+                        />
+                      )}
+                      <span className="relative z-10">{item.label}</span>
                     </Link>
                   );
                 }
@@ -497,8 +504,17 @@ export default function Navbar2({
                         {col.eyebrow}
                       </span>
                       <ul className="flex flex-col gap-1">
-                        {col.links.map((link) => (
-                          <li key={link.label}>
+                        {col.links.map((link, linkIdx) => (
+                          <motion.li
+                            key={link.label}
+                            initial={{ opacity: 0, x: -8 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                              duration: 0.24,
+                              delay: colIdx * 0.04 + linkIdx * 0.028,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                          >
                             <Link
                               href={link.href}
                               onClick={() => setOpenMenu(null)}
@@ -519,7 +535,7 @@ export default function Navbar2({
                                 aria-hidden="true"
                               />
                             </Link>
-                          </li>
+                          </motion.li>
                         ))}
                       </ul>
 

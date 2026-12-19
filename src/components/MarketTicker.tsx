@@ -5,6 +5,7 @@ import { ExternalLink, Gauge, RefreshCw, TrendingDown, TrendingUp } from "lucide
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { MarketIndexQuote, MarketRegion, TopStockQuote } from "@/app/api/market/route";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { useYahooMarketStream, type YahooLiveTick } from "@/lib/yahooWebSocket";
 
 interface MarketApiResponse {
@@ -373,53 +374,58 @@ export function MarketTicker() {
                         delay: index * 0.04,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      whileHover={{ y: -3 }}
-                      className={`rounded-[16px] border p-5 flex flex-col justify-between gap-3 hover:shadow-[var(--shadow-md-2)] transition-colors ${cardSurface}`}
+                      className="h-full"
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#41413f]">
-                            {idx.region} • {idx.exchange}
-                          </p>
-                          <h3 className="mt-1 text-base font-bold text-[#030302]">{idx.name}</h3>
-                        </div>
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shrink-0 ${
-                            isDown
-                              ? "bg-[#c92a2a]/15 text-[#c92a2a]"
-                              : isUp
-                              ? "bg-[#0b6e27]/15 text-[#0b6e27]"
-                              : "bg-[#e1e1e1] text-[#41413f]"
-                          }`}
-                        >
-                          {isDown ? (
-                            <TrendingDown className="w-3 h-3" />
-                          ) : (
-                            <TrendingUp className="w-3 h-3" />
-                          )}
-                          <span>{idx.changePercent}</span>
-                        </span>
-                      </div>
-
-                      <div>
-                        <div className="text-2xl font-bold tracking-tight text-[#030302] font-mono">
-                          {idx.price}
-                        </div>
-                        <div className="mt-1 flex items-center justify-between gap-2 text-xs text-[#41413f]">
+                      <TiltCard
+                        maxTilt={5}
+                        cursorLabel={idx.region}
+                        className={`rounded-[16px] border p-5 flex flex-col justify-between gap-3 hover:shadow-[var(--shadow-md-2)] transition-colors ${cardSurface}`}
+                      >
+                        <div className="flex items-start justify-between gap-2 relative z-10">
+                          <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#41413f]">
+                              {idx.region} • {idx.exchange}
+                            </p>
+                            <h3 className="mt-1 text-base font-bold text-[#030302]">{idx.name}</h3>
+                          </div>
                           <span
-                            className={
+                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shrink-0 ${
                               isDown
-                                ? "text-[#c92a2a] font-semibold"
+                                ? "bg-[#c92a2a]/15 text-[#c92a2a]"
                                 : isUp
-                                ? "text-[#0b6e27] font-semibold"
-                                : "text-[#41413f] font-semibold"
-                            }
+                                ? "bg-[#0b6e27]/15 text-[#0b6e27]"
+                                : "bg-[#e1e1e1] text-[#41413f]"
+                            }`}
                           >
-                            {idx.change} pts
+                            {isDown ? (
+                              <TrendingDown className="w-3 h-3" />
+                            ) : (
+                              <TrendingUp className="w-3 h-3" />
+                            )}
+                            <span>{idx.changePercent}</span>
                           </span>
-                          <span className="text-[11px] text-[#41413f] truncate">{idx.updatedAt}</span>
                         </div>
-                      </div>
+
+                        <div className="relative z-10">
+                          <div className="text-2xl font-bold tracking-tight text-[#030302] font-mono">
+                            {idx.price}
+                          </div>
+                          <div className="mt-1 flex items-center justify-between gap-2 text-xs text-[#41413f]">
+                            <span
+                              className={
+                                isDown
+                                  ? "text-[#c92a2a] font-semibold"
+                                  : isUp
+                                  ? "text-[#0b6e27] font-semibold"
+                                  : "text-[#41413f] font-semibold"
+                              }
+                            >
+                              {idx.change} pts
+                            </span>
+                            <span className="text-[11px] text-[#41413f] truncate">{idx.updatedAt}</span>
+                          </div>
+                        </div>
+                      </TiltCard>
                     </motion.div>
                   );
                 })}

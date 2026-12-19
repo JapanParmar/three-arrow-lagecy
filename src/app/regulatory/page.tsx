@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { AlertTriangle, ExternalLink, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { HeroEntrance } from "@/components/MotionPrimitives";
+import { RegulatoryIndexNav } from "@/components/RegulatoryIndexNav";
 import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
+import { ClipReveal } from "@/components/motion/ClipReveal";
+import { HeroCanvasField } from "@/components/motion/HeroCanvasField";
+import { SplitText } from "@/components/motion/SplitText";
 import { siteConfig } from "@/config/siteConfig";
 import { regulatorySections } from "@/data/regulatory";
 
@@ -17,17 +21,22 @@ export default function RegulatoryPage() {
   return (
     <div className="bg-[#fff3e7]">
       {/* Header */}
-      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
-        <div className="craft-shell pb-14 md:pb-20">
+      <section className="relative bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <HeroCanvasField variant="sky" />
+        <div className="craft-shell pb-14 md:pb-20 relative z-10">
           <div className="max-w-3xl">
             <HeroEntrance delay={0}>
               <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 Compliance &amp; Investor Rights
               </span>
             </HeroEntrance>
-            <HeroEntrance delay={0.08}>
-              <h1 className="mt-4 craft-heading-lg text-[#030302]">Regulatory Information</h1>
-            </HeroEntrance>
+            <SplitText
+              as="h1"
+              text="Regulatory Information"
+              trigger="mount"
+              delay={0.1}
+              className="mt-4 craft-heading-lg text-[#030302]"
+            />
             <HeroEntrance delay={0.16}>
               <p className="mt-4 text-[18px] leading-relaxed text-[#41413f]">
                 Governance disclosures, SEBI Investor Charter framework, grievance escalation
@@ -83,18 +92,13 @@ export default function RegulatoryPage() {
             <span className="inline-block rounded-full bg-[#b8caf5]/60 px-3 py-1 text-xs font-semibold text-[#030302]">
               Regulatory Index
             </span>
-            <nav aria-label="Regulatory Sections" className="mt-4 space-y-2">
-              {regulatorySections.map((sec) => (
-                <a
-                  key={sec.id}
-                  href={`#${sec.id}`}
-                  className="block rounded-[14px] border border-[#e1e1e1] bg-[#f7f7f7] px-4 py-2.5 text-sm font-medium text-[#030302] hover:bg-[#fff3e7] craft-transition"
-                >
-                  {sec.label} — {sec.title.split(" ")[0]}
-                  {sec.title.split(" ")[1] ? ` ${sec.title.split(" ")[1]}` : ""}
-                </a>
-              ))}
-            </nav>
+            <RegulatoryIndexNav
+              sections={regulatorySections.map((s) => ({
+                id: s.id,
+                label: s.label,
+                title: s.title,
+              }))}
+            />
 
             <div className="mt-6 pt-5 border-t border-[#efefef] space-y-2.5">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#41413f]">
@@ -124,7 +128,7 @@ export default function RegulatoryPage() {
           {/* Right Detailed Sections */}
           <div className="lg:col-span-8 space-y-6">
             {regulatorySections.map((sec, idx) => (
-              <Reveal key={sec.id} delayMs={Math.min(idx * 60, 240)}>
+              <ClipReveal key={sec.id} variant="curtain-up" delay={Math.min(idx * 0.04, 0.16)}>
                 <article
                   id={sec.id}
                   className="scroll-mt-24 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-9 shadow-[var(--shadow-xl)]"
@@ -161,7 +165,7 @@ export default function RegulatoryPage() {
                     </ul>
                   )}
                 </article>
-              </Reveal>
+              </ClipReveal>
             ))}
 
             <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 shadow-[var(--shadow-xl)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">

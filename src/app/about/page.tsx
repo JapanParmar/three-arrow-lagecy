@@ -6,6 +6,12 @@ import { DematActionButton } from "@/components/DematActionButton";
 import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
 import { Reveal } from "@/components/Reveal";
 import { CollageSwatch, TornPaperEdge } from "@/components/ScrapbookElements";
+import { ClipReveal } from "@/components/motion/ClipReveal";
+import { HeroCanvasField } from "@/components/motion/HeroCanvasField";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { MethodologyTrack } from "@/components/motion/ScrollNarrative";
+import { SplitText } from "@/components/motion/SplitText";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { siteConfig } from "@/config/siteConfig";
 
 export const metadata: Metadata = {
@@ -18,20 +24,24 @@ export default function AboutPage() {
   return (
     <div className="bg-[#fff3e7]">
       {/* Page Hero */}
-      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
-        <div className="craft-shell pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="relative bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <HeroCanvasField variant="sky" />
+        <div className="craft-shell pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div className="lg:col-span-8 max-w-4xl">
             <HeroEntrance delay={0}>
               <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 About Three Arrows Legacy
               </span>
             </HeroEntrance>
-            <HeroEntrance delay={0.08}>
-              <h1 className="mt-4 craft-heading-lg text-[#030302]">
-                Trusted guidance for building wealth and securing lasting legacies.
-              </h1>
-            </HeroEntrance>
-            <HeroEntrance delay={0.16}>
+            <SplitText
+              as="h1"
+              text="Trusted guidance for building wealth and securing lasting legacies."
+              highlightWords={["building", "wealth", "lasting", "legacies."]}
+              trigger="mount"
+              delay={0.12}
+              className="mt-4 craft-heading-lg text-[#030302]"
+            />
+            <HeroEntrance delay={0.22}>
               <p className="mt-5 text-[18px] leading-relaxed text-[#41413f] max-w-2xl">
                 Three Arrows Legacy is a dedicated financial services partner offering structured
                 investment solutions, wealth management, and long-term financial planning in
@@ -39,32 +49,39 @@ export default function AboutPage() {
               </p>
             </HeroEntrance>
           </div>
-          <HeroEntrance delay={0.22} className="lg:col-span-4 flex justify-start lg:justify-end">
-            <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-[28px] bg-[#ffffff] border border-[#e1e1e1] p-5 shadow-[var(--shadow-xl)] flex items-center justify-center">
-              <Image
-                src="/images/three-arrows-logo.png"
-                alt="Three Arrows Legacy Logo"
-                width={240}
-                height={240}
-                className="w-full h-full object-contain"
-              />
-            </div>
-          </HeroEntrance>
+          <div className="lg:col-span-4 flex justify-start lg:justify-end">
+            <ClipReveal variant="iris" trigger="mount" delay={0.18} className="rounded-[28px]">
+              <TiltCard
+                maxTilt={7}
+                className="w-48 h-48 sm:w-56 sm:h-56 rounded-[28px] bg-[#ffffff] border border-[#e1e1e1] p-5 shadow-[var(--shadow-xl)] flex items-center justify-center"
+              >
+                <Image
+                  src="/images/three-arrows-logo.png"
+                  alt="Three Arrows Legacy Logo"
+                  width={240}
+                  height={240}
+                  className="w-full h-full object-contain relative z-10"
+                />
+              </TiltCard>
+            </ClipReveal>
+          </div>
         </div>
         <TornPaperEdge fill="#fff3e7" />
       </section>
 
       {/* Our Story */}
       <section className="py-16 md:py-24">
-        <Reveal className="craft-shell">
+        <ClipReveal variant="paper-unfold" className="craft-shell">
           <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-12 shadow-[var(--shadow-xl)] grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
               <span className="inline-block rounded-full bg-[#9bd8a9]/55 px-3 py-1 text-xs font-semibold text-[#030302]">
                 01 / Our Story
               </span>
-              <h2 className="mt-3 craft-heading-sm text-[#030302]">
-                Why Three Arrow Legacy Exists
-              </h2>
+              <SplitText
+                as="h2"
+                text="Why Three Arrow Legacy Exists"
+                className="mt-3 craft-heading-sm text-[#030302]"
+              />
             </div>
             <div className="lg:col-span-8 space-y-5 text-base leading-7 text-[#41413f]">
               <p>
@@ -87,7 +104,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </Reveal>
+        </ClipReveal>
       </section>
 
       {/* Vision & Mission */}
@@ -98,24 +115,29 @@ export default function AboutPage() {
               color="marigold"
               className="hidden sm:block absolute -inset-2 -rotate-1 opacity-75"
             />
-            <div className="relative h-full rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-10 shadow-[var(--shadow-xl)]">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-[12px] bg-[#fde99b] flex items-center justify-center text-[#030302]">
-                  <Compass className="w-5 h-5" aria-hidden="true" />
+            <TiltCard
+              maxTilt={4.5}
+              className="relative h-full rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-8 md:p-10 shadow-[var(--shadow-xl)]"
+            >
+              <div className="relative z-10">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-[12px] bg-[#fde99b] flex items-center justify-center text-[#030302]">
+                    <Compass className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#41413f]">
+                    Our Vision
+                  </span>
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#41413f]">
-                  Our Vision
-                </span>
+                <h2 className="mt-5 craft-heading-sm text-[#030302]">
+                  A trusted multi-generational wealth partner for every investor we serve.
+                </h2>
+                <p className="mt-4 text-[15px] md:text-base leading-relaxed text-[#41413f]">
+                  To empower families and professionals to build resilient, transparent, and
+                  purpose-driven wealth that outlasts market volatility and supports meaningful
+                  life legacies.
+                </p>
               </div>
-              <h2 className="mt-5 craft-heading-sm text-[#030302]">
-                A trusted multi-generational wealth partner for every investor we serve.
-              </h2>
-              <p className="mt-4 text-[15px] md:text-base leading-relaxed text-[#41413f]">
-                To empower families and professionals to build resilient, transparent, and
-                purpose-driven wealth that outlasts market volatility and supports meaningful
-                life legacies.
-              </p>
-            </div>
+            </TiltCard>
           </Reveal>
 
           <Reveal delayMs={120} className="relative">
@@ -123,24 +145,30 @@ export default function AboutPage() {
               color="mint"
               className="hidden sm:block absolute -inset-2 rotate-1 opacity-75"
             />
-            <div className="relative h-full rounded-[24px] bg-[#030302] text-[#ffffff] p-8 md:p-10 shadow-[var(--shadow-xl)]">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-[12px] bg-[#9bd8a9] flex items-center justify-center text-[#030302]">
-                  <Target className="w-5 h-5" aria-hidden="true" />
+            <TiltCard
+              dark
+              maxTilt={4.5}
+              className="relative h-full rounded-[24px] bg-[#030302] text-[#ffffff] p-8 md:p-10 shadow-[var(--shadow-xl)]"
+            >
+              <div className="relative z-10">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-[12px] bg-[#9bd8a9] flex items-center justify-center text-[#030302]">
+                    <Target className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9bd8a9]">
+                    Our Mission
+                  </span>
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#9bd8a9]">
-                  Our Mission
-                </span>
+                <h2 className="mt-5 craft-heading-sm text-[#ffffff]">
+                  Combine institutional infrastructure with personalised human stewardship.
+                </h2>
+                <p className="mt-4 text-[15px] md:text-base leading-relaxed text-[#bebbba]">
+                  To simplify investing across equities, mutual funds, IPOs, fixed income, PMS, and
+                  AIFs through honest risk disclosure, disciplined asset allocation, and responsive
+                  servicing.
+                </p>
               </div>
-              <h2 className="mt-5 craft-heading-sm text-[#ffffff]">
-                Combine institutional infrastructure with personalised human stewardship.
-              </h2>
-              <p className="mt-4 text-[15px] md:text-base leading-relaxed text-[#bebbba]">
-                To simplify investing across equities, mutual funds, IPOs, fixed income, PMS, and
-                AIFs through honest risk disclosure, disciplined asset allocation, and responsive
-                servicing.
-              </p>
-            </div>
+            </TiltCard>
           </Reveal>
         </div>
       </section>
@@ -207,16 +235,20 @@ export default function AboutPage() {
       <section className="py-12 md:py-20">
         <div className="craft-shell space-y-16">
           <div>
-            <Reveal>
-              <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
-                03 / Our Approach
-              </span>
-              <h2 className="mt-3 craft-heading-sm text-[#030302]">
-                Four-Stage Wealth Methodology
-              </h2>
-            </Reveal>
-            <StaggerGroup className="mt-8 grid grid-cols-1 md:grid-cols-4 gap-5">
-              {[
+            <div className="mb-8">
+              <Reveal>
+                <span className="inline-block rounded-full bg-[#fde99b] px-3.5 py-1 text-xs font-semibold text-[#030302]">
+                  03 / Our Approach
+                </span>
+              </Reveal>
+              <SplitText
+                as="h2"
+                text="Four-Stage Wealth Methodology"
+                className="mt-3 craft-heading-sm text-[#030302]"
+              />
+            </div>
+            <MethodologyTrack
+              steps={[
                 {
                   step: "01. Assess",
                   tint: "bg-[#9bd8a9]/45",
@@ -241,22 +273,8 @@ export default function AboutPage() {
                   title: "Periodic Rebalancing",
                   desc: "Track progress against milestones and adapt calmly as life priorities evolve.",
                 },
-              ].map((step) => (
-                <StaggerItem
-                  key={step.step}
-                  hoverLift
-                  className="rounded-[20px] border border-[#e1e1e1] bg-[#ffffff] p-6 shadow-[var(--shadow-md-2)]"
-                >
-                  <span
-                    className={`inline-block rounded-full ${step.tint} px-3 py-1 text-xs font-semibold text-[#030302]`}
-                  >
-                    {step.step}
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-[#030302]">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#41413f]">{step.desc}</p>
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
+              ]}
+            />
           </div>
 
           <Reveal>
@@ -278,14 +296,16 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-col gap-3">
-              <DematActionButton label="Open Demat Account" variant="pill" className="w-full" />
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#f7f7f7] py-3.5 px-5 text-sm font-medium text-[#030302] hover:bg-[#efefef] craft-transition"
-              >
-                Schedule a Conversation
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <DematActionButton label="Open Demat Account" variant="pill" celebrate className="w-full" />
+              <Magnetic strength={0.18} className="w-full">
+                <Link
+                  href="/contact"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#f7f7f7] py-3.5 px-5 text-sm font-medium text-[#030302] hover:bg-[#efefef] craft-transition"
+                >
+                  Schedule a Conversation
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Magnetic>
             </div>
           </div>
           </Reveal>

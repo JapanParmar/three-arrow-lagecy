@@ -1,5 +1,6 @@
 "use client";
 
+import { TiltCard } from "@/components/motion/TiltCard";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import { Quote } from "lucide-react";
 import type { Variants } from "motion/react";
@@ -104,26 +105,28 @@ export function ClientFeedback() {
               timelineRef={testimonialRef}
               className="lg:flex-[7] flex-[6] flex flex-col justify-between relative bg-primaryColor overflow-hidden rounded-2xl border border-gray-200 p-6 hover:-translate-y-1 transition-transform duration-300"
             >
-              <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:50px_56px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)] pointer-events-none" />
-              <article className="mt-auto relative z-10">
-                <p className="text-[#030302] leading-relaxed">
-                  &ldquo;Three Arrows Legacy has transformed how our family approaches long-term
-                  equity and SIP allocation. Their quarterly reviews and clear risk discipline give
-                  us genuine peace of mind.&rdquo;
-                </p>
-                <div className="flex justify-between items-end pt-6 gap-3">
-                  <div>
-                    <h3 className="font-semibold lg:text-xl text-base text-[#030302]">
-                      Rajeshwar Mehta
-                    </h3>
-                    <p className="text-sm text-[#41413f]">Founder, Enigma Precision</p>
+              <TiltCard maxTilt={4} glare className="flex flex-col justify-between h-full">
+                <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:50px_56px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)] pointer-events-none" />
+                <article className="mt-auto relative z-10">
+                  <p className="text-[#030302] leading-relaxed">
+                    &ldquo;Three Arrows Legacy has transformed how our family approaches long-term
+                    equity and SIP allocation. Their quarterly reviews and clear risk discipline give
+                    us genuine peace of mind.&rdquo;
+                  </p>
+                  <div className="flex justify-between items-end pt-6 gap-3">
+                    <div>
+                      <h3 className="font-semibold lg:text-xl text-base text-[#030302]">
+                        Rajeshwar Mehta
+                      </h3>
+                      <p className="text-sm text-[#41413f]">Founder, Enigma Precision</p>
+                    </div>
+                    <ClientAvatar
+                      src="https://cdn.21st.dev/assets/mirror/68/68c583189c0e1ce21e113c290c7052e2293db7036c14e54a632fb15290d9b8c4.jpg"
+                      name="Rajeshwar Mehta"
+                    />
                   </div>
-                  <ClientAvatar
-                    src="https://cdn.21st.dev/assets/mirror/68/68c583189c0e1ce21e113c290c7052e2293db7036c14e54a632fb15290d9b8c4.jpg"
-                    name="Rajeshwar Mehta"
-                  />
-                </div>
-              </article>
+                </article>
+              </TiltCard>
             </TimelineContent>
 
             <TimelineContent
@@ -132,22 +135,24 @@ export function ClientFeedback() {
               timelineRef={testimonialRef}
               className="lg:flex-[3] flex-[4] lg:h-fit lg:shrink-0 flex flex-col justify-between relative bg-blue-600 text-white overflow-hidden rounded-2xl border border-gray-200 p-6 hover:-translate-y-1 transition-transform duration-300"
             >
-              <article className="mt-auto">
-                <p className="leading-relaxed">
-                  &ldquo;Onboarding our corporate treasury and Demat mandate was seamless—their
-                  advisory depth truly stands out.&rdquo;
-                </p>
-                <div className="flex justify-between items-end pt-5 gap-3">
-                  <div>
-                    <h3 className="font-semibold text-xl text-white">Rika Shinoda</h3>
-                    <p className="text-sm text-white/85">Managing Director, Kintsugi Labs</p>
+              <TiltCard dark maxTilt={4} glare className="flex flex-col justify-between h-full">
+                <article className="mt-auto relative z-10">
+                  <p className="leading-relaxed">
+                    &ldquo;Onboarding our corporate treasury and Demat mandate was seamless—their
+                    advisory depth truly stands out.&rdquo;
+                  </p>
+                  <div className="flex justify-between items-end pt-5 gap-3">
+                    <div>
+                      <h3 className="font-semibold text-xl text-white">Rika Shinoda</h3>
+                      <p className="text-sm text-white/85">Managing Director, Kintsugi Labs</p>
+                    </div>
+                    <ClientAvatar
+                      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop"
+                      name="Rika Shinoda"
+                    />
                   </div>
-                  <ClientAvatar
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop"
-                    name="Rika Shinoda"
-                  />
-                </div>
-              </article>
+                </article>
+              </TiltCard>
             </TimelineContent>
           </div>
 
@@ -159,22 +164,24 @@ export function ClientFeedback() {
               timelineRef={testimonialRef}
               className="flex flex-col justify-between relative bg-[#111111] text-white overflow-hidden rounded-2xl border border-gray-200 p-6 hover:-translate-y-1 transition-transform duration-300"
             >
-              <article className="mt-auto">
-                <p className="2xl:text-base text-sm leading-relaxed text-white/90">
-                  &ldquo;Their team pairs Nuvama Wealth&apos;s institutional execution with real
-                  human responsiveness on every IPO and bond allocation.&rdquo;
-                </p>
-                <div className="flex justify-between items-end pt-5 gap-3">
-                  <div>
-                    <h3 className="font-semibold lg:text-xl text-lg text-white">Vikramaditya Rao</h3>
-                    <p className="lg:text-base text-sm text-white/75">CEO, OdeaoLabs India</p>
+              <TiltCard dark maxTilt={5} glare className="flex flex-col justify-between h-full">
+                <article className="mt-auto relative z-10">
+                  <p className="2xl:text-base text-sm leading-relaxed text-white/90">
+                    &ldquo;Their team pairs Nuvama Wealth&apos;s institutional execution with real
+                    human responsiveness on every IPO and bond allocation.&rdquo;
+                  </p>
+                  <div className="flex justify-between items-end pt-5 gap-3">
+                    <div>
+                      <h3 className="font-semibold lg:text-xl text-lg text-white">Vikramaditya Rao</h3>
+                      <p className="lg:text-base text-sm text-white/75">CEO, OdeaoLabs India</p>
+                    </div>
+                    <ClientAvatar
+                      src="https://cdn.21st.dev/assets/mirror/d7/d7ef0bb3c8517d3cb8bd73c054a87fcfbe86f836cff141a280a6431faa73847a.jpg"
+                      name="Vikramaditya Rao"
+                    />
                   </div>
-                  <ClientAvatar
-                    src="https://cdn.21st.dev/assets/mirror/d7/d7ef0bb3c8517d3cb8bd73c054a87fcfbe86f836cff141a280a6431faa73847a.jpg"
-                    name="Vikramaditya Rao"
-                  />
-                </div>
-              </article>
+                </article>
+              </TiltCard>
             </TimelineContent>
 
             <TimelineContent
@@ -183,22 +190,24 @@ export function ClientFeedback() {
               timelineRef={testimonialRef}
               className="flex flex-col justify-between relative bg-[#111111] text-white overflow-hidden rounded-2xl border border-gray-200 p-6 hover:-translate-y-1 transition-transform duration-300"
             >
-              <article className="mt-auto">
-                <p className="2xl:text-base text-sm leading-relaxed text-white/90">
-                  &ldquo;Clear fee transparency and structured PMS due diligence—Three Arrows Legacy
-                  exceeded our expectations from day one.&rdquo;
-                </p>
-                <div className="flex justify-between items-end pt-5 gap-3">
-                  <div>
-                    <h3 className="font-semibold lg:text-xl text-lg text-white">Arjun Kapoor</h3>
-                    <p className="lg:text-base text-sm text-white/75">Director, Labsbo Ventures</p>
+              <TiltCard dark maxTilt={5} glare className="flex flex-col justify-between h-full">
+                <article className="mt-auto relative z-10">
+                  <p className="2xl:text-base text-sm leading-relaxed text-white/90">
+                    &ldquo;Clear fee transparency and structured PMS due diligence—Three Arrows Legacy
+                    exceeded our expectations from day one.&rdquo;
+                  </p>
+                  <div className="flex justify-between items-end pt-5 gap-3">
+                    <div>
+                      <h3 className="font-semibold lg:text-xl text-lg text-white">Arjun Kapoor</h3>
+                      <p className="lg:text-base text-sm text-white/75">Director, Labsbo Ventures</p>
+                    </div>
+                    <ClientAvatar
+                      src="https://cdn.21st.dev/assets/mirror/aa/aaff9c71c06802290840b09e412d9d7a92159d3182cb1fb0e88c216711d27e47.jpg"
+                      name="Arjun Kapoor"
+                    />
                   </div>
-                  <ClientAvatar
-                    src="https://cdn.21st.dev/assets/mirror/aa/aaff9c71c06802290840b09e412d9d7a92159d3182cb1fb0e88c216711d27e47.jpg"
-                    name="Arjun Kapoor"
-                  />
-                </div>
-              </article>
+                </article>
+              </TiltCard>
             </TimelineContent>
 
             <TimelineContent
@@ -207,22 +216,24 @@ export function ClientFeedback() {
               timelineRef={testimonialRef}
               className="flex flex-col justify-between relative bg-[#111111] text-white overflow-hidden rounded-2xl border border-gray-200 p-6 hover:-translate-y-1 transition-transform duration-300"
             >
-              <article className="mt-auto">
-                <p className="2xl:text-base text-sm leading-relaxed text-white/90">
-                  &ldquo;Their investor servicing desk is exceptional—always available for KYC
-                  updates, ASBA guidance, and portfolio rebalancing.&rdquo;
-                </p>
-                <div className="flex justify-between items-end pt-5 gap-3">
-                  <div>
-                    <h3 className="font-semibold lg:text-xl text-lg text-white">Steven Sunny</h3>
-                    <p className="lg:text-base text-sm text-white/75">Co-Founder, Boxefi</p>
+              <TiltCard dark maxTilt={5} glare className="flex flex-col justify-between h-full">
+                <article className="mt-auto relative z-10">
+                  <p className="2xl:text-base text-sm leading-relaxed text-white/90">
+                    &ldquo;Their investor servicing desk is exceptional—always available for KYC
+                    updates, ASBA guidance, and portfolio rebalancing.&rdquo;
+                  </p>
+                  <div className="flex justify-between items-end pt-5 gap-3">
+                    <div>
+                      <h3 className="font-semibold lg:text-xl text-lg text-white">Steven Sunny</h3>
+                      <p className="lg:text-base text-sm text-white/75">Co-Founder, Boxefi</p>
+                    </div>
+                    <ClientAvatar
+                      src="https://cdn.21st.dev/assets/mirror/34/34e73337944b73c8b25343cb5ff45ac43bb85358b64dc8d54f88769191d55253.jpg"
+                      name="Steven Sunny"
+                    />
                   </div>
-                  <ClientAvatar
-                    src="https://cdn.21st.dev/assets/mirror/34/34e73337944b73c8b25343cb5ff45ac43bb85358b64dc8d54f88769191d55253.jpg"
-                    name="Steven Sunny"
-                  />
-                </div>
-              </article>
+                </article>
+              </TiltCard>
             </TimelineContent>
           </div>
 
@@ -234,22 +245,24 @@ export function ClientFeedback() {
               timelineRef={testimonialRef}
               className="lg:flex-[3] flex-[4] flex flex-col justify-between relative bg-blue-600 text-white overflow-hidden rounded-2xl border border-gray-200 p-6 hover:-translate-y-1 transition-transform duration-300"
             >
-              <article className="mt-auto">
-                <p className="leading-relaxed">
-                  &ldquo;Three Arrows Legacy has been a key partner in structuring our multi-asset
-                  retirement and fixed-income ladder.&rdquo;
-                </p>
-                <div className="flex justify-between items-end pt-5 gap-3">
-                  <div>
-                    <h3 className="font-semibold text-xl text-white">Siddharth Nair</h3>
-                    <p className="text-sm text-white/85">Partner, Horizon Infra</p>
+              <TiltCard dark maxTilt={4} glare className="flex flex-col justify-between h-full">
+                <article className="mt-auto relative z-10">
+                  <p className="leading-relaxed">
+                    &ldquo;Three Arrows Legacy has been a key partner in structuring our multi-asset
+                    retirement and fixed-income ladder.&rdquo;
+                  </p>
+                  <div className="flex justify-between items-end pt-5 gap-3">
+                    <div>
+                      <h3 className="font-semibold text-xl text-white">Siddharth Nair</h3>
+                      <p className="text-sm text-white/85">Partner, Horizon Infra</p>
+                    </div>
+                    <ClientAvatar
+                      src="https://cdn.21st.dev/assets/mirror/5f/5fd63161d12eb2ed836aba11edd36efd6824e27b6a96151c1ee998a037b50f6d.jpg"
+                      name="Siddharth Nair"
+                    />
                   </div>
-                  <ClientAvatar
-                    src="https://cdn.21st.dev/assets/mirror/5f/5fd63161d12eb2ed836aba11edd36efd6824e27b6a96151c1ee998a037b50f6d.jpg"
-                    name="Siddharth Nair"
-                  />
-                </div>
-              </article>
+                </article>
+              </TiltCard>
             </TimelineContent>
 
             <TimelineContent
@@ -258,25 +271,27 @@ export function ClientFeedback() {
               timelineRef={testimonialRef}
               className="lg:flex-[7] flex-[6] flex flex-col justify-between relative bg-primaryColor overflow-hidden rounded-2xl border border-gray-200 p-6 hover:-translate-y-1 transition-transform duration-300"
             >
-              <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:50px_56px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)] pointer-events-none" />
-              <article className="mt-auto relative z-10">
-                <p className="text-[#030302] leading-relaxed">
-                  &ldquo;Three Arrows Legacy has been a true turning point for our wealth journey.
-                  Their patient planning, combined with Nuvama Wealth&apos;s deep research and
-                  governance, has made a lasting impact on our family&apos;s financial
-                  confidence.&rdquo;
-                </p>
-                <div className="flex justify-between items-end pt-6 gap-3">
-                  <div>
-                    <h3 className="font-semibold text-xl text-[#030302]">Paul Brauch</h3>
-                    <p className="text-sm text-[#41413f]">CTO, Spectrum Systems</p>
+              <TiltCard maxTilt={4} glare className="flex flex-col justify-between h-full">
+                <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:50px_56px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)] pointer-events-none" />
+                <article className="mt-auto relative z-10">
+                  <p className="text-[#030302] leading-relaxed">
+                    &ldquo;Three Arrows Legacy has been a true turning point for our wealth journey.
+                    Their patient planning, combined with Nuvama Wealth&apos;s deep research and
+                    governance, has made a lasting impact on our family&apos;s financial
+                    confidence.&rdquo;
+                  </p>
+                  <div className="flex justify-between items-end pt-6 gap-3">
+                    <div>
+                      <h3 className="font-semibold text-xl text-[#030302]">Paul Brauch</h3>
+                      <p className="text-sm text-[#41413f]">CTO, Spectrum Systems</p>
+                    </div>
+                    <ClientAvatar
+                      src="https://cdn.21st.dev/assets/mirror/03/037ea54a1e1b16d4cb42b0ef3d87b27d6b39d3ced535afa3f97ef861753b6ea8.jpg"
+                      name="Paul Brauch"
+                    />
                   </div>
-                  <ClientAvatar
-                    src="https://cdn.21st.dev/assets/mirror/03/037ea54a1e1b16d4cb42b0ef3d87b27d6b39d3ced535afa3f97ef861753b6ea8.jpg"
-                    name="Paul Brauch"
-                  />
-                </div>
-              </article>
+                </article>
+              </TiltCard>
             </TimelineContent>
           </div>
         </div>

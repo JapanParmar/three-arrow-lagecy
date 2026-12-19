@@ -5,6 +5,8 @@ import { Header } from "@/components/Header";
 import { LiveStockMarquee } from "@/components/LiveStockMarquee";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { CustomCursor } from "@/components/motion/CustomCursor";
+import { PreloaderCurtain } from "@/components/motion/PreloaderCurtain";
 import { siteConfig } from "@/config/siteConfig";
 import "./globals.css";
 
@@ -59,6 +61,8 @@ export default function RootLayout({
     <html lang="en" className={`${figtree.variable} ${lora.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#fff3e7] text-[#030302] antialiased selection:bg-[#fde99b] selection:text-[#030302]">
         <SmoothScrollProvider>
+          <PreloaderCurtain />
+          <CustomCursor />
           <ScrollProgressBar />
           <LiveStockMarquee />
           <a

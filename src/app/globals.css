@@ -334,3 +334,115 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================================
+   AWARD-WINNING MOTION SYSTEM UTILITIES
+   ============================================================================ */
+
+/* Custom cursor opt-in on fine pointers only */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.tal-custom-cursor,
+  html.tal-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Split-Text word/line mask helpers */
+.tal-split-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.tal-split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* 3D Perspective Tilt & Cursor Spotlight Surface */
+.tal-tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+}
+
+.tal-tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 280ms var(--ease-craft);
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(253, 233, 155, 0.22),
+    rgba(155, 216, 169, 0.08) 40%,
+    transparent 70%
+  );
+  z-index: 2;
+}
+
+.tal-tilt-card:hover .tal-tilt-glare {
+  opacity: 1;
+}
+
+.tal-tilt-glare-dark {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(253, 233, 155, 0.16),
+    rgba(158, 212, 239, 0.08) 42%,
+    transparent 72%
+  );
+}
+
+/* Subtle tactile paper grain overlay */
+.bg-paper-grain {
+  background-image: radial-gradient(rgba(3, 3, 2, 0.035) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Magnetic directional fill effect */
+.tal-magnetic-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tal-magnetic-btn::before {
+  content: "";
+  position: absolute;
+  width: 140%;
+  aspect-ratio: 1;
+  left: var(--btn-x, 50%);
+  top: var(--btn-y, 50%);
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(253, 233, 155, 0.28) 0%, rgba(155, 216, 169, 0.14) 55%, transparent 72%);
+  transition: transform 480ms var(--ease-craft), opacity 320ms var(--ease-craft);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+.tal-magnetic-btn:hover::before {
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 1;
+}
+
+/* Animated price tick flash */
+@keyframes tal-tick-flash-up {
+  0% { background-color: rgba(155, 216, 169, 0.45); }
+  100% { background-color: transparent; }
+}
+@keyframes tal-tick-flash-down {
+  0% { background-color: rgba(255, 69, 0, 0.28); }
+  100% { background-color: transparent; }
+}
+
+.tal-flash-up {
+  animation: tal-tick-flash-up 750ms ease-out;
+}
+.tal-flash-down {
+  animation: tal-tick-flash-down 750ms ease-out;
+}
+

@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, FileText, Lock, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Lock } from "lucide-react";
 import Link from "next/link";
 import { DematActionButton } from "@/components/DematActionButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { KycChecklistInteractive } from "@/components/KycChecklistInteractive";
 import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
 import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
+import { ClipReveal } from "@/components/motion/ClipReveal";
+import { HeroCanvasField } from "@/components/motion/HeroCanvasField";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { SplitText } from "@/components/motion/SplitText";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { faqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
@@ -20,58 +26,72 @@ export default function OpenAccountPage() {
   return (
     <div className="bg-[#fff3e7]">
       {/* Hero */}
-      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
-        <div className="craft-shell pb-16 md:pb-22 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <HeroCanvasField variant="sky" />
+        <div className="craft-shell pb-16 md:pb-22 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
           <div className="lg:col-span-8">
             <HeroEntrance delay={0}>
               <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 Nuvama Wealth – Franchise Partner Onboarding
               </span>
             </HeroEntrance>
-            <HeroEntrance delay={0.08}>
-              <h1 className="mt-4 craft-heading-lg text-[#030302]">
-                Open Your Demat &amp; Trading Account
-              </h1>
-            </HeroEntrance>
-            <HeroEntrance delay={0.16}>
+            <SplitText
+              as="h1"
+              text="Open Your Demat & Trading Account"
+              highlightWords={["Demat", "Account"]}
+              trigger="mount"
+              delay={0.1}
+              className="mt-4 craft-heading-lg text-[#030302]"
+            />
+            <HeroEntrance delay={0.2}>
               <p className="mt-5 text-[18px] leading-relaxed text-[#41413f] max-w-2xl">
                 Unlock unified access to Equity Trading, IPOs, Mutual Funds, Bonds, and Wealth
                 Management with dedicated Three Arrows Legacy servicing.
               </p>
             </HeroEntrance>
-            <HeroEntrance delay={0.24} className="mt-8 flex flex-wrap gap-4">
+            <HeroEntrance delay={0.28} className="mt-8 flex flex-wrap gap-4">
               <DematActionButton
                 label="Open Demat Account"
                 variant="pill"
+                celebrate
                 redirectOnlyIfConfigured
               />
-              <Link
-                href="/contact?service=Demat+Accounts"
-                className="inline-flex items-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#ffffff]/80 px-6 py-3.5 text-[15px] font-medium text-[#030302] hover:bg-[#ffffff] hover:shadow-[var(--shadow-sm)] craft-transition"
-              >
-                <span>Request Assisted KYC</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <Magnetic strength={0.2}>
+                <Link
+                  href="/contact?service=Demat+Accounts"
+                  className="inline-flex items-center gap-2 rounded-[14px] border border-[#e1e1e1] bg-[#ffffff]/80 px-6 py-3.5 text-[15px] font-medium text-[#030302] hover:bg-[#ffffff] hover:shadow-[var(--shadow-sm)] craft-transition"
+                >
+                  <span>Request Assisted KYC</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Magnetic>
             </HeroEntrance>
           </div>
 
-          <HeroEntrance delay={0.28} className="lg:col-span-4 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-xl)] space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-[12px] bg-[#9bd8a9]/50 flex items-center justify-center text-[#030302]">
-                <Lock className="w-4 h-4" aria-hidden="true" />
+          <HeroEntrance delay={0.32} className="lg:col-span-4">
+            <TiltCard
+              maxTilt={4}
+              className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-7 shadow-[var(--shadow-xl)] space-y-4"
+            >
+              <div className="relative z-10 space-y-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-[12px] bg-[#9bd8a9]/50 flex items-center justify-center text-[#030302]">
+                    <Lock className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#030302]">
+                    Official KYC Security
+                  </span>
+                </div>
+                <p className="text-sm leading-6 text-[#41413f]">
+                  Three Arrow Legacy never collects PAN, Aadhaar, or banking passwords on unverified
+                  website forms. All KYC happens strictly via the official Nuvama Wealth franchise
+                  onboarding workflow.
+                </p>
+                <div className="border-t border-[#efefef] pt-3 text-xs font-semibold text-[#030302]">
+                  CDSL / NSDL Depository Aligned
+                </div>
               </div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#030302]">
-                Official KYC Security
-              </span>
-            </div>
-            <p className="text-sm leading-6 text-[#41413f]">
-              Three Arrow Legacy never collects PAN, Aadhaar, or banking passwords on unverified
-              website forms. All KYC happens strictly via the official Nuvama Wealth franchise
-              onboarding workflow.
-            </p>
-            <div className="border-t border-[#efefef] pt-3 text-xs font-semibold text-[#030302]">
-              CDSL / NSDL Depository Aligned
-            </div>
+            </TiltCard>
           </HeroEntrance>
         </div>
         <TornPaperEdge fill="#fff3e7" />
@@ -239,48 +259,10 @@ export default function OpenAccountPage() {
             </div>
           </Reveal>
 
-          {/* Required Documents */}
-          <Reveal delayMs={100} className="lg:col-span-5">
-            <div className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-7 md:p-8 shadow-[var(--shadow-xl)]">
-              <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#0087ff]" aria-hidden="true" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#41413f]">
-                  Required Documents
-                </span>
-              </div>
-              <h2 className="mt-2 craft-heading-sm text-[#030302]">Individual KYC Checklist</h2>
-              <ul className="mt-5 space-y-3 text-sm text-[#41413f]">
-                {[
-                  "PAN Card (mandatory for all capital market accounts)",
-                  "Aadhaar Card (linked to mobile number for Aadhaar e-Sign)",
-                  "Bank Proof (Cancelled personalised cheque or latest bank statement)",
-                  "Passport-size Photograph & Scanned Signature on white paper",
-                  "Income Proof (ITR / Form 16 / 6-month bank statement — required only for F&O / Derivatives activation)",
-                  "Nominee Details (recommended under SEBI nomination norms)",
-                ].map((doc) => (
-                  <li key={doc} className="flex items-start gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-[#030302] shrink-0 mt-0.5" />
-                    <span>{doc}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 pt-5 border-t border-[#efefef] space-y-3">
-                <DematActionButton
-                  label="Proceed to Open Account"
-                  variant="pill"
-                  className="w-full"
-                  redirectOnlyIfConfigured
-                />
-                <Link
-                  href="/downloads"
-                  className="block text-center text-xs font-semibold text-[#0087ff] hover:underline"
-                >
-                  Download Offline KYC &amp; Account Forms →
-                </Link>
-              </div>
-            </div>
-          </Reveal>
+          {/* Interactive Required Documents Checklist */}
+          <ClipReveal variant="curtain-up" className="lg:col-span-5">
+            <KycChecklistInteractive />
+          </ClipReveal>
         </div>
       </section>
 

@@ -8,6 +8,8 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { HeroEntrance } from "@/components/MotionPrimitives";
 import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
+import { HeroCanvasField } from "@/components/motion/HeroCanvasField";
+import { SplitText } from "@/components/motion/SplitText";
 import { faqCategories, faqs, type FaqCategory } from "@/data/faqs";
 
 export default function FaqsPage() {
@@ -25,17 +27,23 @@ export default function FaqsPage() {
   return (
     <div className="bg-[#fff3e7]">
       {/* Header */}
-      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
-        <div className="craft-shell pb-14 md:pb-20">
+      <section className="relative bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <HeroCanvasField variant="sky" />
+        <div className="craft-shell pb-14 md:pb-20 relative z-10">
           <div className="max-w-3xl">
             <HeroEntrance delay={0}>
               <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 Investor Knowledge Base
               </span>
             </HeroEntrance>
-            <HeroEntrance delay={0.08}>
-              <h1 className="mt-4 craft-heading-lg text-[#030302]">Frequently Asked Questions</h1>
-            </HeroEntrance>
+            <SplitText
+              as="h1"
+              text="Frequently Asked Questions"
+              highlightWords={["Questions"]}
+              trigger="mount"
+              delay={0.1}
+              className="mt-4 craft-heading-lg text-[#030302]"
+            />
             <HeroEntrance delay={0.16}>
               <p className="mt-4 text-[18px] leading-relaxed text-[#41413f]">
                 Structured answers covering Demat &amp; KYC onboarding, trading, mutual funds, IPO

@@ -1,6 +1,7 @@
 import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { siteConfig } from "@/config/siteConfig";
 import { BrandMark } from "./BrandMark";
 import { DematActionButton } from "./DematActionButton";
@@ -240,23 +241,25 @@ export function Footer() {
                   { label: "YouTube", href: siteConfig.socials.youtube },
                 ].map((network) =>
                   network.href ? (
-                    <a
-                      key={network.label}
-                      href={network.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-[#ffffff]/20 px-3.5 py-1 text-xs font-medium text-[#ffffff]/85 hover:border-[#fde99b] hover:text-[#fde99b] craft-transition"
-                    >
-                      {network.label}
-                    </a>
+                    <Magnetic key={network.label} strength={0.2}>
+                      <a
+                        href={network.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full border border-[#ffffff]/20 px-3.5 py-1 text-xs font-medium text-[#ffffff]/85 hover:border-[#fde99b] hover:bg-[#fde99b]/10 hover:text-[#fde99b] craft-transition"
+                      >
+                        {network.label}
+                      </a>
+                    </Magnetic>
                   ) : (
-                    <Link
-                      key={network.label}
-                      href="/contact"
-                      className="rounded-full border border-[#ffffff]/20 px-3.5 py-1 text-xs font-medium text-[#ffffff]/85 hover:border-[#fde99b] hover:text-[#fde99b] craft-transition"
-                    >
-                      {network.label}
-                    </Link>
+                    <Magnetic key={network.label} strength={0.2}>
+                      <Link
+                        href="/contact"
+                        className="rounded-full border border-[#ffffff]/20 px-3.5 py-1 text-xs font-medium text-[#ffffff]/85 hover:border-[#fde99b] hover:bg-[#fde99b]/10 hover:text-[#fde99b] craft-transition"
+                      >
+                        {network.label}
+                      </Link>
+                    </Magnetic>
                   )
                 )}
               </div>

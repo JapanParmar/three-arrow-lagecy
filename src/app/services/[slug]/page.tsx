@@ -8,6 +8,10 @@ import { HeroEntrance, StaggerGroup, StaggerItem } from "@/components/MotionPrim
 import { Reveal } from "@/components/Reveal";
 import { TornPaperEdge } from "@/components/ScrapbookElements";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { ClipReveal } from "@/components/motion/ClipReveal";
+import { HeroCanvasField } from "@/components/motion/HeroCanvasField";
+import { SplitText } from "@/components/motion/SplitText";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { financialServices, getServiceBySlug } from "@/data/services";
 
 export function generateStaticParams() {
@@ -43,8 +47,9 @@ export default async function ServiceDetailPage({
 
   return (
     <div className="bg-[#fff3e7]">
-      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
-        <div className="craft-shell pb-14 md:pb-20">
+      <section className="relative bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <HeroCanvasField variant="sky" />
+        <div className="craft-shell pb-14 md:pb-20 relative z-10">
           <Link
             href="/services"
             className="inline-flex items-center gap-2 rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-4 py-1.5 text-xs font-semibold text-[#030302] hover:bg-[#ffffff] craft-transition"
@@ -61,10 +66,14 @@ export default async function ServiceDetailPage({
                   <span className="text-xs font-semibold text-[#030302]">{service.category}</span>
                 </div>
               </HeroEntrance>
-              <HeroEntrance delay={0.08}>
-                <h1 className="mt-4 craft-heading-lg text-[#030302]">{service.title}</h1>
-              </HeroEntrance>
-              <HeroEntrance delay={0.16}>
+              <SplitText
+                as="h1"
+                text={service.title}
+                trigger="mount"
+                delay={0.1}
+                className="mt-4 craft-heading-lg text-[#030302]"
+              />
+              <HeroEntrance delay={0.18}>
                 <p className="mt-4 text-[18px] leading-relaxed text-[#030302] font-medium">
                   {service.overview}
                 </p>
@@ -74,31 +83,41 @@ export default async function ServiceDetailPage({
               </HeroEntrance>
             </div>
 
-            <HeroEntrance delay={0.22} className="lg:col-span-4 rounded-[24px] bg-[#030302] text-[#ffffff] p-7 shadow-[var(--shadow-xl)] space-y-4">
-              {service.image && (
-                <div className="overflow-hidden rounded-[16px] border border-[#ffffff]/15 bg-[#fff3e7]">
-                  <Image
-                    src={service.image.src}
-                    alt={service.image.alt}
-                    width={640}
-                    height={420}
-                    className="w-full h-44 object-cover"
-                  />
+            <HeroEntrance delay={0.24} className="lg:col-span-4">
+              <TiltCard
+                dark
+                maxTilt={4}
+                className="rounded-[24px] bg-[#030302] text-[#ffffff] p-7 shadow-[var(--shadow-xl)] space-y-4"
+              >
+                <div className="relative z-10 space-y-4">
+                  {service.image && (
+                    <ClipReveal variant="curtain-up" trigger="mount" className="rounded-[16px]">
+                      <div className="overflow-hidden rounded-[16px] border border-[#ffffff]/15 bg-[#fff3e7]">
+                        <Image
+                          src={service.image.src}
+                          alt={service.image.alt}
+                          width={640}
+                          height={420}
+                          className="w-full h-44 object-cover"
+                        />
+                      </div>
+                    </ClipReveal>
+                  )}
+                  <span className="inline-block rounded-full bg-[#9bd8a9]/25 px-3 py-1 text-xs font-semibold text-[#9bd8a9]">
+                    Suitable For
+                  </span>
+                  <p className="text-sm leading-6 text-[#ffffff]/85">{service.idealFor}</p>
+                  <div className="pt-2 space-y-2.5">
+                    <DematActionButton label="Open Demat Account" variant="soft" celebrate className="w-full" />
+                    <Link
+                      href={`/contact?service=${encodeURIComponent(service.title)}`}
+                      className="block w-full text-center rounded-[14px] border border-[#ffffff]/25 py-3.5 px-4 text-sm font-medium text-[#ffffff] hover:bg-[#ffffff]/10 craft-transition"
+                    >
+                      Contact Advisor for {service.shortTitle}
+                    </Link>
+                  </div>
                 </div>
-              )}
-              <span className="inline-block rounded-full bg-[#9bd8a9]/25 px-3 py-1 text-xs font-semibold text-[#9bd8a9]">
-                Suitable For
-              </span>
-              <p className="text-sm leading-6 text-[#ffffff]/85">{service.idealFor}</p>
-              <div className="pt-2 space-y-2.5">
-                <DematActionButton label="Open Demat Account" variant="soft" className="w-full" />
-                <Link
-                  href={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="block w-full text-center rounded-[14px] border border-[#ffffff]/25 py-3.5 px-4 text-sm font-medium text-[#ffffff] hover:bg-[#ffffff]/10 craft-transition"
-                >
-                  Contact Advisor for {service.shortTitle}
-                </Link>
-              </div>
+              </TiltCard>
             </HeroEntrance>
           </div>
         </div>

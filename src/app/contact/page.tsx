@@ -5,6 +5,9 @@ import { ContactForm } from "@/components/ContactForm";
 import { HeroEntrance } from "@/components/MotionPrimitives";
 import { Reveal } from "@/components/Reveal";
 import { CollageSwatch, TornPaperEdge } from "@/components/ScrapbookElements";
+import { HeroCanvasField } from "@/components/motion/HeroCanvasField";
+import { SplitText } from "@/components/motion/SplitText";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { siteConfig } from "@/config/siteConfig";
 
 export const metadata: Metadata = {
@@ -17,17 +20,22 @@ export default function ContactPage() {
   return (
     <div className="bg-[#fff3e7]">
       {/* Top Contact Hub */}
-      <section className="bg-craft-hero pt-28 md:pt-32 overflow-hidden">
-        <div className="craft-shell pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="relative bg-craft-hero pt-28 md:pt-32 overflow-hidden">
+        <HeroCanvasField variant="sky" />
+        <div className="craft-shell pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
           <div className="lg:col-span-5">
             <HeroEntrance delay={0}>
               <span className="inline-block rounded-full bg-[#ffffff]/85 border border-[#e1e1e1] px-3.5 py-1 text-xs font-semibold text-[#030302]">
                 Contact Three Arrows Legacy
               </span>
             </HeroEntrance>
-            <HeroEntrance delay={0.08}>
-              <h1 className="mt-4 craft-heading-lg text-[#030302]">Contact Us</h1>
-            </HeroEntrance>
+            <SplitText
+              as="h1"
+              text="Contact Us"
+              trigger="mount"
+              delay={0.1}
+              className="mt-4 craft-heading-lg text-[#030302]"
+            />
             <HeroEntrance delay={0.16}>
               <p className="mt-4 text-[17px] leading-relaxed text-[#41413f]">
                 Reach our wealth &amp; investment desk for Demat account onboarding, equity &amp; IPO
@@ -60,7 +68,11 @@ export default function ContactPage() {
           </div>
 
           {/* 4 Contact Channels inside Floating White Card */}
-          <HeroEntrance delay={0.2} className="lg:col-span-7 rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)] divide-y divide-[#efefef]">
+          <HeroEntrance delay={0.2} className="lg:col-span-7">
+            <TiltCard
+              maxTilt={3}
+              className="rounded-[24px] border border-[#e1e1e1] bg-[#ffffff] p-6 md:p-8 shadow-[var(--shadow-xl)] divide-y divide-[#efefef]"
+            >
             {/* Phone */}
             <div className="pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
@@ -166,6 +178,7 @@ export default function ContactPage() {
                 </h2>
               </div>
             </div>
+            </TiltCard>
           </HeroEntrance>
         </div>
         <TornPaperEdge fill="#fff3e7" />
